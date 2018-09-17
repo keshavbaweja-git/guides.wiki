@@ -1,0 +1,4 @@
+
+* Each VPC when created has a **default security** group.
+* Default security group allows inbound traffic from all instances in the default security group and allows all outbound traffic.
+* If no security group is specified when an instance is launched, it is associated with default security group.
