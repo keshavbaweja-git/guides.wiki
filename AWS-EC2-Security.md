@@ -1,6 +1,7 @@
 # Route Table
 - Each VPC when created has a **default** route table
-- Default route table has one entry to route all traffic for instances within VPC CIDR range
+- Default route table has one default route entry to route all traffic for instances within VPC CIDR range
+- A newly created route table has one default route entry to route all traffic for instances within VPC CIDR range
 
 # Security Group
 * Each VPC when created has a **default** security group.
