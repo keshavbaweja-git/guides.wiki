@@ -14,6 +14,9 @@
 - Counterpart
 - Client
 - Financial Market Institution (Exchanges, Trading Venues, Clearing Houses)
+= Broker
+- Custodian
+- Vendor
 ### Market Data - Product  
 - Product Attributes (Product Identifiers - ISIN, CUSIP, SEDOL, Exchange Ticker Symbol)
 - Pricing  (Open, High, Low, Close, Bid, Ask)
