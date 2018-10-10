@@ -4,7 +4,7 @@
 - RDS handles routines database tasks - provisioning, patching, backups, restore/recovery, failure detection and repair.
 - Mutli-AZ deployment offers 
   - High availability, reliability
-  - Automated failover from primary database to synchronously replicated secondary database.
+  - Automated failover from primary database to **synchronously replicated** secondary database.
 - Read replicas - scale out beyond the capacity of a single database instance for read heavy database workloads
 
 # Performance
