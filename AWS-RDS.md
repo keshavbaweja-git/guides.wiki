@@ -7,6 +7,11 @@
   - Automated failover from primary database to **synchronously replicated** secondary database.
 - Read replicas - scale out beyond the capacity of a single database instance for read heavy database workloads
 
+# Database Instance Type
+* Standard
+* Memory Optimized
+* Burstable Performance
+
 # Performance
 ### General Purpose SSD Storage
 - Consistent baseline of  3 IOPS per provisioned GB
