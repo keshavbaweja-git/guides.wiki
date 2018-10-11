@@ -22,7 +22,7 @@
 - Suitable for IO intensive OLTP database workloads 
 
 # Scalability	
-- Push Button Compute Scaling - Scale up or down in minutes, up to a maximum of 32vCPUs and 244 GB RAM
+- Push Button Compute Scaling - Scale up or down in minutes, up to a maximum of 96vCPUs and 256 GB RAM
 - Easy Storage Scaling
   - Amazon Aurora will automatically scale up to a maximum of 64 TB, maximum size can be user configured
   - Other database engines can scale up to 16 TB on- the-fly with zero downtime.
