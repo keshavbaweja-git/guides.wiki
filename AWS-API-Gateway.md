@@ -10,6 +10,28 @@
 2. Data transferred out
 3. Caching
 
+# Concepts
+## Endpoint Type
+1. **Regional** - deployed in current region
+2. **Edge Optimized** - deployed to CloudFront network
+3. **Private** - accessible only from within the VPC
+
+## Stages
+A named environment for hosting the API - prod, beta, test
+
+## Authorizers
+### 1. Cognito Authorizer
+### 2. Lambda Authorizer
+
+## Resource Policy
+Configure access control to this private API using a Resource Policy.
+
+## Usage Plans
+Set throttling and request quota limits on a per-API-key basis
+
+## API Key
+Used together with usage plan for throttling and quota limits, is not recommended to be used for authentication and authorization.
+
 # Controlling access to API
 ## Authorization Types
 |Authorization Type|Description|
