@@ -31,3 +31,11 @@
 |Effect|Allow, Deny|
 |Action|execute-api:Invoke, execute-api:InvalidateCache|
 |Resource|arn:aws:execute-api:_region:account-id:api-id/stage-name/HTTP-VERB/resource-path-specifier_|
+
+## 2. Use Amazon Cognito User Pools
+- Create a Cognito User Pool
+- Create an authorizer of type `COGNITO_USER_POOLS` 
+- Attach the authorizer to API methods
+- API user signs in against Amazon Cognito User Pool
+- Cognito user pool return OpenId tokens- identity, access and refresh tokens to user
+- User invokes API method passing in the identity or access token in `Authorization` header
