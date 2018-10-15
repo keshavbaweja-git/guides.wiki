@@ -30,4 +30,4 @@
 |----------------|-----|
 |Effect|Allow, Deny|
 |Action|execute-api:Invoke, execute-api:InvalidateCache|
-|Resource|arn:aws:execute-api:region:account-id:api-id/stage-name/HTTP-VERB/resource-path-specifier|
+|Resource|arn:aws:execute-api:_region:account-id:api-id/stage-name/HTTP-VERB/resource-path-specifier_|
