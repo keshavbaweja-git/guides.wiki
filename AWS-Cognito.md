@@ -19,3 +19,7 @@ After successfully authenticating a user, Amazon Cognito issues JSON web tokens 
 ## External Provider Authflow
 ### Enhanced (Simplified flow)
 ![](https://docs.aws.amazon.com/cognito/latest/developerguide/images/amazon-cognito-ext-auth-enhanced-flow.png)
+
+### Identity Pool set up
+- When you create an Identity pool, AWS Cognition automatically creates two IAM roles, one for authenticated users and another for unauthenticated users (if you enabled access to unauthenticated users at the time of creation of identity pool). These roles provide full access to Cognito Identity, Cognito Sync and Mobile Analytics services. (Unauthenticated role does not have access to Cognito Identity). Additional polices can be attached to these roles for access to other AWS services.
+  
