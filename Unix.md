@@ -1,3 +1,4 @@
 |Description|Command|
 |-----------|-------|
 |Force df output to one line per file system mapping|`df  -Ph`|
+|List largest folders under current folder|`du -sh * \| sort -hr \| head -n10`|
