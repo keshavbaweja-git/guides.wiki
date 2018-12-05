@@ -4,4 +4,6 @@
 |List largest folders under current folder|`du -sh * \| sort -hr \| head -n10`|
 |Linux Distribution Information|`lsb_release -a`|
 |Linux Kernel Version|`uname -a`|
+|Linux CPU build|`uname -m`|
+
 
