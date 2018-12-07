@@ -5,5 +5,6 @@
 |Linux Distribution Information|`lsb_release -a`|
 |Linux Kernel Version|`uname -a`|
 |Linux CPU build|`uname -m`|
+|Search for a pattern in all files<br> under current directory recursively|`grep -r <pattern> *`|
 
 
