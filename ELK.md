@@ -13,3 +13,15 @@ GET /<index_name>/_search
     }
 }
 ```
+
+### Error encountered while saving visualization
+```json
+PUT <index_name>/_settings
+{
+  "index": {
+    "blocks": {
+      "read_only_allow_delete": "false"
+    }
+  }
+}
+```
