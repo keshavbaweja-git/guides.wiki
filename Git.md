@@ -5,5 +5,5 @@
 |Set remote|`git remote add origin <remote_url>`|
 |List all branches|`git branch --all`|
 |List branch with upstream branch|`git branch -vv`|
-|Revert changes made to working copy(not yet committed)|`git checkout .`|
+|Revert changes made to working copy(not yet staged)|`git checkout .`|
 |Remove untracked files and directories|`git clean -fd`|
