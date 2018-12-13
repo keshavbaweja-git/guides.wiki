@@ -6,5 +6,5 @@
 |Linux Kernel Version|`uname -a`|
 |Linux CPU build|`uname -m`|
 |Search for a pattern in all files<br> under current directory recursively|`grep -r <pattern> *`|
-
+|Untar a tar.gz archive|`tar -xvzf <archive_name.tar.gz>`|
 
