@@ -6,3 +6,4 @@
 |Navigate Forward|Ctrl + Alt + Right|
 |Open shortcut window|Ctrl + Shift + A|
 |Open Quick Documentation|Ctrl + Q, Hold Ctrl + Hover Mouse|
+|Override methods|Ctrl + O|
