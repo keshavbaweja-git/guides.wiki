@@ -2,7 +2,7 @@
 |-----------|--------|
 |Search a class by name|Ctrl + N|
 |Search everywhere| Press Shift two times|
-|Navigate Back|Ctrl + ALt + Left|
+|Navigate Back|Ctrl + Alt + Left|
 |Navigate Forward|Ctrl + Alt + Right|
 |Open shortcut window|Ctrl + Shift + A|
 |Open Quick Documentation|Ctrl + Q, Hold Ctrl + Hover Mouse|
