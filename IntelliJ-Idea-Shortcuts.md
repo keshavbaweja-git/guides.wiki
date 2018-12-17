@@ -7,3 +7,4 @@
 |Open shortcut window|Ctrl + Shift + A|
 |Open Quick Documentation|Ctrl + Q, Hold Ctrl + Hover Mouse|
 |Override methods|Ctrl + O|
+|Search a method in current class|Ctrl + F12, type name|
