@@ -8,3 +8,4 @@
 |Open Quick Documentation|Ctrl + Q, Hold Ctrl + Hover Mouse|
 |Override methods|Ctrl + O|
 |Search a method in current class|Ctrl + F12, type name|
+|Extract version property in pom|Ctrl + Alt + V|
