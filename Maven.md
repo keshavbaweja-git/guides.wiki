@@ -17,4 +17,12 @@
 Each packaging has a binding of lifecycle phases to plugin goals as defined [here](http://maven.apache.org/ref/3.5.4/maven-core/default-bindings.html)
 ## 2. Plugins
 
-# 
+# Commands
+## Create a project
+```
+mvn -B archetype:generate ^
+  -DarchetypeCatalog=internal ^
+  -DarchetypeGroupId=org.apache.maven.archetypes ^
+  -DgroupId=com.scb.fm.qa ^
+  -DartifactId=sandbox
+```
