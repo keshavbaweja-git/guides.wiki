@@ -7,3 +7,4 @@
 |List branch with upstream branch|`git branch -vv`|
 |Revert changes made to working copy(not yet staged)|`git checkout .`|
 |Remove untracked files and directories|`git clean -fd`|
+|Set remote|git remote set-url origin <remote_git_url>|
