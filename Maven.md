@@ -23,6 +23,6 @@ Each packaging has a binding of lifecycle phases to plugin goals as defined [her
 mvn -B archetype:generate ^
   -DarchetypeCatalog=internal ^
   -DarchetypeGroupId=org.apache.maven.archetypes ^
-  -DgroupId=com.scb.fm.qa ^
+  -DgroupId=com.xyz ^
   -DartifactId=sandbox
 ```
