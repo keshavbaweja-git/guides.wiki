@@ -8,4 +8,5 @@
 |Set upstream branch|git branch --set-upstream-to origin/<remote_branch_name>|
 |Revert changes made to working copy(not yet staged)|`git checkout .`|
 |Remove untracked files and directories|`git clean -fd`|
+|Hard reset local repo|`git fetch origin` <br> `git reset --hard origin/master`|
 
