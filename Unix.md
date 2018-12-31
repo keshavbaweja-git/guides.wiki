@@ -8,3 +8,4 @@
 |Search for a pattern in all files<br> under current directory recursively|`grep -r <pattern> *`|
 |Untar a tar.gz archive|`tar -xvzf <archive_name.tar.gz>`|
 |Transfer file from local machine to remote Unix box|`pscp <local_file_path> <user_name>@<server>:<remote_file_path>`|
+|Copy a folder recursively|`cp -R <path_to_source> <path_to_destination/>`|
