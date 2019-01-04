@@ -11,4 +11,4 @@
 |Extract version property in pom|Ctrl + Alt + V|
 |Import class|Alt + Enter|
 |Method Call Hierarchy|Ctrl + Alt + H|
-
+|Minimize Tool Window(s)|Shift + Escape|
