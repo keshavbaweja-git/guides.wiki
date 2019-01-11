@@ -33,3 +33,4 @@
 a plan of transformations that we would like to apply to our source data. Spark, by waiting until the last minute to
 execute the code, will compile this plan from your raw, DataFrame transformations, to an efficient physical plan that
 will run as efficiently as possible across the cluster.
+- Action - Transformations allow us to build up our logical transformation plan. To trigger the computation, we run an action. An action instructs Spark to compute a result from a series of transformations.
