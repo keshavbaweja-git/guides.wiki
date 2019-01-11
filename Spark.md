@@ -25,3 +25,11 @@
   - Spark Standalone Cluster Manager
   - YARN
   - Mesos
+- Partitions - To allows Executors to perform work in parallel, Spark breaks up data into chunks known as Partitions. DataFrame’s partitions represent how the data is physically distributed across your cluster of machines during execution. If you have one partition, Spark will only have a parallelism of one even if you have thousands of executors. If you have many partitions, but only one executor Spark will still only have a parallelism of one because there is only one computation resource.
+- Two types of transformations 
+  - Narrow Transformations - each input partition will contribute to zero or one output partition
+  - Wide Transformations - each input partition will contribute to more than one output partition. This is also referred to as Shuffle where Spark exchanges partitions across cluster.
+- Lazy Evaluation - Lazy evaluation means that Spark will wait until the very last moment to execute the graph of computation instructions. In Spark, instead of modifying the data immediately when we express some operation, we build up
+a plan of transformations that we would like to apply to our source data. Spark, by waiting until the last minute to
+execute the code, will compile this plan from your raw, DataFrame transformations, to an efficient physical plan that
+will run as efficiently as possible across the cluster.
