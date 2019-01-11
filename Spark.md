@@ -1,0 +1,27 @@
+- General Purpose Cluster Computing Framework
+- Libraries that provide high level APIs
+  - Structured Streaming
+  - Machine Learning
+  - Graph Processing
+- Structured APIs
+  - Datasets
+  - DataFrames
+  - SQL
+- Low level APIs 
+  - RDD
+  - Distributed Variables
+    - Broadcast variables
+    - Accumulator
+- Spark is a Computing Engine, not a storage system. Spark can be used with a wide variety of persistent storage systems, including cloud storage systems. Spark focuses on performing computations over data regardless on where it resides.
+- Hadoop in comparison is both a storage system (HDFS) and a computing system (MapReduce). This makes it harder to write applications that access data stored outside of HDFS.
+- A Spark application consists of 
+  - A Driver process 
+  - A set of Executor processes
+- Driver process is responsible for
+  - User interaction
+  - Work distribution across executor processes
+  - Result aggregation
+- A Cluster Manager is required to manage physical machines and allocate resources to Spark Applications. Three Cluster Managers are supported by Spark
+  - Spark Standalone Cluster Manager
+  - YARN
+  - Mesos
