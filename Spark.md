@@ -38,9 +38,6 @@ will run as efficiently as possible across the cluster.
 
 ## Spark Execution Model
 - Create a DAG of computations on underling data held in RDDs, required so that all data required for an operation is available on a single node.
-- Try and avoid Shuffle by applying partial aggregations
-- Default Shuffle is pull based, intermediate data is written to a set a files which are consumed by next stage
-
 - Create a logical execution plan for DAG
 - Create a physical execution plan 
 - Schedule and execute individual tasks
@@ -49,3 +46,11 @@ will run as efficiently as possible across the cluster.
 - Task = Data + Computation
 
 - Shuffle - redistribute data among partitions
+- Try and avoid Shuffle by applying partial aggregations
+- Default Shuffle is pull based, intermediate data is written to a set a files which are consumed by next stage
+
+## Spark Application Design Considerations
+- Ensure enough partitions for concurrency
+- Minimize memory consumption (esp during sorts and large keys in groupBy operations)
+- Minimize the amount of data shuffled
+- Know standard Spark library
