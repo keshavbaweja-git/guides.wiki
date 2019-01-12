@@ -3,16 +3,17 @@
   - Structured Streaming
   - Machine Learning
   - Graph Processing
+  - SQL
 - Structured APIs
   - Datasets
   - DataFrames
-  - SQL
+  - RDDs
 - Low level APIs 
   - RDD
   - Distributed Variables
     - Broadcast variables
     - Accumulator
-- Spark is a Computing Engine, not a storage system. Spark can be used with a wide variety of persistent storage systems, including cloud storage systems. Spark focuses on performing computations over data regardless on where it resides.
+- Spark is a Computing Engine, not a storage system. Spark can be used with a wide variety of persistent storage systems, including cloud storage systems. Spark focuses on performing computations over data regardless of where it resides.
 - Hadoop in comparison is both a storage system (HDFS) and a computing system (MapReduce). This makes it harder to write applications that access data stored outside of HDFS.
 - A Spark application consists of 
   - A Driver process 
@@ -34,3 +35,17 @@ a plan of transformations that we would like to apply to our source data. Spark,
 execute the code, will compile this plan from your raw, DataFrame transformations, to an efficient physical plan that
 will run as efficiently as possible across the cluster.
 - Action - Transformations allow us to build up our logical transformation plan. To trigger the computation, we run an action. An action instructs Spark to compute a result from a series of transformations.
+
+## Spark Execution Model
+- Create a DAG of computations on underling data held in RDDs, required so that all data required for an operation is available on a single node.
+- Try and avoid Shuffle by applying partial aggregations
+- Default Shuffle is pull based, intermediate data is written to a set a files which are consumed by next stage
+
+- Create a logical execution plan for DAG
+- Create a physical execution plan 
+- Schedule and execute individual tasks
+
+- A Spark Job is translated into a sequence of stages, each stage is comprised of multiple tasks that can be executed in parallel.
+- Task = Data + Computation
+
+- Shuffle - redistribute data among partitions
