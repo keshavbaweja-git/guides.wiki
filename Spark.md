@@ -42,7 +42,8 @@ will run as efficiently as possible across the cluster.
 - Create a physical execution plan 
 - Schedule and execute individual tasks
 
-- A Spark Job is translated into a sequence of stages, each stage is comprised of multiple tasks that can be executed in parallel.
+
+A Spark Job is translated into a sequence of stages, each stage is comprised of multiple tasks that can be executed in parallel.
 - Task = Data + Computation
 
 - Shuffle - redistribute data among partitions
