@@ -34,4 +34,6 @@ The leader logs every write request (statement) that it executes and sends that 
 #### Write Ahead Log (WAL) Shipping
 A log is an append only sequence of bytes containing all writes to the database.  A log can be used to build a replica on another node. With this method, the Leader besides writing the log to disk, also ships it across to followers. This replication method is used by Postgres SQL and Oracle. 
 Main disadvantage of this method is that WAL describes data at a very low level - data bytes that were changed in disk blocks. This makes replication tightly coupled with storage engine. If the database engine changes it's storage format from one version to another, it is typically not possible to run different versions of database software on Leader and Followers.
-  
+
+#### Logical (row-based) log replication
+A logical log for a relational database is usually a  sequence of records describing writes to a database table at the granularity of a row. Logical log is decouple from storage engine internals.
