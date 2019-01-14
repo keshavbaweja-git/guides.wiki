@@ -12,3 +12,15 @@
 - One replica is designated as Leader, clients issue all write requests against Leader
 - Other replicas are designated as Followers
 - Whenever Leader writes data to it's local storage, it also sends the data change to all its followers as part of a replicatoin log or change stream.
+- Each Follower takes the log from Leader and updates its local copy of database accordingly
+- For reads, clients can issue requests to Leader or any of the followers
+Examples (PostgresSQL, MySQL, Oracle DataGuard, MongoDB, Kafka, RabbitMQ
+
+Leader based replication can be synchronous or asynchronous
+### Synchronous Replication
+Leader waits for all Followers to confirm that the write has been processed by them before reporting success to client.
+### Asynchronous Replication
+Leader does not wait for Followers confirmation that the write has been processed for reporting success to client.
+
+
+ 
