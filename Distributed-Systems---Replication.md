@@ -22,5 +22,6 @@ Leader waits for all Followers to confirm that the write has been processed by t
 ### Asynchronous Replication
 Leader does not wait for Followers confirmation that the write has been processed for reporting success to client.
 
+It is impractical for all Followers to be set up with Synchronous Replication. Often Leader based replication is configured to be completely asynchronous. In this scenario, it is possible to run into data losses when the Leader fails, with recent writes on Leader not having been propagated to Followers.
 
  
