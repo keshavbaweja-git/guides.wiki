@@ -11,7 +11,7 @@
 ### Leader based replication (also known as active/passive or master/slave replication)
 - One replica is designated as Leader, clients issue all write requests against Leader
 - Other replicas are designated as Followers
-- Whenever Leader writes data to it's local storage, it also sends the data change to all its followers as part of a replicatoin log or change stream.
+- Whenever Leader writes data to it's local storage, it also sends the data change to all its followers as part of a replication log or change stream.
 - Each Follower takes the log from Leader and updates its local copy of database accordingly
 - For reads, clients can issue requests to Leader or any of the followers
 Examples (PostgresSQL, MySQL, Oracle DataGuard, MongoDB, Kafka, RabbitMQ
@@ -24,4 +24,14 @@ Leader does not wait for Followers confirmation that the write has been processe
 
 It is impractical for all Followers to be set up with Synchronous Replication. Often Leader based replication is configured to be completely asynchronous. In this scenario, it is possible to run into data losses when the Leader fails, with recent writes on Leader not having been propagated to Followers.
 
- 
+### Implementation approaches for Leader Based Replication
+#### Statement Based Replication
+The leader logs every write request (statement) that it executes and sends that statement log to followers. For a relational database it means every INSERT, UPDATE and DELETE statement is forwarded to the followers. There are several issues with this approach - 
+- Non-deterministic functions in statements such as NOW() will result in different data on Followers
+- If statements use an auto incrementing column or rely on existing data in dataase, they must be executed in exact same order on all replicas.
+- Statements that have side effects (triggers, stored procedure, UDFs) may result in incorrect or duplication of actions. 
+
+#### Write Ahead Log (WAL) Shipping
+A log is an append only sequence of bytes containing all writes to the database.  A log can be used to build a replica on another node. With this method, the Leader besides writing the log to disk, also ships it across to followers. This replication method is used by Postgres SQL and Oracle. 
+Main disadvantage of this method is that WAL describes data at a very low level - data bytes that were changed in disk blocks. This makes replication tightly coupled with storage engine. If the database engine changes it's storage format from one version to another, it is typically not possible to run different versions of database software on Leader and Followers.
+  
