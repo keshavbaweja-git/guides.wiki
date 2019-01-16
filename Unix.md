@@ -9,3 +9,4 @@
 |Untar a tar.gz archive|`tar -xvzf <archive_name.tar.gz>`|
 |Transfer file from local machine to remote Unix box|`pscp <local_file_path> <user_name>@<server>:<remote_file_path>`|
 |Copy a folder recursively|`cp -R <path_to_source> <path_to_destination/>`|
+|Find oldest file under a folder|`ls -lth <folder> | tail -1`| 
