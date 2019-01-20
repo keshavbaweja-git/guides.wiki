@@ -36,4 +36,12 @@ A log is an append only sequence of bytes containing all writes to the database.
 Main disadvantage of this method is that WAL describes data at a very low level - data bytes that were changed in disk blocks. This makes replication tightly coupled with storage engine. If the database engine changes it's storage format from one version to another, it is typically not possible to run different versions of database software on Leader and Followers.
 
 #### Logical (row-based) log replication
-A logical log for a relational database is usually a  sequence of records describing writes to a database table at the granularity of a row. Logical log is decouple from storage engine internals.
+A logical log for a relational database is usually a  sequence of records describing writes to a database table at the granularity of a row. Logical log is decoupled from storage engine internals.
+
+#### Trigger based replication
+Statement, WAL and Logical log replication are all implemented by database system. In some replication scenarios, there might be need for additional flexibility, like controlling the data subset that gets replicated. Triggers and Stored procedures offer this flexibility, allowing application to control the replication parameters. Trigger bases replication has greater overhead than other three replication methods.
+
+### Problems with Replication Lag
+It is impractical to set up a fully synchronous cluster based on Leader-based replication. Greater is the number of follower nodes in a cluster, greater are the chances that one of the follower node will be down or unreachable by network. Thus in real world most replication set ups are asynchronous. 
+Asynchronous replication presents the problem of a client reading stale data from one of the follower nodes dues to replication lag.
+ 
