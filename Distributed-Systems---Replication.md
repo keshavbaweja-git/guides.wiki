@@ -44,4 +44,11 @@ Statement, WAL and Logical log replication are all implemented by database syste
 ### Problems with Replication Lag
 It is impractical to set up a fully synchronous cluster based on Leader-based replication. Greater is the number of follower nodes in a cluster, greater are the chances that one of the follower node will be down or unreachable by network. Thus in real world most replication set ups are asynchronous. 
 Asynchronous replication presents the problem of a client reading stale data from one of the follower nodes dues to replication lag.
+Distributed data systems offers "eventual consistency" which implies that the data at follower replicas will be consistent after "some" time. 
+#### 1. Reading your own writes
+If the write to the Leader has not yet been replicated to a follower node, a client when reading from that follower will see his write as lost. The distributed data system needs to provide read-after-write consistency, also known as read-your-own-write consistency.
+#### 2. Monotonic Reads
+When reading from an asynchronous follower, it is possible for the client to see things moving back in time. This can happen client, for two successive read operations, reads from two different followers replicas with different replication lags. If the first read is from the follower with smaller replication lag and the second one is from the follower with greater replication lag, client will see things moving backwards in time.
+Monotonic Reads is the guarantee that such kind of anomaly does not happen.
+One way to achieving monotonic reads is to ensure that each client makes its read requests against the same replica.
  
