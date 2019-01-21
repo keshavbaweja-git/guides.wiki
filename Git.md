@@ -5,8 +5,10 @@
 |Set remote|`git remote add origin <remote_url>`|
 |List all branches|`git branch --all`|
 |List branch with upstream branch|`git branch -vv`|
-|Set upstream branch|git branch --set-upstream-to origin/<remote_branch_name>|
+|Set upstream branch|`git branch --set-upstream-to origin/<remote_branch_name>`|
+|Checkout remote branch|`git checkout --track origin/<remote_branch_name>`|
 |Revert changes made to working copy(not yet staged)|`git checkout .`|
 |Remove untracked files and directories|`git clean -fd`|
 |Hard reset local repo|`git fetch origin` <br> `git reset --hard origin/master`|
+
 
