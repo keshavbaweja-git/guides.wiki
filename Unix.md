@@ -11,3 +11,6 @@
 |Copy a folder recursively|`cp -R <path_to_source> <path_to_destination/>`|
 |Find oldest file under a folder|`ls -lth <folder> \| tail -1`| 
 |List contents of a zip file|`less <zipfile>` <br> `unzip -l <zipfile>`|
+|Create a tag|`git tag -a <tag_name> -m "comment"`|
+|Push all tags|`git push origin --tags`|
+|Push a specific tags|`git push origin <tag_name>`|
