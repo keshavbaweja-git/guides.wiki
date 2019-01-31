@@ -7,3 +7,11 @@
 |-----------|-------|
 |Ping servers|`ansible <host-group-name> -m ping`|
 |Check server uptime|`ansible <host-group-name> -m command -a uptime`|
+
+Unarchive
+```
+  - name: Copy and unarchive installation
+    unarchive:
+      src: "{{ installation_file }}"
+      dest: "{{ destination_folder}}"
+```
