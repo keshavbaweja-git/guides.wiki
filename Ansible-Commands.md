@@ -15,7 +15,8 @@
       src: "{{ installation_file }}"
       dest: "{{ destination_folder}}"
 ```
-
+To avoid overwrites on reruns, add a parameter "creates" with value set to path of one of the file created by unarchive action. If that file exists, unarchive won't overwrite.
+ 
 ### Create directory
 ```
     file:
