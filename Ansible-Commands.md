@@ -29,11 +29,20 @@ To avoid overwrites on reruns, add a parameter "creates" with value set to path 
     file:
       path: "{{ destination_folder }}"
       state: "directory"
-
 ```
+
+### Create symbolic link
+```
+  - name: Create "current" symbolic link
+    file:
+      src: "<path_to>"
+      path: "<symbolic_link>"
+      state: link
+```
+
+
 ### Display current host name
 ```
     debug:
       msg: "{{ansible_fqdn}}"
-
 ```
