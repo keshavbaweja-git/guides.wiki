@@ -10,5 +10,7 @@
 |Revert changes made to working copy(not yet staged)|`git checkout .`|
 |Remove untracked files and directories|`git clean -fd`|
 |Hard reset local repo|`git fetch origin` <br> `git reset --hard origin/master`|
-
+|Create a tag|`git tag -a <tag_name> -m "comment"`|
+|Push all tags|`git push origin --tags`|
+|Push a specific tags|`git push origin <tag_name>`|
 
