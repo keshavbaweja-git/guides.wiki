@@ -33,7 +33,7 @@ To avoid overwrites on reruns, add a parameter "creates" with value set to path 
 
 ### Create symbolic link
 ```
-  - name: Create "current" symbolic link
+  - name: Create symbolic link
     file:
       src: "<path_to>"
       path: "<symbolic_link>"
