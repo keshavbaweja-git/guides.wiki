@@ -12,4 +12,4 @@
 |Copy a folder recursively|`cp -R <path_to_source> <path_to_destination/>`|
 |Find oldest file under a folder|`ls -lth <folder> \| tail -1`| 
 |List contents of a zip file|`less <zipfile>` <br> `unzip -l <zipfile>`|
-|Find the directory where current executing<br>script is hosted|`DIR="$( cd "$( dirname "${BASH_SOURCE[0]}" )" >/dev/null 2>&1 && pwd )"`|
+|Find the directory where current executing script is hosted|`DIR="$( cd "$( dirname "${BASH_SOURCE[0]}" )" >/dev/null 2>&1 && pwd )"`|
