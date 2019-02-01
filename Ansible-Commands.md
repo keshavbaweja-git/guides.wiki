@@ -1,5 +1,11 @@
 # Pre requisities
 - ansible.cfg
+```
+[defaults]
+inventory = hosts
+remote_user = <remote-username>
+private_key_file = <path-to-private-key>
+```
 - hosts
 - site.yml
 
@@ -7,6 +13,7 @@
 |-----------|-------|
 |Ping servers|`ansible <host-group-name> -m ping`|
 |Check server uptime|`ansible <host-group-name> -m command -a uptime`|
+|Pass command line args to playbook|`ansible-playbook <pb.yml> --extra-vars "arg1=value1 arg2=value2"`|
 
 ### Unarchive
 ```
