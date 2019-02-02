@@ -8,6 +8,9 @@ private_key_file = <path-to-private-key>
 ```
 - hosts
 - site.yml
+  - A Playbook is an ordered list of plays.
+  - A Play is an ordered list of tasks associated with an unordered set of hosts.
+  - A task is defined in terms of a single module.
 
 |Description|Command|
 |-----------|-------|
