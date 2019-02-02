@@ -17,6 +17,25 @@ private_key_file = <path-to-private-key>
 |Ping servers|`ansible <host-group-name> -m ping`|
 |Check server uptime|`ansible <host-group-name> -m command -a uptime`|
 |Pass command line args to playbook|`ansible-playbook <pb.yml> --extra-vars "arg1=value1 arg2=value2"`|
+|View values of a variable|`- debug: var=<var_name>`|
+
+### Capture output of a command
+```
+- name: capture output
+  command: whoami
+  register: result
+- debug: var=result
+```
+Value of a registered variable is always a dictionary.
+
+### Using command output in a task
+```
+- name: capture output of id command
+  command: id -un
+  register: login
+- debug: "Logged in as users {{ login.stdout }}"
+```
+
 
 ### Unarchive
 ```
