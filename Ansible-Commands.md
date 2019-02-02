@@ -18,6 +18,11 @@ private_key_file = <path-to-private-key>
 |Check server uptime|`ansible <host-group-name> -m command -a uptime`|
 |Pass command line args to playbook|`ansible-playbook <pb.yml> --extra-vars "arg1=value1 arg2=value2"`|
 |View values of a variable|`- debug: var=<var_name>`|
+|Viewing all facts|`ansible <server> -m setup`|
+|Viewing a subset of facts|`ansible <server/host_group> -m setup -a 'filter=ansible_eth*'`|
+
+### Associating facts with a host
+Place `/etc/ansible/facts.d` on the host
 
 ### Capture output of a command
 ```
@@ -35,6 +40,7 @@ Value of a registered variable is always a dictionary.
   register: login
 - debug: "Logged in as users {{ login.stdout }}"
 ```
+
 
 
 ### Unarchive
