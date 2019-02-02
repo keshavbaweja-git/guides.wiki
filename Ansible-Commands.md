@@ -22,7 +22,16 @@ private_key_file = <path-to-private-key>
 |Viewing a subset of facts|`ansible <server/host_group> -m setup -a 'filter=ansible_eth*'`|
 
 ### Associating facts with a host
-Place `/etc/ansible/facts.d` on the host
+Place `/etc/ansible/facts.d` on the host. Access these facts as variable `ansible_local` in playbook.
+
+### Built in variables
+#### hostvars
+A dictionary that contains all of the variables defined on all the hosts, keyed by the hostname as known to ansible.
+
+#### inventory_hostname
+Hostname of the current host as known to ansible.
+
+#### groups
 
 ### Capture output of a command
 ```
