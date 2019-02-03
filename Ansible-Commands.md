@@ -17,6 +17,8 @@ private_key_file = <path-to-private-key>
 |Ping servers|`ansible <host-group-name> -m ping`|
 |Check server uptime|`ansible <host-group-name> -m command -a uptime`|
 |Pass command line args to playbook|`ansible-playbook <pb.yml> --extra-vars "arg1=value1 arg2=value2"`|
+|Pass command line args to playbook|`ansible-playbook <pb.yml> -e "arg1=value1 arg2=value2"`|
+|Pass command line args from a file to playbook|`ansible-playbook <pb.yml> -e @vars.yml`|
 |View values of a variable|`- debug: var=<var_name>`|
 |Viewing all facts|`ansible <server> -m setup`|
 |Viewing a subset of facts|`ansible <server/host_group> -m setup -a 'filter=ansible_eth*'`|
