@@ -20,6 +20,9 @@ private_key_file = <path-to-private-key>
 |Pass command line args to playbook|`ansible-playbook <pb.yml> -e "arg1=value1 arg2=value2"`|
 |Pass command line args from a file to playbook|`ansible-playbook <pb.yml> -e @vars.yml`|
 |View values of a variable|`- debug: var=<var_name>`|
+|Host specification - union of two groups|`hosts: group1:group2`|
+|Host specification - intersection of two groups|`hosts: group1:&group2`|
+|Host specification - exclusion|`hosts: group1:!group2`|
 |Viewing all facts|`ansible <server> -m setup`|
 |Viewing a subset of facts|`ansible <server/host_group> -m setup -a 'filter=ansible_eth*'`|
 
