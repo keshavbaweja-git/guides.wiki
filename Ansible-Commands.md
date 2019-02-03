@@ -23,6 +23,7 @@ private_key_file = <path-to-private-key>
 |Host specification - union of two groups|`hosts: group1:group2`|
 |Host specification - intersection of two groups|`hosts: group1:&group2`|
 |Host specification - exclusion|`hosts: group1:!group2`|
+|Host specification - command line|`ansible-playbook -l 'group1:&group2' pb.yml`|
 |Viewing all facts|`ansible <server> -m setup`|
 |Viewing a subset of facts|`ansible <server/host_group> -m setup -a 'filter=ansible_eth*'`|
 
