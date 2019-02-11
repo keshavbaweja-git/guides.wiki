@@ -11,3 +11,11 @@ Arrays.toString(map.entrySet().toArray());
         System.out.println(repeated);
     }
 ```
+
+### Pretty print a Duration
+```
+import static org.apache.commons.lang3.time.DurationFormatUtils.formatDurationHMS;
+  public String stringifyDuration(long millis) {
+        return formatDurationHMS(millis);
+    }
+```
