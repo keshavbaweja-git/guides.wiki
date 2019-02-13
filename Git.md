@@ -13,4 +13,5 @@
 |Create a tag|`git tag -a <tag_name> -m "comment"`|
 |Push all tags|`git push origin --tags`|
 |Push a specific tags|`git push origin <tag_name>`|
+|List files in a commit|`git diff-tree --no-commit-id --name-only -r <commit_id>`|
 
