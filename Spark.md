@@ -55,3 +55,8 @@ A Spark Job is translated into a sequence of stages, each stage is comprised of 
 - Minimize memory consumption (esp during sorts and large keys in groupBy operations)
 - Minimize the amount of data shuffled
 - Know standard Spark library
+
+## Spark Properties
+1. Set directly on SparkConf in code
+2. Pass as command line flags
+3. Read from a properties file `conf/spark-defaults.conf`
