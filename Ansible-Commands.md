@@ -19,6 +19,8 @@ private_key_file = <path-to-private-key>
 |Pass command line args to playbook|`ansible-playbook <pb.yml> --extra-vars "arg1=value1 arg2=value2"`|
 |Pass command line args to playbook|`ansible-playbook <pb.yml> -e "arg1=value1 arg2=value2"`|
 |Pass command line args from a file to playbook|`ansible-playbook <pb.yml> -e @vars.yml`|
+|Run tasks associated with a tag|`ansible-playbook <pb.yml> --tags "tag1"`|
+|Run tasks not associated with a tag|`ansible-playbook <pb.yml> --skip-tags "tag1"`|
 |View values of a variable|`- debug: var=<var_name>`|
 |Host specification - union of two groups|`hosts: group1:group2`|
 |Host specification - intersection of two groups|`hosts: group1:&group2`|
@@ -89,7 +91,15 @@ To avoid overwrites on reruns, add a parameter "creates" with value set to path 
     debug:
       msg: "{{ansible_fqdn}}"
 ```
+### Run a task against a specific host group
+```
+  - name: Stop spark slave
+    when: inventory_hostname in groups['spark-slave']
+    command: "{{ spark_home }}/sbin/stop-slave.sh"
+    tags:
+    - stop-slave
+```
 
 ### Running Strategies 
-#### Linear (default) - Ansible completes execution of a task on all hosts before it proceeds with execution of next task on any host.
-#### Free - Ansible initiates execution of next task on a host as soon as the previous task completes on that host.
+**Linear (default)** - Ansible completes execution of a task on all hosts before it proceeds with execution of next task on any host.
+**Free** - Ansible initiates execution of next task on a host as soon as the previous task completes on that host.
