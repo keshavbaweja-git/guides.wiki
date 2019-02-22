@@ -19,3 +19,26 @@ import static org.apache.commons.lang3.time.DurationFormatUtils.formatDurationHM
         return formatDurationHMS(millis);
     }
 ```
+
+### Logback configuration
+```
+<?xml version="1.0" encoding="UTF-8"?>
+
+<configuration>
+
+    <appender name="STDOUT" class="ch.qos.logback.core.ConsoleAppender">
+        <encoder>
+            <pattern>%d{yyyy-MM-dd HH:mm:ss.SSS} [%thread] %-5level %c{5}:%L - %msg%n</pattern>
+        </encoder>
+    </appender>
+
+    <logger name="com.company.division" level="INFO" additivity="false">
+        <appender-ref ref="STDOUT" />
+    </logger>
+
+    <root level="INFO">
+        <appender-ref ref="STDOUT" />
+    </root>
+
+</configuration>
+```
