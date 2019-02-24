@@ -22,3 +22,5 @@
 ### Install without dependencies
 `rpm -ivh --nodeps <pkg_name>`
 
+### List all files of an installed package
+`rpm -ql <pkg_name>`
