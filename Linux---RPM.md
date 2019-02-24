@@ -13,6 +13,9 @@
 ### Check dependencies
 `rpm -qpR <pkg_name>`
 
+
+
+
 -q : Query a package
 
 -p : List capabilities this package provides
@@ -24,3 +27,6 @@
 
 ### List all files of an installed package
 `rpm -ql <pkg_name>`
+
+
+[Reference](https://www.tecmint.com/20-practical-examples-of-rpm-commands-in-linux/)
