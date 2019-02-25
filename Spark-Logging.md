@@ -41,8 +41,12 @@
         </dependency>
 
 ```
+2. add following libraries under "libs"
+```
+```
 
-2. Configure driver and executor classpaths
+3. Configure driver and executor classpaths
+
 ```
 $SPARK_HOME/bin/spark-submit \
 --master $SPARK_MASTER  \
