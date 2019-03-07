@@ -99,7 +99,17 @@ To avoid overwrites on reruns, add a parameter "creates" with value set to path 
     tags:
     - stop-slave
 ```
+### Execute a task conditionally
+```
+  - name: Create "current" symbolic link
+    file:
+      src: "{{ base_folder }}/{{ version }}"
+      path: "{{ base_folder }}/current"
+      state: link
+    when: do_not_update_current is undefined
+```
+If the above is executed as `ansible-playbook <pb.yml> -e "do_not_update_current=''"`, the task above will not be executed
 
 ### Running Strategies 
-**Linear (default)** - Ansible completes execution of a task on all hosts before it proceeds with execution of next task on any host.
-**Free** - Ansible initiates execution of next task on a host as soon as the previous task completes on that host.
+- **Linear (default)** - Ansible completes execution of a task on all hosts before it proceeds with execution of next task on any host.
+- **Free** - Ansible initiates execution of next task on a host as soon as the previous task completes on that host.
