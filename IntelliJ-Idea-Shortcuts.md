@@ -1,5 +1,7 @@
 |Description|Shortcut|
 |-----------|--------|
+|Format Code|Ctrl + Alt + L|
+|Organize imports|Ctrl + Alt + O|
 |Search a class by name|Ctrl + N|
 |Search everywhere| Press Shift two times|
 |Navigate Back|Ctrl + Alt + Left|
