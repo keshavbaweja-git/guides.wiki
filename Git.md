@@ -1,6 +1,7 @@
 |Description|Command|
 |-----------|-------|
 |Clone a repo|`git clone <repo_url>`|
+|Display HEAD commit id|`git rev-parse HEAD` <br> `git rev-parse --short HEAD`|
 |Show remote url|`git remote show origin` <br> `git config --get remote.origin.url`|
 |Set remote|`git remote add origin <remote_url>`|
 |List all branches|`git branch --all`|
