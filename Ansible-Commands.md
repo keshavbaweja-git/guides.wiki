@@ -110,6 +110,30 @@ To avoid overwrites on reruns, add a parameter "creates" with value set to path 
 ```
 If the above is executed as `ansible-playbook <pb.yml> -e "do_not_update_current=''"`, the task above will not be executed
 
+### Delete folders older than 30 days
+```
+  tasks:
+  - name: Display current host name
+    debug:
+      msg: "{{ ansible_fqdn }}"
+
+  - name: Folders older than 30 days
+    find:
+      paths: "/a/b/c"
+      age: 30d
+      file_type: directory
+    register: "folders_to_delete"
+
+  - name: Display folders
+    debug:
+      var: "folders_to_delete"
+
+  - name: Remove folders
+    file:
+      path: "{{ item.path }}"
+      state: absent
+    with_items: "{{ folders_to_delete.files }}"
+```
 ### Running Strategies 
 - **Linear (default)** - Ansible completes execution of a task on all hosts before it proceeds with execution of next task on any host.
 - **Free** - Ansible initiates execution of next task on a host as soon as the previous task completes on that host.
