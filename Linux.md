@@ -3,6 +3,7 @@
 |Force df output to one line per file system mapping|`df  -Ph`|
 |List largest folders under current folder|`du -sh * \| sort -hr \| head -n10`<br> ` du -a . \| sort -n -r \| head -n 20`|
 |Delete files older than 5 days|`find /path/to/files -mtime +5 -exec rm {} \;`|
+|Find directories under current folder modfied more than 10 days ago|`find .  -maxdepth 1 -type d -mtime +10`|
 |Linux Distribution Information|`lsb_release -a`|
 |Linux Kernel Version|`uname -a`|
 |Linux CPU build|`uname -m`|
