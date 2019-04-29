@@ -17,5 +17,6 @@
 |Find the directory where current executing script is hosted|`DIR="$( cd "$( dirname "${BASH_SOURCE[0]}" )" >/dev/null 2>&1 && pwd )"`|
 |Delete last line in file|`sed -i '$ d' <file>`|
 |Create alias|`set aliasName='command'`|
+|Run a process in background and redirect outputs|`./scriptName > fileName 2>&1 &`|
 ### Parse command line arguments in bash
 https://stackoverflow.com/questions/192249/how-do-i-parse-command-line-arguments-in-bash
