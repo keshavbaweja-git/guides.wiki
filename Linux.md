@@ -18,5 +18,8 @@
 |Delete last line in file|`sed -i '$ d' <file>`|
 |Create alias|`set aliasName='command'`|
 |Run a process in background and redirect outputs|`./scriptName > fileName 2>&1 &`|
+|Create a symbolic link to a folder|`ln -s <target> <link>`|
+
+
 ### Parse command line arguments in bash
 https://stackoverflow.com/questions/192249/how-do-i-parse-command-line-arguments-in-bash
