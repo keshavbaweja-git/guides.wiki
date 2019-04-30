@@ -19,6 +19,7 @@
 |Create alias|`set aliasName='command'`|
 |Run a process in background and redirect outputs|`./scriptName > fileName 2>&1 &`|
 |Create a symbolic link to a folder|`ln -s <target> <link>`|
+|Which shell I am using|`echo $0`|
 
 
 ### Parse command line arguments in bash
