@@ -9,6 +9,7 @@
 |View logs|`kubectl logs $POD_NAME`|
 |List environment variables in pod with one container|`kubectl exec $POD_NAME env`|
 |Start bash session inside a single container in a pod|`kubectl exec -ti $POD_NAME bash`|
+|Export deployment yaml from server|`kubectl get deployment <deployment_name> -o yaml --export`|
 
 
 
