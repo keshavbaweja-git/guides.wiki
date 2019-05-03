@@ -21,6 +21,11 @@
 |Create a symbolic link to a folder|`ln -s <target> <link>`|
 |Which shell I am using|`echo $0`|
 
+### List sizes of folders
+```
+du -h --max-depth=1 | sort -hr
+
+```
 
 ### Parse command line arguments in bash
 https://stackoverflow.com/questions/192249/how-do-i-parse-command-line-arguments-in-bash
