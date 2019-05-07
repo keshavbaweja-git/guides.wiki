@@ -19,7 +19,7 @@
 |Run a process in background and redirect outputs|`./scriptName > fileName 2>&1 &`|
 |Create a symbolic link to a folder|`ln -s <target> <link>`|
 |Which shell I am using|`echo $0`|
-
+|Find files which do not contain a particular text|`grep -v <text>`|
 ### List sizes of folders
 ```
 du -h --max-depth=1 | sort -hr
