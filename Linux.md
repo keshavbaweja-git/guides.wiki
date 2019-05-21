@@ -20,6 +20,8 @@
 |Create a symbolic link to a folder|`ln -s <target> <link>`|
 |Which shell I am using|`echo $0`|
 |Find files which do not contain a particular text|`grep -v <text>`|
+|List processes of a users sorted by start time|`ps -u <uid> -o pid,pcpu,pmem,user,args,etime,cmd --sort=start_time`|
+
 ### List sizes of folders
 ```
 du -h --max-depth=1 | sort -hr
