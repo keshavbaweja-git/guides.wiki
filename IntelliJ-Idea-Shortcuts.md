@@ -14,3 +14,4 @@
 |Import class|Alt + Enter|
 |Method Call Hierarchy|Ctrl + Alt + H|
 |Minimize Tool Window(s)|Shift + Escape|
+|Rename ignoring comments and text|Shift + F6 + F6|
