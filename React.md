@@ -15,5 +15,7 @@ const reduxStore = createStore(combinedReducers);
 ### react-redux design
 
 State-->Provider-->App-->Connect-->Component
+
+Redux does not automatically detect action creators being called.
                         
  
