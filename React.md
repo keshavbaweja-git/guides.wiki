@@ -12,3 +12,8 @@ reducerKey2: reducer2
 
 const reduxStore = createStore(combinedReducers);
 ```
+### react-redux design
+
+State-->Provider-->App-->Connect-->Component
+                        
+ 
