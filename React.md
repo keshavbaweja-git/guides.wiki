@@ -17,5 +17,10 @@ const reduxStore = createStore(combinedReducers);
 State-->Provider-->App-->Connect-->Component
 
 Redux does not automatically detect action creators being called.
+
+Rules of reducers - 
+ - must return any value other than 'undefined'
+ - Pure functions; (state V, action V+1) = state V+1; no external calls
+ - must not mutate input state argument, instead should return a new state object/array
                         
  
