@@ -1,5 +1,7 @@
 |Description|Command|
 |-----------|-------|
+|View current context|`kubectl config current-context`|
+|Use a context|`kubectl config use <context-name>`|
 |View cluster info|`kubectl cluster info`|
 |View nodes in cluster|`kubectl get nodes`|
 |Launch an app|`kubectl run <app_name> \`  <br> `--image=<image_name> \` <br> `--port=<port_number> \`|
