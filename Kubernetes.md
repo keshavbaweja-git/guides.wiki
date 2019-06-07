@@ -28,3 +28,14 @@ echo Name of the Pod: $POD_NAME
 curl http://localhost:8001/api/v1/namespaces/default/pods/$POD_NAME/proxy/
 ```
 
+### Concepts
+- Pods are fungible resources.
+- Each Pod gets an IP address, however applications can't rely on this IP address for routing. This IP address changes with Pod restarts.
+- A Service is an abstraction that defines a logical set of Pods and  a policy by which to access them.
+- Set of Pods targeted by a Service is determined by a "Selector" defined in Service spec.
+- Every node in a Kubernetes cluster runs a kube-proxy. A kube-proxy is responsible for implementing a form of Virtual IP for services of type other than ExternalName.
+- Why Kubernetes cluster does not use round robin DNS routing?
+  - DNS implementations have a history of not respecting TTL on DNS records.
+  - Applications can look up DNS records initially and cache them for all subsequent requests.
+  - Low or zero TTL on DNS records could impose high load on DNS server, impacting performance.
+- When a Pod is run on a node, the kubelet adds a set of environment variables for each active Service.
