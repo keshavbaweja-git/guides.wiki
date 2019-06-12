@@ -14,6 +14,7 @@
 |Export deployment yaml from server|`kubectl get deployment <deployment_name> -o yaml --export`|
 |Apply all manifests under a folder to cluster|`kubectl apply -f <folder>`|
 |Delete all manifests under a folder from cluster|`kubectl delete -f <folder>`|
+|List all container images in a pod|[List all container images in a pod](https://kubernetes.io/docs/tasks/access-application-cluster/list-all-running-container-images/)|
 
 
 
