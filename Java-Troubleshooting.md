@@ -13,3 +13,7 @@
 
 ### top command
 - [Undertand top command output](https://linuxaria.com/howto/understanding-the-top-command-on-linux)
+
+### top %cpu greater than 100
+On multi-core systems, you can see percentages of CPU usage are greater than 100%. You can toggle this behavior by hitting Shift + i while top is running to show the overall percentage of available CPUs in use. 
+[top cpu% greater than 100](https://askubuntu.com/questions/707203/top-command-on-ubuntu-multicore-cpu-shows-cpu-usage-100)
