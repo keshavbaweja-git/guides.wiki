@@ -10,3 +10,6 @@
 ### Generate Thread dump
 - `jstack -l  <pid> > <file-path>`
 - [Generate Thread dump](https://dzone.com/articles/how-to-take-thread-dumps-7-options)
+
+### top command
+- [Undertand top command output](https://linuxaria.com/howto/understanding-the-top-command-on-linux)
