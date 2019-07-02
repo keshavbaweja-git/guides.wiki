@@ -31,3 +31,8 @@ du -a . | sort -n -r | head -n 20
 
 ### Parse command line arguments in bash
 https://stackoverflow.com/questions/192249/how-do-i-parse-command-line-arguments-in-bash
+
+### Handle 10 or more arguments in bash function
+Use curly braces to set them off:
+`echo "${10}"`
+[10 or more bash function arguments](https://stackoverflow.com/questions/4912733/how-to-handle-more-than-10-parameters-in-shell)
