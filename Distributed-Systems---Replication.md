@@ -2,10 +2,10 @@
 - **Why Replicate**
   - Reduce Latency, by keeping data geographically close to users
   - Increase Availability, by having copies on data on multiple machines
-  - Increase Read Throughput, by scaling out the number of machines that can server read queries
+  - Increase Read Throughput, by scaling out the number of machines that can serve read queries
 - Data changes bring complexity to replication solution, if data never changed there would not be need to further synchronize data across machines.
 - For this discussion, assume that the database is small enough to fit in one node.
-- **Replica **- each node that stores a copy of the database
+- **Replica** - each node that stores a copy of the database
 - Every write to the database needs to be processed by every replica
 
 ### Leader based replication (also known as active/passive or master/slave replication)
@@ -14,7 +14,7 @@
 - Whenever Leader writes data to it's local storage, it also sends the data change to all its followers as part of a replication log or change stream.
 - Each Follower takes the log from Leader and updates its local copy of database accordingly
 - For reads, clients can issue requests to Leader or any of the followers
-Examples (PostgresSQL, MySQL, Oracle DataGuard, MongoDB, Kafka, RabbitMQ
+Examples (PostgresSQL, MySQL, Oracle DataGuard, MongoDB, Kafka, RabbitMQ)
 
 Leader based replication can be synchronous or asynchronous
 ### Synchronous Replication
@@ -28,7 +28,7 @@ It is impractical for all Followers to be set up with Synchronous Replication. O
 #### Statement Based Replication
 The leader logs every write request (statement) that it executes and sends that statement log to followers. For a relational database it means every INSERT, UPDATE and DELETE statement is forwarded to the followers. There are several issues with this approach - 
 - Non-deterministic functions in statements such as NOW() will result in different data on Followers
-- If statements use an auto incrementing column or rely on existing data in dataase, they must be executed in exact same order on all replicas.
+- If statements use an auto incrementing column or rely on existing data in database, they must be executed in exact same order on all replicas.
 - Statements that have side effects (triggers, stored procedure, UDFs) may result in incorrect or duplication of actions. 
 
 #### Write Ahead Log (WAL) Shipping
@@ -39,7 +39,7 @@ Main disadvantage of this method is that WAL describes data at a very low level 
 A logical log for a relational database is usually a  sequence of records describing writes to a database table at the granularity of a row. Logical log is decoupled from storage engine internals.
 
 #### Trigger based replication
-Statement, WAL and Logical log replication are all implemented by database system. In some replication scenarios, there might be need for additional flexibility, like controlling the data subset that gets replicated. Triggers and Stored procedures offer this flexibility, allowing application to control the replication parameters. Trigger bases replication has greater overhead than other three replication methods.
+Statement, WAL and Logical log replication are all implemented by database system. In some replication scenarios, there might be need for additional flexibility, like controlling the data subset that gets replicated. Triggers and Stored procedures offer this flexibility, allowing application to control the replication parameters. Trigger based replication has greater overhead than other three replication methods.
 
 ### Problems with Replication Lag
 It is impractical to set up a fully synchronous cluster based on Leader-based replication. Greater is the number of follower nodes in a cluster, greater are the chances that one of the follower node will be down or unreachable by network. Thus in real world most replication set ups are asynchronous. 
