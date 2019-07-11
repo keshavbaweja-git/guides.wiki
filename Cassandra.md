@@ -33,13 +33,30 @@ These two don't allow range and aggregate queries
 ### Composite Primary Key  
 ```
 PK1:CK-a1:CK-b1:rest of the columns1
-	CK-a2:CK-b2:rest of the columns2
+    CK-a2:CK-b2:rest of the columns2
 ```
 - Rows are sorted by values of clustering keys
 - Rows for same partition key are stored together.
 - Presence of Partition Key leads to some restrictions on query model.
 - Look up by column values can be prohibitively expensive.
 - Cassandra has restrictions on columns that can be used in lookups.
+
+### Restrictions on Partition Key
+- All columns of a Partition Key should be restricted in a query 
+- Only IN and = opertaors are allowed on Partition Key
+- Range and Like operators are not allowed on Partition Key
+- ORDER BY is not supported on Partition Key 
+### Restrictions on Clustering Key
+### Restrictions on Secondary index
+- Secondary index is used to access data based on a column that is not part of the primary key.
+- Secondary index is stored in a separate column family.
+- Best used when indexed column does not have very high cardinality.
+- Secondary index is stored on one node only and is not replicated to other nodes.
+- Every query on secondary index is forwarded to all nodes in the cluster, and can be an expensive operation.
+- On a large cluster, secondary index queries can display poor performance.
+- Secondary index should not be used for column family that is updated frequently
+- Secondary index should not be defined for Counter columns
+
 
 
 
