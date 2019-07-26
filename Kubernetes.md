@@ -40,3 +40,20 @@ curl http://localhost:8001/api/v1/namespaces/default/pods/$POD_NAME/proxy/
   - Applications can look up DNS records initially and cache them for all subsequent requests.
   - Low or zero TTL on DNS records could impose high load on DNS server, impacting performance.
 - When a Pod is run on a node, the kubelet adds a set of environment variables for each active Service.
+
+### Components
+#### kube-apiserver
+- Provides a REST API, coordintates cluster management
+#### ETCD Cluster
+- Distributed Key-Value store
+- Cluster information
+#### kube-scheduler
+- Identifies the node for pod placement
+#### Controller Manager
+- Node Controller
+- Replication Controller
+#### Container Runtime Environment (Docker, ContainerD)
+#### kubelet
+- Agent that run on each worker node
+#### kube-proxy
+- Configures routing on nodes leveraging IP Tables.
