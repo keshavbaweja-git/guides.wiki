@@ -38,10 +38,21 @@
 |Export a Deployment as yaml|`kubectl get deployment <deployment_name> -o yaml --export`|
 |Scale a replica-set|`kubectl scale rs <rs-name> --replicas=5`|
 
+### Create resources imperatively
+```
+# Create a Deployment
+kubectl run <deployment-name> --image=<image-name> --replicas=3 --labels app=frontend --expose --port=<port-number> 
 
-|Description|Command|
-|-----------|-------|
-|Launch an app|`kubectl run <app_name> \`  <br> `--image=<image_name> \` <br> `--port=<port_number> \`|
+# Create a Pod
+kubectl run <pod-name> --image=<image-name> --generator=run-pod/v1 --replicas=3 --labels app=frontend --expose --port=<port-number> 
+
+# Create a Replica Set
+kubectl run <rs-name> --image=<image-name> --generator=run/v1 --replicas=3 --labels app=frontend --expose --port=<port-number> 
+
+# Create a Service
+kubectl expose pod redis --port=6379 --name redis-service --dry-run -o yaml
+kubectl create service clusterip <service-name>--tcp=6379:6379 --dry-run -o yaml
+```
 
 
 ### Export Pod Name
