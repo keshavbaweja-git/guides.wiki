@@ -1,13 +1,29 @@
+### Cluster
+|Description|Command|
+|-----------|-------|
+|View cluster info|`kubectl cluster info`|
+|View nodes in cluster|`kubectl get nodes`|
+
+
+### Context
 |Description|Command|
 |-----------|-------|
 |View current context|`kubectl config current-context`|
 |Use a context|`kubectl config use <context-name>`|
-|View cluster info|`kubectl cluster info`|
-|View nodes in cluster|`kubectl get nodes`|
+
+### List Resources
+|Description|Command|
+|-----------|-------|
+|View pods|`kubectl get pods`|
+|View pod|`kubectl get pod <pod-name>`|
+|Describe pod|`kubectl describe pod <pod-name>`|
+|View deployments|`kubectl get deployments`|
+|View deployment|`kubectl get deployment <deployment-name>`|
+|Describe deployment|`kubectl describe deployment <deployment-name>`|
+
+|Description|Command|
+|-----------|-------|
 |Launch an app|`kubectl run <app_name> \`  <br> `--image=<image_name> \` <br> `--port=<port_number> \`|
-|List deployments|`kubectl get deployments`|
-|List pods|`kubectl get pods`|
-|Describe pods|`kubectl describe pods`|
 |View logs|`kubectl logs $POD_NAME`|
 |List environment variables in pod with one container|`kubectl exec $POD_NAME env`|
 |Start bash session inside a single container in a pod|`kubectl exec -ti $POD_NAME bash`|
