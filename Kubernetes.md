@@ -21,17 +21,25 @@
 |View deployment|`kubectl get deployment <deployment-name>`|
 |Describe deployment|`kubectl describe deployment <deployment-name>`|
 
+### Pod management
+|Description|Command|
+|-----------|-------|
+|View logs|`kubectl logs <pod-name>`|
+|List environment variables in a pod with one container|`kubectl exec <pod-name> env`|
+|Start bash session inside a single container in a pod|`kubectl exec -ti <pod-name> bash`|
+|Force delete a pod|`kubectl delete pods <pod_name> --grace-period=0 --force -n <namespace>`|
+|List all container images in a pod|[List all container images in a pod](https://kubernetes.io/docs/tasks/access-application-cluster/list-all-running-container-images/)|
+
+#### Resource management
+|Description|Command|
+|-----------|-------|
+|Create resources described in manifest file/folder|`kubectl apply -f <folder> --recursive`|
+|Delete resources described in manifest file/files in a folder|`kubectl delete -f <folder> --recursive`|
+|Export a Deployment as yaml|`kubectl get deployment <deployment_name> -o yaml --export`|
+
 |Description|Command|
 |-----------|-------|
 |Launch an app|`kubectl run <app_name> \`  <br> `--image=<image_name> \` <br> `--port=<port_number> \`|
-|View logs|`kubectl logs $POD_NAME`|
-|List environment variables in pod with one container|`kubectl exec $POD_NAME env`|
-|Start bash session inside a single container in a pod|`kubectl exec -ti $POD_NAME bash`|
-|Export deployment yaml from server|`kubectl get deployment <deployment_name> -o yaml --export`|
-|Apply all manifests under a folder to cluster|`kubectl apply -f <folder>`|
-|Delete all manifests under a folder from cluster|`kubectl delete -f <folder>`|
-|List all container images in a pod|[List all container images in a pod](https://kubernetes.io/docs/tasks/access-application-cluster/list-all-running-container-images/)|
-|Force delete a pod|`kubectl delete pods <pod_name> --grace-period=0 --force -n <namespace>`|
 
 
 ### Export Pod Name
