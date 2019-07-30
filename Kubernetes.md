@@ -11,6 +11,11 @@
 |View current context|`kubectl config current-context`|
 |Use a context|`kubectl config use <context-name>`|
 
+A Context comprises 
+- Cluster
+- Namespace
+- User
+
 ### List Resources
 |Description|Command|
 |-----------|-------|
@@ -41,13 +46,30 @@
 ### Create resources imperatively
 ```
 # Create a Deployment
-kubectl run <deployment-name> --image=<image-name> --replicas=3 --labels app=frontend --expose --port=<port-number> 
+kubectl run <deployment-name> \ 
+--image=<image-name> \
+--replicas=3 \
+--labels app=frontend \ 
+--expose \
+--port=<port-number> 
 
 # Create a Pod
-kubectl run <pod-name> --image=<image-name> --generator=run-pod/v1 --replicas=3 --labels app=frontend --expose --port=<port-number> 
+kubectl run <pod-name> \
+--generator=run-pod/v1 \ 
+--image=<image-name> \
+--replicas=3 \
+--labels app=frontend \
+--expose \
+--port=<port-number>  
 
 # Create a Replica Set
-kubectl run <rs-name> --image=<image-name> --generator=run/v1 --replicas=3 --labels app=frontend --expose --port=<port-number> 
+kubectl run <rs-name> \ 
+--generator=run/v1 \
+--image=<image-name> \
+--replicas=3 \
+--labels app=frontend \ 
+--expose \
+--port=<port-number> 
 
 # Create a Service
 kubectl expose pod redis --port=6379 --name redis-service --dry-run -o yaml
