@@ -42,6 +42,7 @@ A Context comprises
 |Delete resources described in manifest file/files in a folder|`kubectl delete -f <folder> --recursive`|
 |Export a Deployment as yaml|`kubectl get deployment <deployment_name> -o yaml --export`|
 |Scale a replica-set|`kubectl scale rs <rs-name> --replicas=5`|
+|Delete all resources in a namespace|`kubectl delete all --all -n <namespace>`|
 
 ### Create resources imperatively
 ```
@@ -72,10 +73,49 @@ kubectl run <rs-name> \
 --port=<port-number> 
 
 # Create a Service
-kubectl expose pod redis --port=6379 --name redis-service --dry-run -o yaml
-kubectl create service clusterip <service-name>--tcp=6379:6379 --dry-run -o yaml
-```
+kubectl expose pod \
+<pod-name> \
+--name <service-name> \
+--port <container-port> \
+--dry-run
+-o yaml
 
+kubectl expose pod \
+redis \
+--name redis-service \
+--port=6379 \
+--dry-run \ 
+-o yaml
+
+kubectl create service \
+<service-type> \ 
+// clusterip, nodeport, loadbalancer, externalname
+<service-name> \
+--tcp <service-port:container-port> \
+--dry-run \
+-o yaml 
+
+kubectl create service \ 
+clusterip \ 
+my-clusterip-service \
+--tcp=6379:6379 \
+--dry-run \
+-o yaml
+```
+### Rollout
+```
+# Rollout history
+kubectl rollout history \
+deployment <deployment-name>
+
+# Rollout status
+kubectl rollout status \
+deployment <deployment-name>
+
+### Rollout undo
+kubectl rollout undo \
+deployment <deployment-name>
+```
 
 ### Export Pod Name
 ```
