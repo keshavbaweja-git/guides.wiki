@@ -112,11 +112,16 @@ deployment <deployment-name>
 kubectl rollout status \
 deployment <deployment-name>
 
-### Rollout undo
+# Rollout undo
 kubectl rollout undo \
 deployment <deployment-name>
 ```
-
+### Set image
+```
+kubectl set image \
+deployment <deployment-name> \
+<container-name>=<image-name>
+```
 ### Export Pod Name
 ```
 export POD_NAME=$(kubectl get pods -o go-template --template '{{range .items}}{{.metadata.name}}{{"\n"}}{{end}}')
