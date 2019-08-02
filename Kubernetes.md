@@ -122,6 +122,16 @@ kubectl set image \
 deployment <deployment-name> \
 <container-name>=<image-name>
 ```
+### Create a configmap
+```
+kubectl create configmap <configmap-name> --from-env-file <path-to-env-file>
+```
+
+### Replace an existing configmap
+```
+kubectl create configmap <configmap-name> --from-env-file <path-to-env-file> -o yaml --dry-run | kubectl replace -f -
+```
+
 ### Export Pod Name
 ```
 export POD_NAME=$(kubectl get pods -o go-template --template '{{range .items}}{{.metadata.name}}{{"\n"}}{{end}}')
