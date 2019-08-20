@@ -20,7 +20,7 @@
 |Create a symbolic link to a folder|`ln -s <target> <link>`|
 |Which shell I am using|`echo $0`|
 |Find files which do not contain a particular text|`grep -v <text>`|
-|List processes of a users sorted by start time|`ps -u <uid> -o pid,pcpu,pmem,user,args,etime,cmd --sort=start_time`|
+|List processes of a users sorted by start time|`ps -u <uid>  -o pid,ppid,lstart,cmd --sort=cmd`|
 
 ### List sizes of folders
 ```
