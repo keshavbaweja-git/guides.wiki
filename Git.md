@@ -34,6 +34,7 @@
 |Description|Command|
 |-----------|-------|
 |List files in a commit|`git diff-tree --no-commit-id --name-only -r <commit_id>`|
+|View changes in staged area|`git diff --staged`|
 |View changes in a commit id|`git diff <commit-id>~ <commit-id>`|
 |View changes in a commit id|`git show <commit-id>`|
 |View unpushed commits|`git log origin/master..HEAD`|
