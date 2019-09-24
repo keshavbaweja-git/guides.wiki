@@ -1,8 +1,9 @@
 ### Set up a redis server and redis-cli container
 ```
-sudo docker network create redis
-sudo docker run --name redis-1 --network redis -p 6379:6379 -d redis
-sudo docker run -it --network redis --rm redis redis-cli -h redis-1
+docker network create redis-net
+docker run -d --name redis-server-1 --network redis-net -p 6379:6379 --mount source=redis-data,target=/data \
+redis redis-server --appendonly yes
+docker run -it --name redis-client-1 --network redis-net redis redis-cli -h redis-server-1
 ```
 |Description|Command|
 |-----------|-------|
@@ -15,4 +16,3 @@ sudo docker run -it --network redis --rm redis redis-cli -h redis-1
 |Cluster replicas|`cluster replicas`|
 |Cluster slot distribution|`cluster slots`|
 |Hash slot for a key|`cluster keyslot <key>`|
-
