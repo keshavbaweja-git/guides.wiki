@@ -40,3 +40,8 @@ git branch -m old-name new-name
 git push origin -u new-name
 
 ```
+
+### Git Configuration
+```
+git config --global http.proxy <proxy-host>:<proxy-port>
+```
