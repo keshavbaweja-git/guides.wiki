@@ -36,3 +36,15 @@ https://stackoverflow.com/questions/192249/how-do-i-parse-command-line-arguments
 Use curly braces to set them off:
 `echo "${10}"`
 [10 or more bash function arguments](https://stackoverflow.com/questions/4912733/how-to-handle-more-than-10-parameters-in-shell)
+
+### Monitor system performance
+```
+# Produce per CPU utilization stats for all CPU cores with a frequency of 1 sec
+mpstat -P ALL 1
+
+# Produce per process utilization stats for all processes with a frequency of 1 sec
+pidstat 1
+
+# CPU Architecture
+lscpu
+```
