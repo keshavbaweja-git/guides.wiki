@@ -16,6 +16,11 @@ r.expr(["jobs"]).map(
 )
 ```
 
+### Currently executing queries
+```
+r.db("rethinkdb").table("jobs").filter({type: 'query'})
+```
+
 ### System information
 ```
 r.expr(["current_issues", "jobs", "stats", "server_config", "server_status",
