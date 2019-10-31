@@ -22,6 +22,7 @@
 |Find files which do not contain a particular text|`grep -v <text>`|
 |List processes of a users sorted by start time|`ps -u <uid>  -o pid,ppid,lstart,cmd --sort=cmd`|
 |List pid based on filter condition|`ps -ef \| grep <searchText> \| grep -v grep \| awk '{print $2}'`|
+|Find pid listening on a port|`netstat -tulpn | grep ":<port>"`|
 ### List sizes of folders
 ```
 du -h --max-depth=1 | sort -hr
