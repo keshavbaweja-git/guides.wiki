@@ -1,28 +1,67 @@
+### System Information
+```
+# Force df output to one line per file system mapping
+df  -Ph
+
+# Linux Distribution Information
+lsb_release -a
+
+# Linux Kernel Version
+uname -a
+
+# Linux CPU build
+uname -m
+```
+
+### Search
+```
+# Find directories under current folder modified more than 10 days ago
+find .  -maxdepth 1 -type d -mtime +10
+
+# Delete files older than 5 days
+find /path/to/files -mtime +5 -exec rm {} \;
+
+# Search for a pattern in all files under current directory recursively
+grep -r <pattern> *
+
+# Find oldest file under a folder
+ls -lth <folder> | tail -1 
+
+# Find files which do not contain a particular text
+grep -v <text>
+
+# Find the directory where current executing script is hosted
+DIR="$( cd "$( dirname "${BASH_SOURCE[0]}" )" >/dev/null 2>&1 && pwd )"
+
+```
+
+### zip, tar
+```
+# Zip a folder recursively
+zip -r <archive_name> <path_to_folder>
+
+# Untar a tar.gz archive
+tar -xvzf <archive_name.tar.gz>
+
+# List contents of a zip file
+less <zipfile> 
+unzip -l <zipfile>
+
+```
 |Description|Command|
 |-----------|-------|
-|Force df output to one line per file system mapping|`df  -Ph`|
-|Delete files older than 5 days|`find /path/to/files -mtime +5 -exec rm {} \;`|
-|Find directories under current folder modfied more than 10 days ago|`find .  -maxdepth 1 -type d -mtime +10`|
-|Linux Distribution Information|`lsb_release -a`|
-|Linux Kernel Version|`uname -a`|
-|Linux CPU build|`uname -m`|
-|Search for a pattern in all files<br> under current directory recursively|`grep -r <pattern> *`|
-|Zip a folder recursively|`zip -r <archive_name> <path_to_folder>`|
-|Untar a tar.gz archive|`tar -xvzf <archive_name.tar.gz>`|
 |Transfer file from local machine to remote Unix box|`pscp <local_file_path> <user_name>@<server>:<remote_file_path>`|
 |Copy a folder recursively|`cp -R <path_to_source> <path_to_destination/>`|
-|Find oldest file under a folder|`ls -lth <folder> \| tail -1`| 
-|List contents of a zip file|`less <zipfile>` <br> `unzip -l <zipfile>`|
 |Find the directory where current executing script is hosted|`DIR="$( cd "$( dirname "${BASH_SOURCE[0]}" )" >/dev/null 2>&1 && pwd )"`|
 |Delete last line in file|`sed -i '$ d' <file>`|
 |Create alias|`set aliasName='command'`|
 |Run a process in background and redirect outputs|`./scriptName > fileName 2>&1 &`|
 |Create a symbolic link to a folder|`ln -s <target> <link>`|
 |Which shell I am using|`echo $0`|
-|Find files which do not contain a particular text|`grep -v <text>`|
 |List processes of a users sorted by start time|`ps -u <uid>  -o pid,ppid,lstart,cmd --sort=cmd`|
 |List pid based on filter condition|`ps -ef \| grep <searchText> \| grep -v grep \| awk '{print $2}'`|
 |Find pid listening on a port|`netstat -tulpn | grep ":<port>"`|
+
 ### List sizes of folders
 ```
 du -h --max-depth=1 | sort -hr
