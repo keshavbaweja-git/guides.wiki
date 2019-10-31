@@ -48,19 +48,43 @@ less <zipfile>
 unzip -l <zipfile>
 
 ```
-|Description|Command|
-|-----------|-------|
-|Transfer file from local machine to remote Unix box|`pscp <local_file_path> <user_name>@<server>:<remote_file_path>`|
-|Copy a folder recursively|`cp -R <path_to_source> <path_to_destination/>`|
-|Find the directory where current executing script is hosted|`DIR="$( cd "$( dirname "${BASH_SOURCE[0]}" )" >/dev/null 2>&1 && pwd )"`|
-|Delete last line in file|`sed -i '$ d' <file>`|
-|Create alias|`set aliasName='command'`|
-|Run a process in background and redirect outputs|`./scriptName > fileName 2>&1 &`|
-|Create a symbolic link to a folder|`ln -s <target> <link>`|
-|Which shell I am using|`echo $0`|
-|List processes of a users sorted by start time|`ps -u <uid>  -o pid,ppid,lstart,cmd --sort=cmd`|
-|List pid based on filter condition|`ps -ef \| grep <searchText> \| grep -v grep \| awk '{print $2}'`|
-|Find pid listening on a port|`netstat -tulpn | grep ":<port>"`|
+
+### Process
+```
+# List processes of a users sorted by start time
+ps -u <uid>  -o pid,ppid,lstart,cmd --sort=cmd
+
+# List pid based on filter condition
+ps -ef | grep <searchText> | grep -v grep | awk '{print $2}'
+
+# Find pid listening on a port
+netstat -tulpn | grep ":<port>"
+
+# Run a process in background and redirect outputs
+./scriptName > fileName 2>&1 &
+```
+### Copy
+```
+# Transfer file from local machine to remote Unix box
+pscp <local_file_path> <user_name>@<server>:<remote_file_path>
+
+# Copy a folder recursively
+cp -R <path_to_source> <path_to_destination/>
+```
+### Misc
+```
+# Delete last line in file
+sed -i '$ d' <file>`
+
+# Create alias
+set aliasName='command'
+
+# Create a symbolic link to a folder
+ln -s <target> <link>
+
+# Which shell I am using
+echo $0
+```
 
 ### List sizes of folders
 ```
