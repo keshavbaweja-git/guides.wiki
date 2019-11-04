@@ -15,8 +15,8 @@ uname -m
 
 ### Search
 ```
-# Find directories under current folder modified more than 10 days ago
-find .  -maxdepth 1 -type d -mtime +10
+# Delete directories recursively under current folder modified more than 1 day ago
+find . -type d -ctime +1 -exec rm -rf {} \;
 
 # Delete files older than 5 days
 find /path/to/files -mtime +5 -exec rm {} \;
