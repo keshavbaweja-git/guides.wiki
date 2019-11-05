@@ -37,16 +37,21 @@ DIR="$( cd "$( dirname "${BASH_SOURCE[0]}" )" >/dev/null 2>&1 && pwd )"
 
 ### zip, tar
 ```
-# Zip a folder recursively
-zip -r <archive_name> <path_to_folder>
-
-# Untar a tar.gz archive
-tar -xvzf <archive_name.tar.gz>
-
 # List contents of a zip file
 less <zipfile> 
 unzip -l <zipfile>
 
+# Zip a folder recursively
+zip -r <archive_name> <path_to_folder>
+
+# List contents of a tar 
+tar -tf <archive_name.tar.gz>
+
+# Untar a tar.gz archive
+tar -xvzf <archive_name.tar.gz>
+
+# Untar a tar.gz archive to a folder
+tar -xvzf <archive_name.tar.gz> -C <path-to-folder>
 ```
 
 ### Process
