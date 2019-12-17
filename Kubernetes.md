@@ -27,13 +27,28 @@ A Context comprises
 |Describe deployment|`kubectl describe deployment <deployment-name>`|
 
 ### Pod management
-|Description|Command|
-|-----------|-------|
-|View logs|`kubectl logs --follow <pod-name> <container-name>`|
-|List environment variables in a pod with one container|`kubectl exec <pod-name> env`|
-|Start bash session inside a single container in a pod|`kubectl exec -ti <pod-name> bash`|
-|Force delete a pod|`kubectl delete pods <pod_name> --grace-period=0 --force -n <namespace>`|
-|List all container images in a pod|[List all container images in a pod](https://kubernetes.io/docs/tasks/access-application-cluster/list-all-running-container-images/)|
+```
+# List pods
+kubectl get pods
+
+# List node name for a pod
+kubectl get pod -o=custom-columns=NAME:.metadata.name,STATUS:.status.phase,NODE:.spec.nodeName
+
+# View Logs
+kubectl logs --follow <pod-name> <container-name>
+
+# List environment variables in a pod with one container
+kubectl exec <pod-name> env
+
+# Start bash session inside a single container in a pod
+kubectl exec -ti <pod-name> bash
+
+# Force delete a pod
+kubectl delete pods <pod_name> --grace-period=0 --force -n <namespace>
+
+# List all container images in a pod
+# https://kubernetes.io/docs/tasks/access-application-cluster/list-all-running-container-images/
+```
 
 ### Resource management
 |Description|Command|
