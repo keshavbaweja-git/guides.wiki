@@ -1,15 +1,20 @@
 ### Cluster
-|Description|Command|
-|-----------|-------|
-|View cluster info|`kubectl cluster info`|
-|View nodes in cluster|`kubectl get nodes`|
+```
+# View cluster info
+kubectl cluster-info
 
+# View nodes in a cluster
+kubectl get nodes
+```
 
 ### Context
-|Description|Command|
-|-----------|-------|
-|View current context|`kubectl config current-context`|
-|Use a context|`kubectl config use <context-name>`|
+```
+# View current context
+kubectl config current-context
+
+# Use a context
+kubectl config use <context>
+```
 
 A Context comprises 
 - Cluster
@@ -187,3 +192,15 @@ curl http://localhost:8001/api/v1/namespaces/default/pods/$POD_NAME/proxy/
 |Controller Manager|Node Controller, Replication Controller|
 |kubelet|Agent that runs on each Worker node|
 |kube-proxy|Sets up network routing on nodes, using IP Tables|
+
+### Ingress Resource
+- Provide externally reachable URLs for services deployed in cluster
+- Load balancing
+- TLS termination
+- Routing (path based)
+- Name based virtual hosting
+
+### Ingress Rules
+- Host (optional) 
+- List of paths
+- Backend - Service Name + Port
