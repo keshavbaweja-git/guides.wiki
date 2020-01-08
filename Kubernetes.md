@@ -55,13 +55,21 @@ kubectl delete pods <pod_name> --grace-period=0 --force -n <namespace>
 # https://kubernetes.io/docs/tasks/access-application-cluster/list-all-running-container-images/
 ```
 
+### Scale
+```
+# Scale a Deployment
+kubectl scale deployment <deployment-name> --replicas <number>
+
+# Scale a ReplicaSet
+kubectl scale rs <rs-name> --replicas <number>
+```
+
 ### Resource management
 |Description|Command|
 |-----------|-------|
 |Create resources described in manifest file/folder|`kubectl apply -f <folder> --recursive`|
 |Delete resources described in manifest file/files in a folder|`kubectl delete -f <folder> --recursive`|
 |Export a Deployment as yaml|`kubectl get deployment <deployment_name> -o yaml --export`|
-|Scale a replica-set|`kubectl scale rs <rs-name> --replicas=5`|
 |Delete all resources in a namespace|`kubectl delete all --all -n <namespace>`|
 
 ### Create resources imperatively
