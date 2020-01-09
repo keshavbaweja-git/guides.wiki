@@ -63,7 +63,15 @@ kubectl scale deployment <deployment-name> --replicas <number>
 # Scale a ReplicaSet
 kubectl scale rs <rs-name> --replicas <number>
 ```
+### Rolling restart of a deployment
+```
+# Prior to 1.15
+kubectl patch deployment <deployment-name> -p \
+"{\"spec\":{\"template\":{\"metadata\":{\"annotations\":{\"date\":\"`date +'%s'`\"}}}}}"
 
+# 1.15 onwards
+kubectl rollout restart deployment <deployment-name>
+```
 ### Resource management
 |Description|Command|
 |-----------|-------|
