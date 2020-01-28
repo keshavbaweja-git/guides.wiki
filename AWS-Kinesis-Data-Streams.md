@@ -26,3 +26,6 @@ A producer publishes a data record to data stream for ingestion. A producer must
 #### Consumer
 #### Partition Key
 A partition key is a Unicode string with a maximum length of 256 bytes. An MD5 hash function is used to map partition key to 128-bit integer values and to map associated data records to shards. 
+
+### Quotas
+[Quotas](https://github.com/awsdocs/amazon-kinesis-data-streams-developer-guide/blob/master/doc_source/service-sizes-and-limits.md)
