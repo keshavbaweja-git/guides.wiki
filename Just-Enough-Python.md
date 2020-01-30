@@ -17,6 +17,12 @@ a = str(aInt)
 # Range - (0:n]
 range(n)
 
+# Add an element b to a list aList
+aList.append(b)
+
+# Add all elements of list bList to list aList
+aList.extend(bList)
+
 # Flatten an iterable
 def flattenList(array):
     res = []
