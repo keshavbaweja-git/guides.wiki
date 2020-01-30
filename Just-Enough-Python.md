@@ -23,6 +23,9 @@ aList.append(b)
 # Add all elements of list bList to list aList
 aList.extend(bList)
 
+# Iterate items in a dictionary
+for k, v in aDict.items():
+
 # Flatten an iterable
 def flattenList(array):
     res = []
