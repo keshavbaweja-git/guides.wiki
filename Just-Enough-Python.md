@@ -37,13 +37,18 @@ def flattenList(array):
     return res
 
 # Combinations of two iterables
-import iterables
-combos = iterables.combinations(a, b)
+import itertools
+combos = itertools.combinations(a, b)
 
 # Product of two iterables
-import iterables
-productList = list(iterables.product(a, b))
+import itertools
+productList = list(itertools.product(a, b))
 
+# Product of nested lists
+a = [[1,2], [3,4]]
+b = list(itertools.product(*a))
+b
+[(1, 3), (1, 4), (2, 3), (2, 4)]
 
 
 
