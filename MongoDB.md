@@ -33,6 +33,9 @@ mongo --host mongo1
 ### Write Concern
 - Level of acknowledgment requested from MongoDB instances for a write operation.
 - Expressed as `{w: <value>, j: <boolean>, timeout: <number>}`
+  - w - no. of mongod instances to which write operation has propagated
+  - j - write operation has been persisted to on-disk journal
+  - wtimeout - timeout specified to avoid indefinite blocking on client side
 
 ### Replica Set - Read Preference
 - By default, all clients read from Primary instance.
