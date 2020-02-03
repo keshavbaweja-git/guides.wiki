@@ -30,14 +30,14 @@ mongo --host mongo1
 - Secondary provides a copy of the dataset by asynchronously replicating Primary's OpLog entries
 - Arbiter does not hold any data itself, but offers a cheap mechanism to achieve quorum in replica set elections for Primary.
 
-### Write Concern
+#### Write Concern
 - Level of acknowledgment requested from MongoDB instances for a write operation.
 - Expressed as `{w: <value>, j: <boolean>, timeout: <number>}`
   - w - no. of mongod instances to which write operation has propagated
   - j - write operation has been persisted to on-disk journal
   - wtimeout - timeout specified to avoid indefinite blocking on client side
 
-### Replica Set - Read Preference
+#### Replica Set - Read Preference
 - By default, all clients read from Primary instance.
 - A read preference can be specified to alter this behaviour.
 - Read Preference consists of 
@@ -49,4 +49,11 @@ mongo --host mongo1
     - `secondaryPreferred`
   - Tag Set
   - Max Staleness Seconds
--  
+
+#### Client Communications
+- MongoDB drivers are designed to handle communications with both standalone server and a replica set.
+- By default, drivers route all read/write traffic Primary server of a replica set with no special configuration by the client application.
+- To establish a connection to a replica set, client application provides a list of seed nodes. This list does not need to include all members of the replica set.
+- MongoDB drivers adhere to Service Discovery and Monitoring spec, and constantly monitor replica set topology to keep track of primary and secondary servers.
+- Replica sets offer high availability in cases of network and server outages. If a primary server goes, MongoDB drivers automatically route the traffic to new Primary server once elected. However during the time when no identified Primary exists, driver will fail to execute operations successfully. If the application needs it, it can be configured to direct read operations to secondary servers during these time (via Read Preferences)
+- 
