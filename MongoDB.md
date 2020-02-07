@@ -56,4 +56,20 @@ mongo --host mongo1
 - To establish a connection to a replica set, client application provides a list of seed nodes. This list does not need to include all members of the replica set.
 - MongoDB drivers adhere to Service Discovery and Monitoring spec, and constantly monitor replica set topology to keep track of primary and secondary servers.
 - Replica sets offer high availability in cases of network and server outages. If a primary server goes, MongoDB drivers automatically route the traffic to new Primary server once elected. However during the time when no identified Primary exists, driver will fail to execute operations successfully. If the application needs it, it can be configured to direct read operations to secondary servers during these time (via Read Preferences)
-- 
+
+### Sharding 
+- Sharding or Partitioning is the process of splitting up dataset across multiple machines.
+- Why
+  - Increase scalability - increase read/write throughput with multiple machines serving requests
+  - Reduce latency - by placing shard/partition on machines based on geo-location proximity
+
+#### Components of a Sharded Cluster
+- Shard - A shard holds a subset/partition of the dataset. A shard can be deployed as a replica set.
+- Config Servers - Config servers hold cluster metadata information. Config Servers must be deployed as a replica set
+- Mongos - Query router for client application, can be deployed along side each client application instance.
+
+#### Sharding gotchas
+- Once shared, a collection can't be unsharded
+- Once shared, shard key can't be changed on a collection
+- From v4.2 onwards, it is possible to change the value of shard key on a document
+ 
