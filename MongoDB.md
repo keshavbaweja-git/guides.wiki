@@ -64,10 +64,21 @@ mongo --host mongo1
   - Reduce latency - by placing shard/partition on machines based on geo-location proximity
 
 #### Components of a Sharded Cluster
-- Shard - A shard holds a subset/partition of the dataset. A shard can be deployed as a replica set.
-- Config Servers - Config servers hold cluster metadata information. Config Servers must be deployed as a replica set
-- Mongos - Query router for client application, can be deployed along side each client application instance.
-- Primary Shard - A primary shard for a database holds all unsharded collections. mongos selects a primary shard when creating a new database by picking the shard that hosts least amount of data.
+##### Shard
+A shard holds a subset/partition of the dataset. A shard can be deployed as a replica set.
+##### Config Servers
+Config servers hold cluster metadata information. Config Servers must be deployed as a replica set. Restrictions on a config server replica set.
+- No Arbiter
+- No Delayed member
+- Must build indexes
+##### Mongos
+Query router for client application, can be deployed along side each client application instance. A mongos instance routes a query to a cluster by
+- Determining the list of shards that must receive the query
+- Establishing a cursor on all of the targeted shards
+- Receiving results from each shard and aggregating them before returning them to the client.
+
+##### Primary Shard
+A primary shard for a database holds all unsharded collections. mongos selects a primary shard when creating a new database by picking the shard that hosts least amount of data.
 
 
 #### Sharding gotchas
