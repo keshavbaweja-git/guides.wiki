@@ -67,6 +67,8 @@ mongo --host mongo1
 - Shard - A shard holds a subset/partition of the dataset. A shard can be deployed as a replica set.
 - Config Servers - Config servers hold cluster metadata information. Config Servers must be deployed as a replica set
 - Mongos - Query router for client application, can be deployed along side each client application instance.
+- Primary Shard - A primary shard for a database holds all unsharded collections. mongos selects a primary shard when creating a new database by picking the shard that hosts least amount of data.
+
 
 #### Sharding gotchas
 - Once shared, a collection can't be unsharded
