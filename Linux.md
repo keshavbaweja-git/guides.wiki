@@ -21,6 +21,12 @@ find . -type d -ctime +1 -exec rm -rf {} \;
 # Delete files older than 5 days
 find /path/to/files -mtime +5 -exec rm {} \;
 
+# Search and list sizes
+find . -name *.json -exec du -sh {} \;
+
+# Search and list cumulative size
+find . -type f -name *.json -exec du -ch {} + | grep total$
+
 # Search for a pattern in all files under current directory recursively
 grep -r <pattern> *
 
