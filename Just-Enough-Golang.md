@@ -5,7 +5,14 @@ var results []string
 
 #### Append to a slice
 ```
-results = append(results, result
+results = append(results, result)
+```
+
+#### Append one slice to another
+```
+a := []int{1, 2}
+b := []int{11, 22}
+a = append(a, b...) // a == [1 2 11 22]
 ```
 
 #### Split a string by space
