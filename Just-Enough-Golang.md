@@ -20,6 +20,11 @@ a = append(a, b...) // a == [1 2 11 22]
 words := strings.Fields(str)
 ```
 
+#### Split a string by comma
+```
+words := strings.Split(str, ",")
+```
+
 #### Join strings 
 ```
 result := strings.Join(results, " ")
