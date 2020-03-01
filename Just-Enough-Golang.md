@@ -25,7 +25,9 @@ words := strings.Fields(str)
 words := strings.Split(str, ",")
 ```
 
-#### Join strings 
+#### Convert string to integer 
 ```
-result := strings.Join(results, " ")
+i, err := strconv.Atoi("34")
 ```
+
+
