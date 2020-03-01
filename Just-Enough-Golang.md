@@ -30,4 +30,9 @@ words := strings.Split(str, ",")
 i, err := strconv.Atoi("34")
 ```
 
+#### Trim whitespace from a string 
+```
+result := strings.TrimSpace(s)
+```
+
 
