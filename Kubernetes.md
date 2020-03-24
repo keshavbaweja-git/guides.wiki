@@ -36,6 +36,12 @@ A Context comprises
 # List pods
 kubectl get pods
 
+# List pods not in Completed status
+kubectl get pods --field-selector=status.phase!=Succeeded
+
+# List pods in Completed status
+kubectl get pods --field-selector=status.phase==Succeeded
+
 # List node name for a pod
 kubectl get pod -o=custom-columns=NAME:.metadata.name,STATUS:.status.phase,NODE:.spec.nodeName
 
