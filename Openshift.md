@@ -12,4 +12,7 @@ oc logs <pod-name>
 
 # Get all resources
 oc get all --selector <label-name>=<label-value>
+
+# Delete all resources
+oc delete all --selector <label-name>=<label-value> 
 ```
