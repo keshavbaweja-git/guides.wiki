@@ -18,4 +18,8 @@ oc delete all --selector <label-name>=<label-value>
 
 # Create a configmap
 oc create configmap <configmap-name> --from-file <properties-file-path>
+
+# Create a secret
+oc create secret generic <secret-name> \
+--from-literal=<key1>='<value1>'
 ```
