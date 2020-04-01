@@ -54,6 +54,10 @@ kubectl exec <pod-name> env
 # Start bash session inside a single container in a pod
 kubectl exec -ti <pod-name> bash
 
+# Launch a shell inside a pod
+kubectl exec <pod-name> -c <container-name> -ti -- <command>
+kubectl exec <pod-name> -c <container-name> -ti -- sh
+
 # Force delete a pod
 kubectl delete pods <pod_name> --grace-period=0 --force -n <namespace>
 
