@@ -15,4 +15,7 @@ oc get all --selector <label-name>=<label-value>
 
 # Delete all resources
 oc delete all --selector <label-name>=<label-value> 
+
+# Create a configmap
+oc create configmap <configmap-name> --from-file <properties-file-path>
 ```
