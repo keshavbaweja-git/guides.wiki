@@ -10,6 +10,11 @@ oc new-app --name=<app-name> --docker-image=<image-name>
 # View logs of a pod
 oc logs <pod-name>
 
+# Launch a shell inside a pod
+oc exec <pod-name> -c <container-name> -ti -- <command>
+oc exec <pod-name> -c <container-name> -ti -- sh
+
+
 # Get all resources
 oc get all --selector <label-name>=<label-value>
 
