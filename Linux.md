@@ -84,6 +84,9 @@ cp -R <path_to_source> <path_to_destination/>
 ```
 ### Misc
 ```
+# Replace text in place
+sed -i.bak 's/<match-text>/<replacement-text>/' <path-to-file>
+
 # Delete last line in file
 sed -i '$ d' <file>`
 
