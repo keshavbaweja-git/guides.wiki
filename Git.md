@@ -39,6 +39,7 @@
 |View changes in a commit id|`git show <commit-id>`|
 |View unpushed commits|`git log origin/master..HEAD`|
 |Diff of unpushed commits|`git diff origin/master..HEAD`|
+|Commit logs of a file|`git log --follow -p -- path-to-file`|
 
 
 ### Rename local and remote branch
