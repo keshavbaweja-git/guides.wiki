@@ -12,3 +12,12 @@ Performance dimensions
 Partition is the unit of parallelism in a Kafka set up. Both the producer and broker can producer to & persist messages respectively from multiple partitions in parallel. On the consumer side, each partition is processed by a single thread in a consumer group.
 Higher number of partitions will provide higher throughput, however a very large number of partitions can result in longer recovery times in case of leader failures. [Guidelines](https://www.confluent.io/blog/how-choose-number-topics-partitions-kafka-cluster)
 * #### Batch size `batch.size`
+Batch size in bytes. Produce requests contain one batch per partition. Higher batch size results in higher throughput. However it can adversely impact latency when records are produced at a slow rate, with larger time required to fill up the batch. Use `linger.ms` to cap the amount of time producer will wait for batch to fill up.
+* #### Compression `compression.type`
+Compression is applied at batch level, efficacy of batching will determine efficacy of compression. Batch compression will result in higher throughput, it will add to the message latency though.
+When a compressed batch arrives at broker, the broker decompresses the batch to validate messages.
+If a compression codec is specified on the topic and it is different from the codec used by producer, broker will have to recompress the batch, this adds to overall processing time and end to end latency.
+* #### Number of acknowledgements `acks`
+Possible values - 0 (no durability guarantees), 1 (leader acknowledgement), all (all ISR)
+* #### Consumer `fetch.min.bytes`
+Use `fetch.max.wait.ms` together with this configuration to set an upper bound on wait time for read request.
