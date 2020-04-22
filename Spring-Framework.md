@@ -1,5 +1,5 @@
 ### Inversion Of Control
-- Spring Framework implements Inversion of Control (IoC) for dependency management. Spring implementation of IoC is based on Dependency Inversion where in, an object specifies its dependencies as constructor arguments or properties. The object does instantiate these dependencies, instead the Spring IoC container instantiates the dependencies and injects them into the object.
+- Spring Framework implements Inversion of Control (IoC) for dependency management. Spring implementation of IoC is based on Dependency Injection where in an object specifies its dependencies as constructor arguments or properties. The object does not instantiate these dependencies, instead the Spring IoC container instantiates the dependencies and injects them into the object.
 - `BeanFactory` provides core capabilities required for Dependency Injection
 - `ApplicationContext` is a superset of `BeanFactory` and provides additional enterprise features. 
 - `ApplicationContext` is responsible for instantiating, configuring and assembling the beans.
@@ -25,3 +25,17 @@
   - Annotation based event listener
   - [Reference](https://spring.io/blog/2015/02/11/better-application-events-in-spring-framework-4-2)
 
+### Spring Boot Actuator
+```
+management:
+  health:
+    ldap:
+      enabled: false
+  endpoints:
+    web:
+      exposure:
+        include: "*"
+  endpoint:
+    health:
+      show-details: always
+```
