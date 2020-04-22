@@ -39,3 +39,10 @@ management:
     health:
       show-details: always
 ```
+
+### Spring Boot Console Appender
+```
+logging:
+  pattern:
+    console: "%d{yyyy-MM-dd HH:mm:ss.SSS} [%X{userId}] [%X{correlationId}] %5p --- [%t] %-40.40logger{39} : %m%n%wEx"
+```
