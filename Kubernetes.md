@@ -90,6 +90,25 @@ kubectl rollout restart deployment <deployment-name>
 |Export a Deployment as yaml|`kubectl get deployment <deployment_name> -o yaml --export`|
 |Delete all resources in a namespace|`kubectl delete all --all -n <namespace>`|
 
+### Role
+```
+apiVersion: authorization.openshift.io/v1
+kind: Role
+metadata:
+  namespace: <namespace>
+  name: <role-name>
+rules:
+- apiGroups: [""]
+  resources: ["pods"]
+  verbs: ["create", "get", "list", "watch", "update", "patch", "delete", "deletecollection"]
+- apiGroups: [""]
+  resources: ["configmaps"]
+  verbs: ["create", "get", "list", "watch", "update", "patch", "delete", "deletecollection"]
+- apiGroups: [""]
+  resources: ["services"]
+  verbs: ["create", "get", "list", "watch", "update", "patch", "delete"]
+```
+
 ### Create resources imperatively
 ```
 # Create a Deployment
