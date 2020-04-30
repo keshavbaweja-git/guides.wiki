@@ -27,5 +27,17 @@ A producer publishes a data record to data stream for ingestion. A producer must
 #### Partition Key
 A partition key is a Unicode string with a maximum length of 256 bytes. An MD5 hash function is used to map partition key to 128-bit integer values and to map associated data records to shards. 
 
-### Quotas
+### Kinesis Data Stream Quotas
 [Quotas](https://github.com/awsdocs/amazon-kinesis-data-streams-developer-guide/blob/master/doc_source/service-sizes-and-limits.md)
+- Write (per shard)
+  - 1 MB/sec
+  - 1000 records/sec
+- Read (per shard) (Classic Consumer)
+  - 2 MB/sec
+  - 5 read transactions per sec
+  - Each read transaction with GetRecords can return upto 10 MB / 10,000 records
+  - If first read transaction hits the limit of 2 MB, subsequent read transactions within the same second fail
+  - 5 read transactions/sec/shard implies a latency of 200ms
+- Read (per shard) (Enhanced Fan Out Consumer)
+  - Data is pushed by Kinesis to consumers
+  - Avg latency of 70 ms in data push
