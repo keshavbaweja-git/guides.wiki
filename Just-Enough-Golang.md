@@ -45,23 +45,23 @@ result := strings.TrimSpace(s)
 - Go follows a fork-join model of concurrency
 #### Simple go routines
 ```
-func main(){
+func main() {
  go sayHello()
 }
 
-func sayHello(){
+func sayHello() {
  fmt.Println("Hello")
 }
 ```
 ```
-go func(){
+go func() {
  fmt.Println("Hello")
 }()
 ```
 #### go routines with join point implemented by Wait Group
 ```
 var wg sync.WaitGroup
-sayHello := func(){
+sayHello := func() {
  defer wg.Done()
  fmt.Println("Hello")
 }
@@ -74,7 +74,7 @@ wg.Wait()
 ### World is printed out
 var wg WaitGroup
 greeting := "Hello"
-sayHello := func(){
+sayHello := func() {
  defer wg.Done()
  greeting = "World"
 }
@@ -83,3 +83,120 @@ go sayHello()
 wg.Wait()
 fmt.Println(greeting)
 ```
+### Channels 
+- Channels are an important synchronisation primitive in golang. Channels are used to implement synchronisation by providing a communication mechanism among goroutines.
+```
+# Declare a bidirectional channel
+var dataChannel chan interface{}
+dataChannel = make(chan, interface{})
+
+# Declare a read channel, that can only be read from
+var readChannel <-chan interface{}
+readChannel = make(<-chan, interface{})
+
+# Declare a write channel, that can only be written to
+var writeChannel chan<- interface{}
+writeChannel = make(chan<-, interface{})
+```
+- Go implicitly converts bidirectional channel to unidirectional channel based on method signature
+- Channels are typed
+```
+greetingChannel := make(chan, string)
+go greet() {
+ greetingChannel <- "Hello"
+}()
+fmt.Println(<-greetingChannel)
+```
+- Reading from a write-only channel, writing to a read-only channel produced compile time errors
+- Channels are blocking. Reading from an empty channel, writing to a full channel are blocking operations
+- Blocking nature of channels can result in a deadlock if operations are not structured correctly
+```
+greetingChannel := make(chan, string)
+go greet() {
+ if true {
+  return
+ }
+ greetingChannel <- "Hello"
+}()
+fmt.Println(<-greetingChannel)
+```
+- Reading a channel can optionally return a second return value - a boolean status that indicates if the value returned is from channel buffer of default nil value of a channel that has been closed.
+```
+greetingChannel := make(chan, string)
+go greet() {
+ greetingChannel <- "Hello"
+}()
+greeting, ok := <-greetingChannel
+```
+- `range` keyword used in conjunction with `for` loop supports Channels, and will break out when a channel has been closed
+
+```
+counterChannel := make(chan, int)
+go count() {
+ defer close(countChannel)
+ for i := 1; i <=5; i++ {
+  counterChannel <- i
+ }
+}()
+for count : range counterStream {
+ fmt.Println(counter)
+}
+```
+#### Barrier implementation with Channels
+```
+barrierChannel := make(chan, interface{})
+var wg sync.WaitGroup
+for i:=0; i<5; i++ {
+ wg.Add(1)
+ go work() {
+  defer(wg.Done())
+  <-barrierChannel
+  fmt.Println("Starting work") 
+ }()
+}
+close(barrierChannel)
+wg.Wait()
+```
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
