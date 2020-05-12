@@ -157,9 +157,27 @@ for i:=0; i<5; i++ {
 close(barrierChannel)
 wg.Wait()
 ```
+#### Safe channel programming constructs
+- Channel ownership - Channel owner is a gorouting that is responsible for instantiating a channel, writing to it and closing the channel.
+- Channel users have read only view of a channel.
+```
+channelOwner := func() <-chan int {
+ counterChannel := make(chan int)
+ go func() {
+  defer close(counterChannel)
+  for int i := 0; i < 5; i++ {
+   counterChannel <- i
+  }
+ }()
+ return counterChannel
+}
 
-
-
+counterChannel := channelOwner()
+for count := range counterChannel {
+ fmt.Printf("Received %d\n", count) 
+}
+fmt.Println("Done")
+```
 
 
 
