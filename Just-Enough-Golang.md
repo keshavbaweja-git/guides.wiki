@@ -178,7 +178,8 @@ for count := range counterChannel {
 }
 fmt.Println("Done")
 ```
-
+#### Context
+[Context](https://www.ardanlabs.com/blog/2019/09/context-package-semantics-in-go.html)
 
 
 
