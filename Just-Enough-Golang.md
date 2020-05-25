@@ -133,12 +133,12 @@ greeting, ok := <-greetingChannel
 ```
 counterChannel := make(chan, int)
 go count() {
- defer close(countChannel)
+ defer close(counterChannel)
  for i := 1; i <=5; i++ {
   counterChannel <- i
  }
 }()
-for count : range counterStream {
+for count : range counterChannel {
  fmt.Println(counter)
 }
 ```
@@ -158,7 +158,7 @@ close(barrierChannel)
 wg.Wait()
 ```
 #### Safe channel programming constructs
-- Channel ownership - Channel owner is a gorouting that is responsible for instantiating a channel, writing to it and closing the channel.
+- Channel ownership - Channel owner is a goroutine that is responsible for instantiating a channel, writing to it and closing the channel.
 - Channel users have read only view of a channel.
 ```
 channelOwner := func() <-chan int {
