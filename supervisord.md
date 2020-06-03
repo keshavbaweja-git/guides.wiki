@@ -34,3 +34,9 @@ source "$TOOLS_ENV_DIR/bin/activate"
 cd $SUPERVISOR_LAUNCH_DIR
 $SUPERVISORD_EXE -c <path-to-conf-file>
 ```
+
+```
+# Launch supervisorctl
+source bin/activate
+bin/supervisorctl -c <path-to-conf-file>
+```
