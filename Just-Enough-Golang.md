@@ -34,6 +34,20 @@ i, err := strconv.Atoi("34")
 ```
 result := strings.TrimSpace(s)
 ```
+
+#### Runes
+[Overview](https://yourbasic.org/golang/rune/)
+```
+# Convert string to rune slice
+r := []rune("ABC€")
+fmt.Println(r)        // [65 66 67 8364]
+fmt.Printf("%U\n", r) // [U+0041 U+0042 U+0043 U+20AC]
+
+# Convert rune slice to string
+s := string([]rune{'\u0041', '\u0042', '\u0043', '\u20AC', -1})
+fmt.Println(s) // ABC€�
+```
+
 ### goroutines
 - Unit of concurrency in go program
 - Not OS Thread
