@@ -27,3 +27,8 @@ if value is of type sorted sets -> ZRANGEBYSCORE <key> <min> <max>
 # Use the TYPE command to check the type of value a key is mapping to:
 type <key>
 ```
+
+```
+# Delete all keys matching users*
+redis-cli --scan --pattern users:* | xargs redis-cli del
+```
