@@ -40,16 +40,16 @@ The number of threads a follower broker uses to replicate partitions from a sour
 ### Durability
 The most important feature that enables Durability in Kafka is Replication, it ensures that messages are available on more than one broker.
 #### Broker
-* `replication.factor`, recommended `3`
-* `default.replication.factor=3` (default 1)
-• `auto.create.topics.enable=false` (default true)
-• `min.insync.replicas=2` (default 1); topic override available
-• `unclean.leader.election.enable=false` (default false); topic override available
-• `broker.rack`: rack of the broker (default null)
-• `log.flush.interval.messages`, `log.flush.interval.ms`: for topics with very low throughput
+- `replication.factor`, recommended `3`
+- `default.replication.factor=3` (default 1)
+- `auto.create.topics.enable=false` (default true)
+- `min.insync.replicas=2` (default 1); topic override available
+- `unclean.leader.election.enable=false` (default false); topic override available
+- `broker.rack`: rack of the broker (default null)
+- `log.flush.interval.messages`, `log.flush.interval.ms`: for topics with very low throughput
 
 #### Producer
-* `acks` - number of ISRs that need to replicate and ack a message for the leader broker to mark the message as committed. Recommeded `all`
-* Configure Producers to resend messages in case of send failures. `retries` - number of retries, recommended `MAX_INT`. `delivery.timeout.ms` - retry duration.
-* `enable.idempotence=true` (default false), to handle message duplication and ordering
-* `max.in.flight.requests.per.connection=1` (default 5), to prevent out of order messages when not using an idempotent producer
+- `acks` - number of ISRs that need to replicate and ack a message for the leader broker to mark the message as committed. Recommeded `all`
+- Configure Producers to resend messages in case of send failures. `retries` - number of retries, recommended `MAX_INT`. `delivery.timeout.ms` - retry duration.
+- `enable.idempotence=true` (default false), to handle message duplication and ordering
+- `max.in.flight.requests.per.connection=1` (default 5), to prevent out of order messages when not using an idempotent producer
