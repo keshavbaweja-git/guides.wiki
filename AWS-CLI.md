@@ -18,6 +18,11 @@ aws ec2 describe-subnets \
 --output text
 
 aws ec2 describe-subnets \
+--filters "Name=tag-key,Values=<tag-value>" \
+--query 'Subnets[*].{SubnetId:SubnetId,Name:Tags[?Key==`Name`]|[0].Value}' \
+--output table
+
+aws ec2 describe-subnets \
 --filter "Name=tag-key,Values=kubernetes.io/cluster/polaris-nonprod-eu-west-1-eks-01" \
 --query "Subnets[*].{SubnetId:SubnetId,AvailabilityZone:AvailabilityZone,Tags:Tags}"  \
 --output json
