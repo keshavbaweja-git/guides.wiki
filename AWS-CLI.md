@@ -9,6 +9,14 @@ aws eks describe-nodegroup --nodegroup-name <nodegroup-name> --cluster-name <clu
 ### EC2
 ```
 aws ec2 describe-vpcs
+aws ec2 describe-subnets
+aws ec2 describe-subnets --query "Subnets[*].{SubnetId:SubnetId,AvailaibilityZone:AvailabilityZone}" --output text
+
+aws ec2 describe-subnets \
+--filter "Name=availability-zone,Values=eu-west-1b" \
+--query "Subnets[*].{SubnetId:SubnetId,AvailabilityZone:AvailabilityZone}"  \
+--output text
+
 ```
 ### STS
 ```
