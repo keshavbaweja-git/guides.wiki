@@ -21,12 +21,12 @@ aws ec2 describe-subnets \
 --output text
 
 aws ec2 describe-subnets \
---filters "Name=tag-key,Values=<tag-value>" \
+--filters "Name=tag-key,Values=<tag-key>" \
 --query 'Subnets[*].{SubnetId:SubnetId,Name:Tags[?Key==`Name`]|[0].Value}' \
 --output table
 
 aws ec2 describe-subnets \
---filter "Name=tag-key,Values=<tag-value>" \
+--filter "Name=tag-key,Values=<tag-key>" \
 --query "Subnets[*].{SubnetId:SubnetId,AvailabilityZone:AvailabilityZone,Tags:Tags}"  \
 --output json
 ```
