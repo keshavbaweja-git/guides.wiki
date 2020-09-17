@@ -13,5 +13,5 @@ sudo docker run -ti <image> <cmd>
 # Specify entyrpoint using --entrypoint option to run
 sudo docker run --entrypoint sh <image> <cmd> 
 
-
+docker build -f <path-to-Dockerfile> -t <tag> .
 
