@@ -126,3 +126,6 @@ pidstat 1
 # CPU Architecture
 lscpu
 ```
+
+### setuid, setgid, sticky bit
+[setuid, setgid, sticky bit](https://linuxconfig.org/how-to-use-special-permissions-the-setuid-setgid-and-sticky-bits)
