@@ -49,3 +49,5 @@ keytool -keystore kafka.server.keystore.jks -alias CARoot -import -file ca-cert
 // 8. Import server certificate in server keystore
 keytool -keystore kafka.server.keystore.jks -alias localhost -import -file cert-signed
 ```
+
+### [Kafka Streams - Spring Boot Programming Model](https://spring.io/blog/2019/12/09/stream-processing-with-spring-cloud-stream-and-apache-kafka-streams-part-6-state-stores-and-interactive-queries)
