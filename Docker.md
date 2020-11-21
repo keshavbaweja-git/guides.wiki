@@ -13,5 +13,11 @@ sudo docker run -ti <image> <cmd>
 # Specify entyrpoint using --entrypoint option to run
 sudo docker run --entrypoint sh <image> <cmd> 
 
+# Specify Dockerfile to build 
 docker build -f <path-to-Dockerfile> -t <tag> .
+```
 
+|Docker|Kubernetes|Description|
+|------|----------|-----------|
+|entrypoint|cmd|Command array|
+|cmd|args|Args array|
