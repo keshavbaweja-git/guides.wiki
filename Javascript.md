@@ -42,8 +42,12 @@ In the Creation phase, right before Execution phase
   - returned from functions
 - Function methods - bind(), call(), apply()
 - Function properties - name
+
+### this keyword
 - this keyword inside a function points to undefined
-- this keyword inside a  method points to the Object on which method is invoked 
+- this keyword inside a method points to the Object on which method is invoked 
+- fn.call(thisValue, ...fnArguments)
+- fn.apply(thisValue, [fnArguments])
 
 ### Higher order function
 - A function that receives another function as an argument or returns a new function or both
