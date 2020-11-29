@@ -9,7 +9,7 @@
 Arrow functions do not have access to arguments object and this keyword
 
 ### When is an Execution Context created 
-In the Creation phases, right before Execution phase
+In the Creation phase, right before Execution phase
 
 ### What is Scope Chain
 - Scope Chain is defined by the order in which functions are written in code, 
@@ -22,3 +22,17 @@ In the Creation phases, right before Execution phase
 
 ### What is Call Stack 
 - Order in which functions are executed
+
+### Hoisting
+|Type|Hoisted|Initial Value|Scope|
+|----|-------|-------------|-----|
+|function declarations|Yes|Function Body|Block|
+|var|Yes|undefined|Function|
+|let & const|No|uninitialized, TDZ|Block|
+|function expression & Arrow functions|Based on declaration type - let, const vs var|
+
+
+
+
+
+
