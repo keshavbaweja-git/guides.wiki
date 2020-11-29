@@ -41,6 +41,7 @@ In the Creation phase, right before Execution phase
   - passed as arguments to other functions
   - returned from functions
 - Function methods - bind(), call(), apply()
+- Function properties - name
 
 
 ### Higher order function
