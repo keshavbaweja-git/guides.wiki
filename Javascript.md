@@ -31,7 +31,20 @@ In the Creation phase, right before Execution phase
 |let & const|No|uninitialized, TDZ|Block|
 |function expression & Arrow functions|Based on declaration type - let, const vs var|
 
+### Functions
+- Arguments are always passed by value
+- JS does not have pass by reference
+- An Object argument is a value which references an object on heap
+- Function is an Object, Object is a value => Function is a value
+- Functions can be 
+  - assigned to variables, 
+  - passed as arguments to other functions
+  - returned from functions
+- Function methods - bind(), call(), apply()
 
+
+### Higher order function
+- A function that receives another function as an argument or returns a new function or both
 
 
 
