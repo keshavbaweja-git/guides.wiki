@@ -46,8 +46,10 @@ In the Creation phase, right before Execution phase
 ### this keyword
 - this keyword inside a function points to undefined
 - this keyword inside a method points to the Object on which method is invoked 
-- fn.call(thisValue, ...fnArguments)
-- fn.apply(thisValue, [fnArguments])
+- fn.call(thisValue, ...fnArguments) // invoke function fn with this set to thisValue and ...fnArguments as arguments
+- fn.apply(thisValue, [fnArguments]) // invoke function fn with this set to thisValue and [fnArguments] as arguments
+- fn.bind(thisValue) // creates a new function with this set to thisValue
+- fn.bind(thisValue, arg1Value) // creates a new function with this set to thisValue and arg1 set to arg1Value
 
 ### Higher order function
 - A function that receives another function as an argument or returns a new function or both
