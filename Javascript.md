@@ -54,6 +54,23 @@ In the Creation phase, right before Execution phase
 ### Higher order function
 - A function that receives another function as an argument or returns a new function or both
 
+### Array methods
+```
+arr.slice() // returns a shallow copy of arr
+[...arr] // create a shallow copy of arr using spread operator
+arr.slice(startIndex) // returns a new array from startIndex
+arr.slice(startIndex, endIndex) // returns a new array from startIndex, endIndex is excluded
+arr.slice(-startIndex) // startIndex is computed from end. -1 is the last index
 
+arr.splice(startIndex) // mutates arr
+arr.splice(-1) // removes last element from arr
+
+arr.reverse() // mutates arr
+
+arr1.concat(arr2) // concatenates arr2 to end to arr1
+[...arr1, ...arr2] // returns a new array, does not mutate arr1 or arr2
+
+arr.join(' - ')
+```
 
 
