@@ -1,3 +1,20 @@
+### Features
+- High level
+- Garbage collected
+- Interpreted with JIT compilation
+- Multi paradigm
+  - Procedural
+  - Functional
+  - Object oriented
+- Multi Paradigm
+ - Imperative
+ - Declarative
+- Object oriented with Prototypal inheritance
+- First class functions, functions are values that can be assigned/passed as args to functions/returned from functions
+- Dynamically typed (data types are bound at runtime)
+- Single threaded
+- Non blocking event loop
+
 ### What is inside an Execution Context
 - Variable Environment 
   - let, const, var declarations
