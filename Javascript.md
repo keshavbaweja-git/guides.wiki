@@ -22,7 +22,7 @@
 
 ### Javascript Runtime
 - Javascript Engine
-  - Call stack
+  - Call stack (stack of execution contexts)
   - Heap
 - Web/HTML APIs
 - Callback Queue
@@ -31,12 +31,20 @@
 ### What is inside an Execution Context
 - Variable Environment 
   - let, const, var declarations
-  - Functions
+  - Function declarations
   - arguments object
 - Scope Chain
 - this keyword
+  - Special variable that points to the owner of the function in which "this" keyword is used
+  - Value of "this" is bound at runtime, depending on how the function is invoked
+  - Method, this = <Object on which the method is invoked>
+  - Function call, this = undefined (in strict mode) 
+  - Arrow Function, this = <this of surrounding function (lexical this)>
+  - Event Listener, this = <DOM element to which the listener has been attached>
 
-Arrow functions do not have access to arguments object and this keyword
+Arrow functions do not have access to arguments object and this keyword. They use the arguments and this keyword of closest enclosing scope.
+Do not use Arrow functions as methods. Use Arrow functions for functions declared inside methods.
+
 
 ### When is an Execution Context created 
 In the Creation phase, right before Execution phase
@@ -44,11 +52,13 @@ In the Creation phase, right before Execution phase
 ### What is Scope Chain
 - Scope Chain is defined by the order in which functions are written in code, 
 - Scope Chain is governed by Lexical Scoping Rules
+- A scope has access to all variables from it's parent scope
 
 ### Three scopes
 - Global scope
 - Function scope
 - Block scope
+  - Only let and const are block scoped, var end up in the closest function scope
 
 ### What is Call Stack 
 - Order in which functions are executed
@@ -58,7 +68,7 @@ In the Creation phase, right before Execution phase
 |----|-------|-------------|-----|
 |function declarations|Yes|Function Body|Block|
 |var|Yes|undefined|Function|
-|let & const|No|uninitialized, TDZ|Block|
+|let & const|No|uninitialised, TDZ|Block|
 |function expression & Arrow functions|Based on declaration type - let, const vs var|
 
 ### Functions
