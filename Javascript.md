@@ -15,6 +15,19 @@
 - Single threaded
 - Non blocking event loop
 
+
+### Javascript Engine
+- Call stack - stack of execution contexts
+- Heap - Unstructured memory to hold variables
+
+### Javascript Runtime
+- Javascript Engine
+  - Call stack
+  - Heap
+- Web/HTML APIs
+- Callback Queue
+- Event loop
+
 ### What is inside an Execution Context
 - Variable Environment 
   - let, const, var declarations
