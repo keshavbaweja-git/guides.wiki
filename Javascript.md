@@ -37,10 +37,10 @@
 - this keyword
   - Special variable that points to the owner of the function in which "this" keyword is used
   - Value of "this" is bound at runtime, depending on how the function is invoked
-  - Method, this = <Object on which the method is invoked>
+  - Method, this = Object on which the method is invoked
   - Function call, this = undefined (in strict mode) 
-  - Arrow Function, this = <this of surrounding function (lexical this)>
-  - Event Listener, this = <DOM element to which the listener has been attached>
+  - Arrow Function, this = (this of surrounding function (lexical this))
+  - Event Listener, this = (DOM element to which the listener has been attached)
 
 Arrow functions do not have access to arguments object and this keyword. They use the arguments and this keyword of closest enclosing scope.
 Do not use Arrow functions as methods. Use Arrow functions for functions declared inside methods.
