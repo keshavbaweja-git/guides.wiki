@@ -63,6 +63,9 @@ kubectl delete pods <pod_name> --grace-period=0 --force -n <namespace>
 
 # List all container images in a pod
 # https://kubernetes.io/docs/tasks/access-application-cluster/list-all-running-container-images/
+
+# Forward port
+kubectl port-forward <pod> <portHost>:<portContainer>
 ```
 
 ### Scale
