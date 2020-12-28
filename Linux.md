@@ -50,8 +50,10 @@ unzip -l <zipfile>
 # Zip a folder recursively
 zip -r <archive_name> <path_to_folder>
 
-# List contents of a tar 
-tar -tf <archive_name.tar.gz>
+# Untar a tar.gz archive
+tar -xvzf <archive_name.tar.gz>
+# Create a tarball  
+tar -cvzf <archive_name.tar.gz> <folder>
 
 # Untar a tar.gz archive
 tar -xvzf <archive_name.tar.gz>
