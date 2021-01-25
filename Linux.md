@@ -131,3 +131,6 @@ lscpu
 
 ### setuid, setgid, sticky bit
 [setuid, setgid, sticky bit](https://linuxconfig.org/how-to-use-special-permissions-the-setuid-setgid-and-sticky-bits)
+
+### Parse yaml in bash
+[Parse yaml file in bash](https://github.com/jasperes/bash-yaml)
