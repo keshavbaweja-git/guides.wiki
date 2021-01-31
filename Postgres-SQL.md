@@ -12,6 +12,9 @@
 # List default access privileges for schemas in current database
 \ddp
 
+# List access privileges for a table
+\dp <schema.table>
+
 # List roles
 \du
 ```
