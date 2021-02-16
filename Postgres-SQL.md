@@ -17,4 +17,7 @@
 
 # List roles
 \du
+
+# Change password
+\password <user>
 ```
