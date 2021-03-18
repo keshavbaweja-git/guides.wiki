@@ -20,6 +20,7 @@
 |Find commits on a branch not on develop|`git log develop..<branch>`|
 |Delete stale remote refs|`git remote prune <remote>`|
 |Clean up local repo|`git gc --prune=now`|
+|Delete local branch not on remote|`git branch -vv | awk '/: gone]/{print $1}' | xargs git branch -D`|
 
 |Description|Command|
 |-----------|-------|
