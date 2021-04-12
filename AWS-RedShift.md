@@ -1,3 +1,38 @@
+## Workload management
+Allows separation of different workload types. Goal is to prioritise important workloads/queries while throttling less important workloads
+Allows to 
+ - control number of concurrent queries
+ - allocate cluster resources compute and memory across workload types
+ - set query timeouts to abort long running queries
+
+### Short Query Acceleration
+Short queries are routed to Short query queue
+
+### Concurrency scaling
+- Spiky workloads
+- Incremental automated snapshots are pushed down to S3
+- Transient secondary cluster is spun up
+- Detection of queuing up, spinning up transient cluster and termination of transient cluster is managed automatically by Redshift.
+- For every 24hrs of primary cluster usage, 1hr of free transient secondary cluster
+
+### Typical workload
+- Continuous ingestion
+- Reporting and Dashboard queries
+- Heavy data processing, ELT process
+
+### Dynamic WLM attributes
+- No. of queue slots
+- % memory allocation
+- Concurrency scaling
+
+### Automated WLM
+
+### Query monitoring rule
+- Detect queries with poor execution plans
+- Log 
+
+Unload is better than returning all records through leader node.
+
 ## Loading Data
 ### Loading Data From Amazon DynamoDB table
 - COPY command
