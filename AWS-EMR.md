@@ -74,8 +74,14 @@ In transit encryption
 1. PEM (Specify S3 bucket that holds an archive containing the pem certificate and certificate chain)
 2. Custom (Specify S3 bucket that holds custom key provider jar file)
 
-    
-
+### Local data encryption
+#### Instance Store data encryption
+- For instance types that use NVMe-SSD based instance store, NVMe encryption is used
+- For other instance types, LUKS encryption is used
+#### EBS volume encryption
+- EBS encryption - this option encrypts EBS root device and attached EBS storage volumes. This is recommended option.
+- LUKS encryption - this option encrypts only attached EBS storage volumes and not EBS root device 
+  
 ### Improving Spark Performance With Amazon S3
 #### Use S3 Select with Spark
 * S3 Select allows applications to retrieve only a subset of data from an object. For Amazon EMR, the computational work of filtering large data sets for processing is "pushed down" from the cluster to Amazon S3, which can improve performance in some applications and reduces the amount of data transferred between Amazon EMR and Amazon S3.
