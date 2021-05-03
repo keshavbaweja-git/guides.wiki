@@ -81,6 +81,16 @@ In transit encryption
 #### EBS volume encryption
 - EBS encryption - this option encrypts EBS root device and attached EBS storage volumes. This is recommended option.
 - LUKS encryption - this option encrypts only attached EBS storage volumes and not EBS root device 
+
+Access Control
+- Permissions for EMR actions associated with EMR cluster and notebook can be fine-tuned using tag based access control with  identity based IAM policies
+- In EMR, condition keys that can be used in a Condition element in a policy definition are only applicable to those EMR APIs where ClusterID or NotebookID is a mandatory attribute
+- Use the elasticmapreduce:ResourceTag/TagKeyString condition context key to allow or deny user actions on clusters or notebooks with tags that have the TagKeyString that you specify. If an action passes both ClusterID and NotebookID, the condition applies to both the cluster and the notebook.
+- Use the elasticmapreduce:RequestTag/TagKeyString condition context key to require a specific tag with actions/API calls. For example, you can use this condition context key along with the CreateEditor action to require that a key with TagKeyString is applied to a notebook when it is created.
+
+
+
+
   
 ### Improving Spark Performance With Amazon S3
 #### Use S3 Select with Spark
