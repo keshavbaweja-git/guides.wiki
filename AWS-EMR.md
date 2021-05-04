@@ -89,9 +89,6 @@ Access Control
 - Use the elasticmapreduce:RequestTag/TagKeyString condition context key to require a specific tag with actions/API calls. For example, you can use this condition context key along with the CreateEditor action to require that a key with TagKeyString is applied to a notebook when it is created.
 
 
-
-
-  
 ### Improving Spark Performance With Amazon S3
 #### Use S3 Select with Spark
 * S3 Select allows applications to retrieve only a subset of data from an object. For Amazon EMR, the computational work of filtering large data sets for processing is "pushed down" from the cluster to Amazon S3, which can improve performance in some applications and reduces the amount of data transferred between Amazon EMR and Amazon S3.
@@ -114,7 +111,11 @@ Access Control
 - AWS Glue DataBrew, the interactive sessions are billed per session and the DataBrew jobs are billed per minute. 
 - AWS Glue Schema registry is offered at no additional charge
 
-
+Instance Storage/EBS Volumes
+- Instance storage/EBS volumes provide storage for HDFS, temporary storage for buffers, caches, scratch areas and spill to disk feature used by sone applications
+- EBS volumes attached to EMR cluster nodes are ephemeral
+- Additional EBS volumes can be added as additional storage volume but not as boot volume
+- It is not possible to snapshot and restore an EBS volume attached to an EMR cluster node
 
 
 
