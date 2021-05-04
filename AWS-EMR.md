@@ -117,6 +117,51 @@ Instance Storage/EBS Volumes
 - Additional EBS volumes can be added as additional storage volume but not as boot volume
 - It is not possible to snapshot and restore an EBS volume attached to an EMR cluster node
 
+Instance configuration
+- Configuration of cluster instances - master, core and task nodes can be specified as either Instance Fleet or Uniform Instance Group
+- EMR Console, API and AWS CLI can be used to create a cluster with one of these two configuration options
+- Instance fleet 
+  - Offers widest variety of provisioning options for EC2 instances
+  - Each node type(master/core/task) node has a single fleet, task node fleet is optional
+  - For each instance fleet, up to five EC2 instance types can be specified, which can be provisioned as On-Demand and Spot instances.
+  - For core and task instance fleets a target capacity is specified for both On-Demand and Spot instances
+  - For master node type a single instance type is chosen from specified list of instance types. 
+- Uniform Instance Grop
+  - Offer a simplified interface
+  - A maximum of 50 instance groups can be associated with a cluster
+  - One master instance group that contains one EC2 instance
+  - One core instance group that contains one or more EC2 instances
+  - Up to 48 instance groups for task node type, can be configured with any number of EC2 instances
+
+- Integration with AWS Lake Formation
+  - Service role for EMR cluster EC2 instances - EMR_EC2_DEFAULT, also known as instance profile
+  - For integration with AWS Lake Formation, a different custom role/instance profile should be used. This should be specified at time of cluster creation
+  - Following applications are currently supported
+    - EMR notebook
+    - Apache Zeppelin 
+    - Apache Spark through EMR notebook
+ 
+
+
+
+
+
+
+ 
+
+ 
+
+
+
+
+
+
+
+
+
+
+
+
 
 
 
