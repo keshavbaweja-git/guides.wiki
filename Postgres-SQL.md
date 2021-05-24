@@ -20,4 +20,5 @@
 
 # Change password
 \password <user>
+alter role <role-name> with password '<password>';
 ```
