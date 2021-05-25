@@ -21,4 +21,11 @@
 # Change password
 \password <user>
 alter role <role-name> with password '<password>';
+
+# Create user
+create user <user-name> with password '<password>';
+
+# Grant connect
+grant connect on database <database-name> to <role-name>;
+
 ```
