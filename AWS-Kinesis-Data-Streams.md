@@ -41,3 +41,60 @@ A partition key is a Unicode string with a maximum length of 256 bytes. An MD5 h
 - Read (per shard) (Enhanced Fan Out Consumer)
   - Data is pushed by Kinesis to consumers
   - Avg latency of 70 ms in data push
+
+### Kinesis Data Firehose
+#### Source
+- Kineses Data Firehose Agent
+- AWS SDK
+- CloudWatch Logs
+- CloudWatch Events
+- Kinesis Data Stream
+#### Process
+- Transform record - attach a Lambda that is invoked for each record
+- Convert record format - specify AWS Glue Catalog table that describes target schema
+#### Destination
+- Amazon S3
+  - S3 Bucket
+  - Prefix - Optional prefix for Amazon S3 objects. KDF has default prefix of "YYYY/MM/dd/HH" in UTC.
+  - Errore prefix - Optional
+- Amazon Redshift
+  - Cluster details
+  - Intermediate S3 bucket
+  - Prefix - for Amazon S3 objects (optional)
+  - COPY command and options
+  - Retry duration - Time duration for KDF to retry if data COPY to Amazon Redshift cluster fails
+- Amazon ES
+  - ES Domain
+  - Index
+  - Index rotation
+  - Retry duration
+  - Destination VPC
+  - Backup mode - back up only failed records or all records
+  - Backup S3 bucket
+  - Backup S3 bucket prefix (optional)
+- Splunk
+- HTTP endpoint
+#### Settings
+- Buffer size and interval for destination
+- Buffer size and interval for S3 backup
+- S3 Compression
+- S3 Encryption - KDF supports SSE-KMS for data delivered to S3
+- Error logging - if record transformation is enabled, failure of lambda function invocations can be logged to CloudWatch logs
+- IAM role
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
