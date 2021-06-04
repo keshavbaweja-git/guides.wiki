@@ -83,6 +83,21 @@ A partition key is a Unicode string with a maximum length of 256 bytes. An MD5 h
 - IAM role
 
 
+### Security
+#### Data protection
+- Server side encryption with Kinesis Data Stream as source
+When source of KDF is a Kinesis Data Stream, KDF does not store data at rest. Kinesis Data Stream encrypts data with SSE-KMS for any data published to it. KDF decrypts data when it reads from Kinesis Data Stream and publishes to destination. 
+- Server side encryption with DIRECT PUT or other sources
+Server side encryption in KDF is configurable and can be enabled/disabled
+
+
+
+
+
+
+
+
+
 
 
 
