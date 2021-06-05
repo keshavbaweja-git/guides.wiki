@@ -91,6 +91,30 @@ When source of KDF is a Kinesis Data Stream, KDF does not store data at rest. Ki
 Server side encryption in KDF is configurable and can be enabled/disabled
 
 
+### Kinesis Data Analytics
+- Parallelism of Apache Flink application = No. of KPU allocated * ParallelismPerKPU
+- Limit for no. of KPU allocated is 32
+- 1 KPU - I CPU Core + 4 GB RAM (1 GB native + 3 GB heap) + 50 GB disk space
+- Auto scaling is enabled by default
+- Auto scaling results in application downtime
+- Application can be scaled using API calls
+- Associated resources - CloudWatch Log Streams, IAM polices, IAM roles
+- Scaling does not apply to Studio notebook, unless it is deployed as an application
+- A Snapshot is Kinesis Data Analytics implementation of Apache Flink Savepoint.
+- A Snapshot is user or service triggered, managed backup of Apache Flink application state
+
+
+
+
+
+
+
+ 
+
+
+
+
+
 
 
 
