@@ -1,9 +1,8 @@
 ## Workload management
-Allows separation of different workload types. Goal is to prioritise important workloads/queries while throttling less important workloads
-Allows to 
- - control number of concurrent queries
- - allocate cluster resources compute and memory across workload types
- - set query timeouts to abort long running queries
+Allows separation of different workload types. Goal is to prioritise important workloads/queries while throttling less important workloads. Allows to 
+- control number of concurrent queries
+- allocate cluster resources compute and memory across workload types
+- set query timeouts to abort long running queries
 
 ### Short Query Acceleration
 Short queries are routed to Short query queue
@@ -20,16 +19,18 @@ Short queries are routed to Short query queue
 - Reporting and Dashboard queries
 - Heavy data processing, ELT process
 
-### Dynamic WLM attributes
-- No. of queue slots
+### WLM Queue attributes
 - % memory allocation
-- Concurrency scaling
+- Concurrency scaling mode (off/manual/auto)
+- Queue priority
+- User groups
+- Query groups
+- Query monitoring rules
 
-### Automated WLM
 
 ### Query monitoring rule
 - Detect queries with poor execution plans
-- Log 
+- Take action - alert notification, change query priority, terminate query
 
 Unload is better than returning all records through leader node.
 
