@@ -57,3 +57,29 @@ ACCESS_KEY_ID '<access-key-id>'
 SECRET_ACCESS_KEY '<secret-access-key>';
 ```
 - COPY command applies automatic compression whenever an empty table with no compression encoding is specified.
+
+### Vacuum
+- Why is Vacuum operation not reclaiming disk space?
+If there are active transactions when delete is issued in another statement, rows are logically deleted but not physically removed to allow prior active transactions to access them. Once the active transactions have completed/rolled back, execute vacuum operation again to reclaim disk space.
+
+### Query scheduler
+- Functionality to schedule queries is built into Redshift Query Editor
+- IAM user configuring schedule should be able to assume role with following policies
+  - AmazonEventBridgeFullAccess
+  - AmazonRedshiftDataFullAccess
+- Schedule can be specified in cron format
+- SNS notifications for query monitoring
+- Redshift data CLI can be used to download results for a scheduled execution
+
+### Cross account access - Amazon Redshift Spectrum / S3, Glue
+- Account A
+  - Create an IAM role - roleA, with Redshift as Trusted entity 
+  - Attach this role to Amazon Redshift cluster
+  - Attach inline policy to roleA to allow it to assume roleB in Account B
+- Account B
+  - Create a policy with list and read permissions for Glue and S3
+  - Create an IAM roleB with Trusted entity as another AWS account - Account A
+  - Attach policy to roleB
+  - With this roleB trusts all entities in Account A
+  - To limit the trust scope, modify trust relationship to limit to roleA in Account A
+
