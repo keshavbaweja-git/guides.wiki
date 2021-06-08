@@ -83,3 +83,17 @@ If there are active transactions when delete is issued in another statement, row
   - With this roleB trusts all entities in Account A
   - To limit the trust scope, modify trust relationship to limit to roleA in Account A
 
+### Leader node
+- SQL endpoint
+- Query optimizer
+- Coordinates parallel SQL processing across Compute nodes
+- Not charged for clusters with > 2 nodes
+
+### Compute node
+- Local, columnar storage
+- Executes queries in parallel
+- Load(COPY), Unload, backup, restore from S3
+
+### Redshift Spectrum node
+- Execute queries directly against S3 data lake
+
