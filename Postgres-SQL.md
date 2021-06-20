@@ -43,8 +43,7 @@ grant connect on database <database-name> to <role-name>;
   
 
 ### Continuous archiving
-- Log shipping
-- Warm standby
+- Also known as Log shipping or Warm standby
 - Offers a HA cluster with a standby server ready to take over operations if primary server fails
 - Primary server operates in continuous archiving mode while the standby server acts in continuous recovery mode.
 - Granularity - WAL records / file shipping (WAL segments)
