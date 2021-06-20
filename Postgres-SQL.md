@@ -29,3 +29,24 @@ create user <user-name> with password '<password>';
 grant connect on database <database-name> to <role-name>;
 
 ```
+
+### Write Ahead Log
+#### WAL Level
+- logical - allows logical change sets to be extracted from WAL records
+- replica - allows replication to a secondary server
+- minimal - allows recovery from a crash or immediate shutdown
+
+#### fsync (bool)
+- Controls whether WAL records are written to disk, can result in unrecoverable data corruption if turned off. It should be turned off only if it is possible to recreate DB from external data.
+  - Initial loading of a new database cluster from a backup file
+  - Read only replica that is not failed over to
+  
+
+
+
+
+
+
+
+
+
