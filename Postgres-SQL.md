@@ -42,6 +42,38 @@ grant connect on database <database-name> to <role-name>;
   - Read only replica that is not failed over to
   
 
+### Continuous archiving
+- Log shipping
+- Warm standby
+- Offers a HA cluster with a standby server ready to take over operations if primary server fails
+- Primary server operates in continuous archiving mode while the standby server acts in continuous recovery mode.
+- Granularity - WAL records / file shipping (WAL segments)
+- A standby server can read WAL from a WAL archive or directly from master over a TCP connection (streaming replication)
+- Standby mode processing
+  - apply WAL records from archive location
+  - apply WAL records from pg_wal location
+  - apply WAL records from streaming replication connection
+
+### High availability solutions
+- Shared disks
+- File system (block device) replication
+- WAL log shipping
+- Trigger based replication
+- SQL statement replication with a middleware
+- Asynchronous multi master replication
+- Synchronous multi master replication
+
+
+
+
+
+
+
+
+
+
+
+
 
 
 
