@@ -125,14 +125,16 @@
     - RDS
       - Supports cross region replicator
       - Read local, write global
+
 ### Networking
-    - VPN appliance + VPN Gateway
-      - Data travels over internet, jitter, unreliable latency
-    - VPC Peering across regions
-      - Data travels over AWS backbone
-      - Spider web with multiple VPCs
-    - Transit Gateway in each region
-      - Data travels over AWS backbone
+- VPN appliance + VPN Gateway
+  - Data travels over internet, jitter, unreliable latency
+- VPC Peering across regions
+  - Data travels over AWS backbone
+  - Spider web with multiple VPCs
+- Transit Gateway in each region
+  - Data travels over AWS backbone
+
 ### Traffic Routing
 - Route 53 routing
   - Latency based routing 
