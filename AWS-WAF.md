@@ -133,6 +133,10 @@
       - Spider web with multiple VPCs
     - Transit Gateway in each region
       - Data travels over AWS backbone
+### Traffic Routing
+- Route 53 routing
+  - Latency based routing 
+  - Geo region based routing
 
   
 
