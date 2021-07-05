@@ -39,7 +39,44 @@
     - OS
     - Tenancy
 
-  
+
+# Security
+- Enable strong identity management
+  - Centralize identities across accounts
+  - Use identity federation
+  - Use STS for temporary credentials
+- Attach identity based policies to users/groups/roles
+- Secure all layers
+  - Edge 
+    - CloudFront
+    - WAF & Shield
+  - ALB in public subnets
+  - DMZ subnet with NAT Gateway
+  - Application in private subnet
+  - Database in private subnet
+- Route Table
+  - Define routing configuration
+  - Destination, Port, Protocol 
+- NACLs
+  - Inbound and outbound rules
+  - Allow only
+  - Stateless 
+- Security Groups
+  - Assigned at instance level
+  - Inbound and outbound rules
+  - Allow and Deny rules with an implicit Deny
+  - Stateful firwalls
+- Tracing
+  - Cloud Trail
+  - Cloud Watch Logs
+- Encryption 
+
+
+
+
+
+
+
 
 
 
