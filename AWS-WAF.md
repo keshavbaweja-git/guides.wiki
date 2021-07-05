@@ -16,11 +16,27 @@
   - Analyse and minimise IO wait time in function execution
   - Multiple external network call should executed in parallel
   - Use Step Functions to build state machine and event based workflow
+- Leverage caching
+  - CloudFront
+  - Avoid calls to DynamoDB, RDS with cache implementation
 - S3 Storage tiering
   - Standard, IA, IA One Zone, Glacier
 - AWS Savings Plan
   - New, flexible pricing model
   - EC2, Fargate
+  - Commit to consistent usage
+  - Compute Savings Plans across
+    - Regions
+    - Instance Family
+    - OS
+    - EC2/Fargate
+    - Tenancy
+  - EC2 Savings Plan
+    - AZ
+    - Instance size 
+    - OS
+    - Tenancy
+
   
 
 
