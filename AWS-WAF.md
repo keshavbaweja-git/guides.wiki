@@ -138,7 +138,26 @@
 ### Traffic Routing
 - Route 53 routing
   - Latency based routing 
-  - Geo region based routing
+  - Geolocation based routing
+  - DNS failover 
+    - Route 53 supports application endpoint monitoring with health checks
+    - DNS responses are cached by clients
+- AWS Global Accelerator
+  - Same pairs of static IP addresses across all regions
+  - Anycast 
+  - TCP connection needs to be reestablished
+  - Global Accelerator directs traffic to nearest functional region
+- CloudFront + Lambda@Edge
+  - Path based routing
+  - Geolocation based routing
+  - Cookies 
+
+### Management
+- AWS Config Rules
+- AWS Systems Manager
+- AWS Cloud Watch Log, Cloud Watch Metrics
+- AWS CloudFormation Stack Sets
+
 
   
 
