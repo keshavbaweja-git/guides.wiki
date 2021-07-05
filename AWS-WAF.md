@@ -5,6 +5,8 @@
 - Stop unused EC2 instances
   - EBS backed EC2 instances can be stopped
   - Instance store backed EC2 instances can't be stopped, but can be terminated
+- AutoScaling
+  - Automate auto scaling
 - Reserved instances
   - Purchase EC2 capacity for 1yr/3yrs
   - Partial/full upfront payment
