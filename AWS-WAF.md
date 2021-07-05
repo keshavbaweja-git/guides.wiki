@@ -18,7 +18,10 @@
   - Use Step Functions to build state machine and event based workflow
 - S3 Storage tiering
   - Standard, IA, IA One Zone, Glacier
-- 
+- AWS Savings Plan
+  - New, flexible pricing model
+  - EC2, Fargate
+  
 
 
 
