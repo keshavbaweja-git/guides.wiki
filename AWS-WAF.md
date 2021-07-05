@@ -71,6 +71,49 @@
   - Cloud Watch Logs
 - Encryption 
 
+# Multi region deployment
+## Why
+   - High availability
+   - Disaster Recovery/Failover
+   - GeoLocation
+     - Lower latency
+     - Data residency requirements
+## Design patterns
+  - Read local, write global
+    - Avoids inter region cluster
+    - Higher write latency for one region
+    - Supports transactions
+  - Read local, write partitioned
+    - Users in a region write to services based on partitioning strategy defined by application
+  - Read local, write local
+## Foundational pillars
+### High availability
+    - Region
+      - AZs
+        - Data centres
+    - Multi AZ by default 
+      - File store
+        - S3
+        - EFS
+      - NO SQL
+        - DynamoDB
+        - QLDB
+      - Streams & Queue
+        - Kinesis
+        - SQS
+    - Multi AZ configurable
+      - Search
+        - ElasticSearch
+      - RDBMS
+        - RDS (Primary and Read Replicas)
+        - Aurora (Supports multi master)
+      - NO SQL
+        - Neptune
+        - DocumentDB
+        - ElastiCache (Master and read replicas)
+      - Streams & Queue
+        - Amazon MSK
+        - Amazon MQ
 
 
 
