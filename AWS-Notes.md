@@ -131,11 +131,87 @@ Global Load Balancing across regions with anycast routing and fine grained contr
 - Middle box appliances in transparent mode - no address translation
 - Route table associated with Internet Gateway, which also acts as NAT Gateway
 
+Hybrid Networking
+- AWS site to site VPN
+  - Easy to set up
+  - Equipment is usually already available
+  - Fully managed, HA, VPN termination endpoints at AWS end
+  - Two VPN tunnels per one VPN connection terminating in different AZs
+  - IPSec site to site tunnel, AWS 256, SHA2
+  - Charged per hour per VPN connection
+  - Static VPN 
+    - Policy or route based
+  - Dynamic VPN
+    - Route based
+    - Dynamic Routing (BGP)
+    - Certificate based authn
+  - Virtual Private Gateway
+    - Name
+    - ASN (BGP Identifier)
+  - Define Customer Gateway
+    - Name
+    - ASN
+    - Dynamic/Static 
+    - IP Address
+  - Create VPN connection - two tunnels across two AZs
+  - Update Route Table in VPC to route On Premises traffic to VPN Gateway
+  - 1 VPN tunnel = 1.25 Gbps
+- AWS Transit Gateway
+  - Attach multiple VPCs
+  - Attach VPN connection
+  - Route tables, route On Premises traffic to Transit Gateway
+  - High Availability on customer side is easier to manage
+- AWS Accelerated site to site VPN
+  - Typically a VPN connection runs over Internet - latency, packet loss, Jitter
+  - Improves VPN performance by routing over AWS network
+- AWS Direct Connect
+  - Dedicated physical connection into AWS global network
+  - Identify one of 100+ Direct Connect location
+  - AWS router in that location has a port provisioned
+  - If Customer route is already present, set up routing
+  - Link aggregation group between AWS router and customer router
+  - Multiple locations with multiple connections
+  - Virtual Private Gateway <-> AWS Router
+
+
+
+  
+
+
+
+- AWS Direct Connect
+- AWS Transit Gateway
+
 
 Amazon Route 53 Resolver
 - Private Hosted Zones on AWS and On Premises
 - Managed DNS Resolver service from Route 53
 - Enables hybrid DNS resolution over AWS Direct Connect and Managed VPN
+- Create conditional forwarding rules to redirect query traffic
+- Private Hosted Zone
+  - Instance -> Amazon Route 53 Resolver -> has access to all Private Hosted Zone associated with VPC, if DNS is not found in any of the private hosted zone, query is routed to internet
+  - A Private Hosted Zone can be associated with multiple VPCs, cross account VPC can be associated via CLI/API only
+- How to resolve DNS queries for private hosted zones in AWS VPC from On Premises?
+  - Deploy Route 53 Resolver Inbound Endpoint
+  - Queries from On Premises are forwarded to R53 Resolver Inbound Endpoint
+  - R53 Resolver Inbound Endpoint queries private hosted zone for address resolution
+- How to resolve DNS queries for private hosted zones in On Premises from AWS VPC?
+  - Directing EC2 instance to On Premises DNS Resolver is a bad idea
+  - Loss of visibility of private hosted zones in VPC
+  - DNS resolution is completely dependent on VPN connection, which is a single point of failure
+  - Add forwarding rule in R53 Resolver
+  - Create R53 Resolver Outbound ENI
+  - Resource Access Manager
+    Share resources - security groups, resolver rules, R53 resolver endpoints, transit gateways across VPCs
+- AWS Client VPN
+  
+       
+
+
+
+
+
+   
 
 
 
