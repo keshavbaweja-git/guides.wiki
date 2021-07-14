@@ -118,7 +118,25 @@ Other architectures
   
 
 
-AWS Global Accelerator - Global Load Balancing across regions with anycast routing and fine grained controls
+### AWS Global Accelerator
+Global Load Balancing across regions with anycast routing and fine grained controls
+
+### VPC Ingress Routing 
+- More granular access control in VPC
+- deploy 3rd party appliances in VPC for access control
+- Security groups provide access control
+- Firewall between On Premises and AWS infra
+- For compliance requirements, intrusion detection in VPC
+- Centralize security appliance
+- Middle box appliances in transparent mode - no address translation
+- Route table associated with Internet Gateway, which also acts as NAT Gateway
+
+
+Amazon Route 53 Resolver
+- Private Hosted Zones on AWS and On Premises
+- Managed DNS Resolver service from Route 53
+- Enables hybrid DNS resolution over AWS Direct Connect and Managed VPN
+
 
 
 
