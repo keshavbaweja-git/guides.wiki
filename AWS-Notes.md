@@ -38,7 +38,7 @@ Securing CloudFront
 
 Automatically update an ALB/EC2 security group for CloudFront using AWS Lambda - As new IP addresses are added to CloudFront network, an event is fired, triggering a Lambda which updates ALB/EC2 security groups.
 
-Route 53 -> CloudFront -> ALB -> EC2
+Route 53 -> Shield -> WAF & Firewall Manager -> CloudFront -> ALB -> EC2
 
 Volumetric attacks, application attacks
 Short lived attacks are more frequent
@@ -85,12 +85,40 @@ AWS WAF Foundational security
 
 - AWS Shield for comprehensive DDoS attack
  - friction less with minimum architectural changes
+   - identifies and mitigates 1000s of DDoS attacks within 1 min 
  - Low operational overhead for known and edge cases
-
-
+ - Global Threat Environment Dashboard 
+ - AWS WAF and Firewall manager at no additional cost
+ - Cost protection for scaling
  
+Layer 3/4 protection for all
+- Baseline and anomaly detection across all AWS accounts
+- Mitigation with proprietary packet filtering stacks using suspicion based scoring
+- Automatic defense against most common network and transport layer DDoS attacks
 
 
+- Shield Standard
+- Shield Advanced
+  - Customer specific attack detection and mitigation
+  - Layer 7 attacks
+  - 24*7 access to DDoS Response Team
+
+1.4 Tbps memcached reflection attack, - CloudFront and Shield Advanced
+ 
+Other architectures
+- Serverless API
+  - AWS WAF -> API Gateway
+- TCP traffic
+  - AWS Shield Advanced -> AWS Global Accelerator + Network Load Balancer
+  - Granular detection thresholds (based on backend infrastrcuture)
+  - Pre configured, customized mitigation templates
+  - Network ACLs on the perimeter/
+- UDP traffic
+  - AWS Shield Advanced -> AWS Global Accelerator + Network Load Balancer
+  
+
+
+AWS Global Accelerator - Global Load Balancing across regions with anycast routing and fine grained controls
 
 
 
