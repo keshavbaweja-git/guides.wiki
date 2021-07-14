@@ -67,6 +67,29 @@ AWS WAF Foundational security
     - Apache & Nginx vulnerabilites
 - AWS WAF is powerful rule language framework that allows creation and customization of security rules
 
+- Analyse WAF security rules
+ - CloudWatch Metrics on rules - Counted, Allowed|Blocked
+ - Detailed logs of a sample of requests, available for every rule
+ - Set alarms for notifications
+ - Ingest full logs via Firehose, ability to redact sensitive fields
+
+- Lambda based AWS WAF automations
+ - Bad BOTs, known attacks - AWS WAF Security Automations
+ - Guard Duty findings - Automate Threat Mitigation using AWS WAF and Amazon GuardDuty
+- AWS Firewall Manager (Config based rule policies)
+  - Manage WAF security rules across accounts by defining policies
+  - Customize policy scope to resource type and accounts
+  - Ensure compliance to mandatory rules across organization
+  - Enable rapid response to attacks
+  - AWS Firewall Manager plugs into AWS Config to retrieve security rule policies
+
+- AWS Shield for comprehensive DDoS attack
+ - friction less with minimum architectural changes
+ - Low operational overhead for known and edge cases
+
+
+ 
+
 
 
 
