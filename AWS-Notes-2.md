@@ -4,6 +4,14 @@ Amazon Virtual Private Cloud (Amazon VPC) enables you to provision a logically i
 
 Customer portal is a web application that is deployed on Websphere application servers. As I noted in my proposal document, Websphere is a commercial, licensed product typically with restrictions on number of servers/CPUS cores that can be used. Also provisioning new servers in a corporate data center can take weeks, due to these limitations it is not possible to scale out the application servers easily and quickly in response to increased workload.
 
+Elastic Compute Cloud (Amazon EC2) is a web service that provides secure, scalable compute capacity in the cloud. Amazon EC2 offers the broadest and deepest compute platform with choice of processor, storage, networking, operating system, and purchase model. With EC2 you can provision hundreds of servers in minutes. There are a number of instance types to choose from = there are instances that are optimized for computation or memory. There are also general purpose instances. The flexibility that EC2 offers to you is that you can easily change instance types and sizes. You can choose from three purchase options
+- On Demand pay an hourly rate
+- Spot (spare capacity offered at discounted prices, can be recalimed by AWS on a two minutes notice)
+- Reserved (significant saving with a commitment period of one to three years)
+ 
+
+Amazon EC2 Auto Scaling allows you to automatically scale your Amazon EC2 capacity up or down according to conditions you define. With EC2 Auto Scaling, you can ensure that the number of Amazon EC2 instances you’re using scales up seamlessly during demand spikes to maintain performance, and scales down automatically during demand lulls to minimize costs. EC2 Auto Scaling is particularly well suited for applications that experience hourly, daily, or weekly variability in usage. EC2 Auto Scaling is enabled by Amazon CloudWatch and available at no additional charge beyond Amazon CloudWatch fees.
+
 Route 53 - highly available, scalable DNS service from AWS. Offers three main functions that can be leveraged in any combination - 
 - Domain Name Registration
 - Domain Name Resolution
