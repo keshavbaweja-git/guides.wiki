@@ -65,9 +65,10 @@ Schema conversion tool
 - Any objects that cannot be automatically converted are clearly marked so that they can be manually converted to complete the migration. 
 - SCT can also scan application source code for embedded SQL statements and convert them as part of a database schema conversion project.  
 
-Database Migration Service helps to migrate databases to AWS quickly and securely. The source database remains fully operational during the migration, minimizing downtime to applications that rely on the database. AWS DMS works by launching a Replication server that manages data flow between source and target database instances.   
-SCT analyzes source database schema and automatically converts the schema and a majority of the database code objects to a format compatible with the target database. Any objects that cannot be automatically converted are clearly marked so that they can be manually converted to complete the migration. SCT can also scan application source code for embedded SQL statements and convert them as part of a database schema conversion project.  
-DMS and SCT are offered as free services when migrating to AWS Aurora. Free use of DMS and SCT is available for 6 months (183 days) from the time you start an eligible DMS instance.
+Database Migration Service 
+- helps to migrate databases to AWS quickly and securely. 
+- The source database remains fully operational during the migration, minimising downtime to applications that rely on the database. - - AWS DMS works by launching a Replication server that manages data flow between source and target database instances.   
+- DMS and SCT are offered as free services when migrating to AWS Aurora. Free use of DMS and SCT is available for 6 months (183 days) from the time you start an eligible DMS instance.
  
 
 Route 53 - highly available, scalable DNS service from AWS. Offers three main functions that can be leveraged in any combination - 
