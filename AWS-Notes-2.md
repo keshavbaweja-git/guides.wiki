@@ -71,7 +71,8 @@ Database Migration Service
 - DMS and SCT are offered as free services when migrating to AWS Aurora. Free use of DMS and SCT is available for 6 months (183 days) from the time you start an eligible DMS instance.
  
 
-Route 53 - highly available, scalable DNS service from AWS. Offers three main functions that can be leveraged in any combination - 
+Route 53 
+- highly available, scalable DNS service 
 - Domain Name Registration
 - Domain Name Resolution
 - Health Checks
@@ -81,7 +82,13 @@ Extremely reliable and cost effective DNS service that connects Internet users t
 - Geolocation based
 - Weighted round robin
 
-CloudFront is Content Delivery Network from AWS that provides a fast and consistent experience for global user base. CloudFront is made up more than 220 edge locations and regional caches that are connected to AWS network backbone. AWS network backbone is a global, fully redundant fibre optic network. With CloudFront user request is routed to nearest edge location and from there on AWS network backbone. CloudFront can not only speed up delivery of static content and media streaming, it can can also be used for Dynamic content served by web applications and APIs. This is due to the intelligent network routing and network optimization techniques like TLS handshake termination. 
+CloudFront
+- Content Delivery Network from AWS that provides a fast and consistent experience for global user base. 
+- CloudFront is made up more than 220 edge locations and regional caches that are connected to AWS network backbone. 
+- AWS network backbone is a global, fully redundant fibre optic network. 
+- With CloudFront user request is routed to nearest edge location and from there on AWS network backbone. 
+- CloudFront can not only speed up delivery of static content and media streaming, it can can also be used for Dynamic content served by web applications and APIs. 
+- This is due to the intelligent network routing and network optimization techniques like TLS handshake termination. 
 
 WAF protects web applications and APIs against common web exploits and bots that may
 - affect availability
