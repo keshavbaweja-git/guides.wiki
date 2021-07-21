@@ -2,4 +2,21 @@ AWS is a comprehensive and widely adopted cloud platform. AWS has the most exten
 
 Amazon Virtual Private Cloud (Amazon VPC) enables you to provision a logically isolated section of the AWS Cloud where you can launch AWS resources in a virtual network. Within a VPC, different sub-networks or subnets can be defined to manage routing of network traffic. A VPC spans across all AZs in a region while subnets are located in a single AZ. An internet gateway is a horizontally scaled, redundant, and highly available VPC component that allows communication between VPC and the internet. A Public subnet has a network route to Internet Gateway and allows inbound and outbound Internet traffic. A Private subnet does not have network route to Internet Gateway and no connectivity to Internet. 
 
-Customer portal is a web application that is deployed on Websphere application servers. As I noted in my proposal document, Websphere is a commercial, licensed product typically with restrictions on number of servers/CPUS cores that can be used. Also provisioning new servers in a corporate data center can take weeks, due to these limitations it is not possible to scale out the application servers easily and quickly in response to increased workload
+Customer portal is a web application that is deployed on Websphere application servers. As I noted in my proposal document, Websphere is a commercial, licensed product typically with restrictions on number of servers/CPUS cores that can be used. Also provisioning new servers in a corporate data center can take weeks, due to these limitations it is not possible to scale out the application servers easily and quickly in response to increased workload.
+
+Route 53 - highly available, scalable DNS service from AWS. Offers three main functions that can be leveraged in any combination - 
+- Domain Name Registration
+- Domain Name Resolution
+- Health Checks
+Extremely reliable and cost effective DNS service that connects Internet users to applications and resources hosted on AWS cloud. It supports various routing policies like - 
+- Latency based
+- Geolocation based
+- Weighted round robin
+
+CloudFront is Content Delivery Network from AWS that provides a fast and consistent experience for global user base. CloudFront is made up more than 220 edge locations and regional caches that are connected to AWS network backbone. AWS network backbone is a global, fully redundant fibre optic network. With CloudFront user request is routed to nearest edge location and from there on AWS network backbone. CloudFront can not only speed up delivery of static content and media streaming, it can can also be used for Dynamic content served by web applications and APIs. This is due to the intelligent network routing and network optimization techniques like TLS handshake termination. 
+
+WAF protects web applications and APIs against common web exploits and bots that may
+- affect availability
+- compromise security
+- consume excessive resources
+WAF allows various security rules to be configured that allow or block traffic based on defined criteria. Preconfigured rules managed by AWS and 3rd party providers are available in AWS Marketplace for a quick start. There are various collection of security rules that are curated for - OWASP Top 10, CVE, IP reputation lists & vulnerabilities in products like Apache & Nginx. CloudFront is integrated with CloudWatch Metrics and Logs. You can save detailed logs and analyse the behaviour of security rules configured. WAF can be integrated with CloudFront, ALB and other AWS services.
