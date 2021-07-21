@@ -14,12 +14,19 @@ Amazon Virtual Private Cloud (Amazon VPC)
 - A Public subnet has connectivity to Internet and allows inbound and outbound Internet traffic. 
 - A Private subnet does not have network route to Internet Gateway and no connectivity to Internet. 
 
-Elastic Compute Cloud (Amazon EC2) is a web service that provides secure, scalable compute capacity in the cloud. Amazon EC2 offers the broadest and deepest compute platform with choice of processor, storage, networking, operating system, and purchase model. With EC2 you can provision hundreds of servers in minutes. There are a number of instance types to choose from = there are instances that are optimized for computation or memory. There are also general purpose instances. The flexibility that EC2 offers to you is that you can easily change instance types and sizes. You can choose from three purchase options
-- On Demand pay an hourly rate
-- Spot (spare capacity offered at discounted prices, can be reclaimed by AWS on a two minutes notice)
-- Reserved (significant saving with a commitment period of one to three years)
+Elastic Compute Cloud (Amazon EC2) 
+- secure, scalable compute capacity in the cloud. 
+- offers the broadest and deepest compute platform with choice of processor, storage, networking, operating system, and purchase model. 
+- you can provision hundreds of servers in minutes. 
+- number of instance types to choose from = there are instances that are optimized for computation or memory. There are also general purpose instances. - - The flexibility that EC2 offers to you is that you can easily change instance types and sizes. You can choose from three purchase options
+  - On Demand pay an hourly rate
+  - Spot (spare capacity offered at discounted prices, can be reclaimed by AWS on a two minutes notice)
+  - Reserved (significant saving with a commitment period of one to three years)
  
-Amazon EC2 Auto Scaling allows you to automatically scale your Amazon EC2 capacity up or down according to conditions you define. With EC2 Auto Scaling, you can ensure that the number of Amazon EC2 instances you’re using scales up seamlessly during demand spikes to maintain performance, and scales down automatically during demand lulls to minimize costs. EC2 Auto Scaling is particularly well suited for applications that experience hourly, daily, or weekly variability in usage. EC2 Auto Scaling is enabled by Amazon CloudWatch and available at no additional charge beyond Amazon CloudWatch fees.
+Amazon EC2 Auto Scaling 
+- automatically scale your Amazon EC2 capacity up or down according to conditions you define.  
+- you can ensure that the number of Amazon EC2 instances you’re using scales up seamlessly during demand spikes to maintain performance, and scales down automatically during demand lulls to minimize costs. 
+- particularly well suited for applications that experience hourly, daily, or weekly variability in usage. EC2 Auto Scaling is enabled by Amazon CloudWatch and available at no additional charge beyond Amazon CloudWatch fees.
 
 Elastic Load Balancing automatically distributes your incoming application traffic across all the EC2 instances that you are running. Elastic Load Balancing helps to manage incoming requests by optimally routing traffic so that no one instance is overwhelmed. To use Elastic Load Balancing with your Auto Scaling group, attach the load balancer to your Auto Scaling group. This registers the group with the load balancer, which acts as a single point of contact for all incoming web traffic to your Auto Scaling group. After attaching a load balancer to your Auto Scaling group, you can configure your Auto Scaling group to use Elastic Load Balancing metrics (such as the Application Load Balancer request count per target) to scale the number of instances in the group as demand fluctuates. Optionally, you can add Elastic Load Balancing health checks to your Auto Scaling group so that Amazon EC2 Auto Scaling can identify and replace unhealthy instances based on these additional health checks. 
 
