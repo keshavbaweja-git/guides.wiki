@@ -37,3 +37,33 @@ AWS Shield
 AWS Shield is offered in two tiers
 - Standard (no additional charge)
 - Advanced
+  - 24*7 access to DDoS Response Team
+  - Protection against DDoS related spikes in infrastructure costs
+  - Layer 7 attacks
+  - Custom protection
+  - WAF is free
+
+Elastic Beanstalk
+- Greatly simplifies running web applications on AWS infrastructure
+- Deliver web applications 
+  - Short, quick development cycles
+  - Low cost
+  - Minimum downtime
+  - Adherence to IT standards
+- Accelerate innovation
+- Freedom to use different technology platform
+- Systematic approach to CI/CD
+
+Provision -> Deploy -> Monitor/Manage
+
+What does it do? 
+- Infrastructure provisioning and configuration
+- Deployment strategies
+- Load balancing
+- Auto scaling
+- Health monitoring
+- Analysis & debuggin
+- Logging
+
+
+
