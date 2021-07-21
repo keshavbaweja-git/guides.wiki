@@ -19,4 +19,11 @@ WAF protects web applications and APIs against common web exploits and bots that
 - affect availability
 - compromise security
 - consume excessive resources
-WAF allows various security rules to be configured that allow or block traffic based on defined criteria. Preconfigured rules managed by AWS and 3rd party providers are available in AWS Marketplace for a quick start. There are various collection of security rules that are curated for - OWASP Top 10, CVE, IP reputation lists & vulnerabilities in products like Apache & Nginx. CloudFront is integrated with CloudWatch Metrics and Logs. You can save detailed logs and analyse the behaviour of security rules configured. WAF can be integrated with CloudFront, ALB and other AWS services.
+
+WAF allows various security rules to be configured that allow or block traffic based on defined criteria. Preconfigured rules managed by AWS and 3rd party providers are available in AWS Marketplace for a quick start. There are various collection of security rules that are curated for 
+- OWASP Top 10, 
+- CVE, 
+- IP reputation lists & 
+- vulnerabilities in products like Apache & Nginx. 
+
+CloudFront is integrated with CloudWatch Metrics and Logs. You can save detailed logs and analyse the behaviour of security rules configured. WAF can be integrated with CloudFront, ALB and other AWS services.
