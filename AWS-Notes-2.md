@@ -8,6 +8,7 @@ Route 53 - highly available, scalable DNS service from AWS. Offers three main fu
 - Domain Name Registration
 - Domain Name Resolution
 - Health Checks
+
 Extremely reliable and cost effective DNS service that connects Internet users to applications and resources hosted on AWS cloud. It supports various routing policies like - 
 - Latency based
 - Geolocation based
@@ -27,3 +28,12 @@ WAF allows various security rules to be configured that allow or block traffic b
 - vulnerabilities in products like Apache & Nginx. 
 
 CloudFront is integrated with CloudWatch Metrics and Logs. You can save detailed logs and analyse the behaviour of security rules configured. WAF can be integrated with CloudFront, ALB and other AWS services.
+
+AWS Shield
+- Managed DDoS protection service. 
+- Safeguards applications hosted on AWS cloud
+- It employs network traffic flow monitoring and anomaly detection algorithms for always on detection and automated mitigations
+
+AWS Shield is offered in two tiers
+- Standard (no additional charge)
+- Advanced
