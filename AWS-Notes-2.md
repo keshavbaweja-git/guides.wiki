@@ -1,6 +1,18 @@
-AWS is a comprehensive and widely adopted cloud platform. AWS has the most extensive global cloud infrastructure based in 25 geographic regions around the world. Within each region, there are multiple isolated and physically separate data center locations known as Availability Zones. These AZs are connected by low latency, high throughput, and highly redundant networking and provide a mechanism to build a high available and fault-tolerant architecture. If an application is architected to be hosted across multiple AZs, it offers resilience against outage of one or more AZs. 
+AWS Cloud -
+- comprehensive and widely adopted cloud platform. 
+- most extensive global cloud infrastructure based in 
+- 25 geographic regions around the world. 
+- multiple isolated and physically separate data center locations known as Availability Zones. 
+- These AZs are connected by low latency, high throughput, and highly redundant networking and provide a mechanism to build a high available and fault-tolerant architecture. 
+- If an application is architected to be hosted across multiple AZs, it offers resilience against outage of one or more AZs. 
 
-Amazon Virtual Private Cloud (Amazon VPC) enables you to provision a logically isolated section of the AWS Cloud where you can launch AWS resources in a virtual network. Within a VPC, different sub-networks or subnets can be defined to manage routing of network traffic. A VPC spans across all AZs in a region while subnets are located in a single AZ. An internet gateway is a horizontally scaled, redundant, and highly available VPC component that allows communication between VPC and the internet. A Public subnet has a network route to Internet Gateway and allows inbound and outbound Internet traffic. A Private subnet does not have network route to Internet Gateway and no connectivity to Internet. 
+Amazon Virtual Private Cloud (Amazon VPC) 
+- provision a logically isolated section of the AWS Cloud
+- launch AWS resources in a virtual network. 
+- Within a VPC, different sub-networks or subnets can be defined to manage routing of network traffic. 
+- A VPC spans across all AZs in a region while subnets are located in a single AZ. 
+- A Public subnet has connectivity to Internet and allows inbound and outbound Internet traffic. 
+- A Private subnet does not have network route to Internet Gateway and no connectivity to Internet. 
 
 Elastic Compute Cloud (Amazon EC2) is a web service that provides secure, scalable compute capacity in the cloud. Amazon EC2 offers the broadest and deepest compute platform with choice of processor, storage, networking, operating system, and purchase model. With EC2 you can provision hundreds of servers in minutes. There are a number of instance types to choose from = there are instances that are optimized for computation or memory. There are also general purpose instances. The flexibility that EC2 offers to you is that you can easily change instance types and sizes. You can choose from three purchase options
 - On Demand pay an hourly rate
