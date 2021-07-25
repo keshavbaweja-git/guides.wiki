@@ -51,6 +51,9 @@ b
 [(1, 3), (1, 4), (2, 3), (2, 4)]
 
 
-
+# venv
+python3 -m venv venv
+source venv/bin/activate
+pip install --upgrade pip
 
 ```
