@@ -55,6 +55,8 @@ b
 python3 -m venv venv
 source venv/bin/activate
 pip install --upgrade pip
-pip install --upgrade setup tools
-pip install pep517
+pip install --upgrade setuptools
+pip install --upgrade wheel
+pip install --upgrade build
+python -m build .
 ```
