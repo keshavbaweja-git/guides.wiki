@@ -107,7 +107,98 @@ Code outside of handler function and that runs before handler function is known 
 6. Handling retries and failures
    Build idempotent functions as these are invoked multiples times to in failure and retry scenarios.
 
-### 
+### Lambda anti-patterns
+
+1. Lambda monolith
+2. Lambda as orchestrator
+3. Recursive event patterns - lambda executions in loop
+4. Lambda calling other lambda functions
+5. Synchronous waiting in a single lambda function
+
+
+### Lambda concurrency controls
+1. Reserved concurrency
+
+   Maximum concurrent instances for a function, no other function can use this reserved concurrency. There is no charge for configuring Reserved concurrency. This applies to function as whole including versions and aliases.
+
+2. Provisioned concurrency
+ 
+   Initializes a requested number of execution environments so that they are available to process invocation requests immediately. Configuring  provisioned concurrency incurs charge to your AWS account.
+
+   Lambda also integrates with Application Auto Scaling, this can be used to manage provisioned concurrency on schedule or based on utilization. 
+
+   Provisioned concurrency counts towards a function's reserved concurrency and regional quotas.
+
+### Accessing VPC resources
+
+You can configure a Lambda function to connect to private subnets in a VPC in your account. When you connect a function to a VPC, Lambda creates an elastic network interface for each subnet in your function's VPC configuration.
+
+Lambda functions can't connect directly to a VPC with dedicated instance tenancy. To connect to resources in a dedicated VPC, peer it to a second VPC with default tenancy.
+
+```
+aws lambda create-function \
+--function-name my-function \
+--runtime nodejs12.x \
+--handler index.js \
+--zip-file fileb://function.zip \
+--role arn:aws:iam::accountId:role/role-name \
+--vpc-config SubnetIds=subnet1,subnet2,SecurityGroupIds=securityGroup1
+```
+
+### Interface VPC endpoint for Lambda
+To invoke Lambda API/functions from your VPC resources, without routing traffic over internet, a Lambda VPC interface endpoint can be created. Each interface endpoint is represented by one or more elastic network interfaces in your subnets.
+
+1. Keep-alive for persistent connections
+   
+   Lambda purges idle connections over time. Use keep-alive directive to maintain persistent connections. Attempting to reuse an idle connection when invoking a function results in a connection error.
+
+2. Billing considerations
+
+   There is no additional cost to access a Lambda function through an interface endpoint. Standard pricing for AWS PrivateLink applies to interface endpoints for Lambda. Your AWS account in billed for every hour an interface endpoint is provisioned in each AZ and for the data processed through interface endpoint.
+
+3. VPC Peering
+
+   VPC Peering is a networking connection between two VPCs. A VPC Peering connection can be established between two VPCs across accounts or regions as well. Once a VPC Peering connection has been established between two VPCs, a VPC interface endpoint for Lambda create in one VPC can be accessed by resources in other VPC.
+
+
+  
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 
 
