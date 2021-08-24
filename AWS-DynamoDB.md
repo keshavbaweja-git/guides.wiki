@@ -106,12 +106,17 @@ Possible issues with strongly consistent reads -
 - Request rate is limited by DynamoDB throughput default table quotas
 
 #### Read request unit
-|# Reads request unit|Consistency mode|Item size (max)|# Reads|
+|# Read request unit|# Read|Consistency mode|Item size (max)|
 |-|-|-|-|
-|1|Eventually consistent|4 KB|2|
-|1|Strongly consistent|4 KB|1|
-|2|Transactional read|4 KB|1|
+|1|2|Eventually consistent|4 KB|
+|1|1|Strongly consistent|4 KB|
+|2|1|Transactional read|4 KB|
 
+#### Write request unit
+|# Write request unit|# Write|Mode|Item size (max)|
+|-|-|-|-|
+|1|1|Default|1 KB|
+|2|1|Transactional|1 KB|
 
 
 
