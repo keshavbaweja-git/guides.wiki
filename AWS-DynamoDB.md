@@ -107,6 +107,7 @@ Possible issues with strongly consistent reads -
 
 #### Read request unit
 |# Reads request unit|Consistency mode|Item size (max)|# Reads|
+|-|-|-|-|
 |1|Eventually consistent|4 KB|2|
 |1|Strongly consistent|4 KB|1|
 |2|Transactional read|4 KB|1|
