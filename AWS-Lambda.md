@@ -26,7 +26,7 @@ Lambda function invocations are limited to **15 mins** in duration.
 
 Events passed to Lambda handler functions are JSON objects. These are immutable representation of facts or changes in system state.
 
-Code outside of handler function and that runs before handler function is known as INIT or initialization code. This includes code import libraries and declare and initialize global variables.
+Code outside of handler function and that runs before handler function is known as INIT or initialization code. This includes code to import libraries and declare and initialize global variables.
 
 ### Benefits of event driven architecture
 1. Replace inefficient polling mechanism
@@ -76,12 +76,12 @@ Code outside of handler function and that runs before handler function is known 
     |Pattern|AWS Service|
     |-------|-----------|
     |Queue|Amazon SQS|
-    |Event bus|Amazon EventBridge|
     |Publish/Subsribe|Amazon SNS|
+    |Event streams|Amazon Kinesis|
+    |Event bus|Amazon EventBridge|
     |Orchestration|AWS Step Functions|
     |API|Amazon API Gateway|
-    |Event streams|Amazon Kinesis|
-
+ 
 2. Stateless functions
    
    Lambda functions do not retain any state, data on file-system across invocations.
@@ -158,10 +158,72 @@ To invoke Lambda API/functions from your VPC resources, without routing traffic 
 
 3. VPC Peering
 
-   VPC Peering is a networking connection between two VPCs. A VPC Peering connection can be established between two VPCs across accounts or regions as well. Once a VPC Peering connection has been established between two VPCs, a VPC interface endpoint for Lambda create in one VPC can be accessed by resources in other VPC.
+   VPC Peering is a networking connection between two VPCs. A VPC Peering connection can be established between two VPCs across accounts or regions as well. Once a VPC Peering connection has been established between two VPCs, a VPC interface endpoint for Lambda created in one VPC can be accessed by resources in other VPC.
 
 
-  
+### Configuring database access - RDS Proxy
+You can create an Amazon RDS Proxy for your functions. A database proxy manages a pool of database connections and relays queries from a function.
+
+### Invocation modes
+
+#### Synchronous invocation
+Synchronous call from caller to Lambda to function. When a function in invoked in Synchronous mode, Lambda waits to the function to complete and then returns the function response/error object to caller.
+
+Caller needs to handle retries in cases of timeouts, throttling, service/function errors.
+
+AWS CLI and SDK automatically retry on client timeouts, throttling and service errors.
+
+#### Asynchronous invocation
+Several AWS services, like SNS and S3 invoke Lambda functions asynchronously.
+
+For asynchronous invocations, Lambda places the event on an internal queue and returns a success response to client without additional information. A separate process reads events off queue and invokes function.
+
+**Function error**
+In case of a function error, Lambda attempts to run it **two more times**, with one minute wait for the second attempt and two minutes wait for the third attempt. Function error may be due to function code or runtime.
+
+For throttling errors (429) and system errors (500), Lambda returns the event to queue and attempts to run the function again for upto six hours.
+
+It is possible for a function to receive an event multiple times as the internal queue is eventually consistent. Functions should be able to handle duplicate events. 
+
+It is possible for an event to age out and be deleted from the internal queue under heavy loads. Ensure that the function is configured with sufficient concurrency to handle heavy loads.
+
+**Invocation record**
+An invocation record contains details about request and response in JSON. 
+You can configure separate destinations for events that have been processed successfully and for events that have failed all processing attempts. 
+Destinations for invocation record 
+- SQS
+- SNS
+- EventBridge
+- Lambda
+Alternativly SQS or SNS can be configured as dead-letter queue for discarded events. For dead-letter queue, Lambda only sends the content of the event without details of response.
+
+**Error handling configuration for asynchronous invocation**
+- Maximum age of event (upto 6 hours)
+- Retry attempts (0 to 2)
+
+
+#### Event source mapping
+Services that can act as event source for Lambda
+- DynamoDB stream
+- SQS
+- SNS
+- EventBridge
+- Kinesis
+- MSK
+- self-managed Apache Kafka
+```
+aws lambda create-event-source-mapping \
+--function-name my-function \
+--batch-size 500 \
+--starting-position LATEST \
+--event-source-arn arn:aws:dynamodb:us-east-2:123456789012:table/my-table/stream/2019-06-10T19:26:16.525
+```
+If function returns an error, entire batch is reprocessed until the function succeeds to the items in the batch expire.
+
+Lambda supports in-order processing for Kinesis, Kafka and SQS FIFO.
+For Kinesis & Kafka in-order processing is available at partition/shard level. For SQS FIFO in-order processing is availabe at message group level.
+
+
 
 
 
