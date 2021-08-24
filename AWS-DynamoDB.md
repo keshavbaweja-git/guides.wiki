@@ -118,6 +118,45 @@ Possible issues with strongly consistent reads -
 |1|1|Default|1 KB|
 |2|1|Transactional|1 KB|
 
+#### Provisioned mode
+Suitable for predictable application traffic, when traffic ramps gradually.
+
+#### Read capacity unit RCU
+|# Read capacity unit|# Read|Consistency mode|Item size (max)|
+|-|-|-|-|
+|1|2|Eventually consistent|4 KB|
+|1|1|Strongly consistent|4 KB|
+|2|1|Transactional read|4 KB|
+
+#### Write capacity unit WCU
+|# Write capacity unit|# Write|Mode|Item size (max)|
+|-|-|-|-|
+|1|1|Default|1 KB|
+|2|1|Transactional|1 KB|
+
+Provisioned throughput is the maximum amount of capacity that an application can consume from a table or index. If your application exceeds your provisioned throughput capacity on a table or index, it is subject to request throttling.
+
+
+### DynamoDB Auto Scaling
+DynamoDB auto scaling actively manages throughput capacity for tables and global secondary indexes. With auto scaling, you define a range (upper and lower limits) for read and write capacity units. You also define a target utilization percentage within that range. DynamoDB auto scaling seeks to maintain your target utilization, even as your application workload increases or decreases.
+
+### Reserved capacity
+With reserved capacity, you pay a one-time upfront fee and commit to a minimum provisioned usage level over a period of time. Your reserved capacity is billed at the hourly reserved capacity rate. By reserving your read and write capacity units ahead of time, you realize significant cost savings compared to on-demand or provisioned throughput settings. Any capacity that you provision in excess of your reserved capacity is billed at standard provisioned capacity rates.
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 
 
