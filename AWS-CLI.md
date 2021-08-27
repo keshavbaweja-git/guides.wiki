@@ -3,7 +3,7 @@
 # List clusters
 aws eks list-clusters
 aws eks describe-cluster --name <cluster-name>
-aws eks list-nodegroups --cluster-name <cluster-name>
+aws eks list-node groups --cluster-name <cluster-name>
 aws eks describe-nodegroup --nodegroup-name <nodegroup-name> --cluster-name <cluster-name>
 ```
 ### EC2
@@ -33,4 +33,37 @@ aws ec2 describe-subnets \
 ### STS
 ```
 aws sts get-caller-identity
+```
+
+### CloudFormation
+```
+# List stacks
+aws cloudformation list-stacks
+
+# Describe stacks
+aws cloudformation describe-stacks
+
+# Delete stack
+aws cloudformation delete-stack --stack-name <stack-name>
+```
+
+### S3
+```
+# List buckets
+aws s3 ls
+
+# Remove bucket
+aws s3 rb --force s3://<bucket-name>
+```
+
+### IAM
+```
+# Get role
+aws iam get-role <role-name>
+
+# List managed policies attached to a role
+aws iam list-attached-role-policies --role-name <role-name>
+
+# Get a policy by arn
+aws iam get-policy --policy-arn <policy-arn>
 ```
