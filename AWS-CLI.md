@@ -39,8 +39,17 @@ aws sts get-caller-identity
 ```
 # List stacks
 aws cloudformation list-stacks
+
 aws cloudformation list-stacks \
---stack-status-filter DELETE_FAILED | jq '.StackSummaries[] | {"StackName", "StackStatus"}'
+--stack-status-filter DELETE_FAILED | \
+jq '.StackSummaries[] | {"StackName", "StackStatus"}'
+
+aws cloudformation list-stacks  | \
+jq '[.StackSummaries[] | {"StackName", "StackStatus"}]'
+
+aws cloudformation list-stacks  | \
+jq '[.StackSummaries[] | {"StackName", "StackStatus"}]' | \
+jq '.[] | select(.StackStatus == "DELETE_COMPLETE")'
 
 # Describe stacks
 aws cloudformation describe-stacks
