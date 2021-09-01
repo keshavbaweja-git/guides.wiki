@@ -49,7 +49,7 @@ jq '[.StackSummaries[] | {"StackName", "StackStatus"}]'
 
 aws cloudformation list-stacks  | \
 jq '[.StackSummaries[] | {"StackName", "StackStatus"}]' | \
-jq '.[] | select(.StackStatus == "DELETE_COMPLETE")'
+jq '.[] | select(.StackStatus != "DELETE_COMPLETE")'
 
 # Describe stacks
 aws cloudformation describe-stacks
