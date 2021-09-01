@@ -1,9 +1,10 @@
-# Benefits
+# Features
 1. Authorization and access control 
 2. Traffic management
 3. Monitoring and analytics
 4. API Version management
 5. SDK generation
+6. Rest, WebSocket APIs
 
 # Pricing Components
 1. No. of API calls
@@ -12,16 +13,17 @@
 
 # Concepts
 ## Endpoint Type
-1. **Regional** - deployed in current region
-2. **Edge Optimized** - deployed to CloudFront network
+1. **Regional** - deployed in a single region
+2. **Edge Optimized** - distributed globally over CloudFront network
 3. **Private** - accessible only from within the VPC
 
 ## Stages
 A named environment for hosting the API - prod, beta, test
 
 ## Authorizers
-### 1. Cognito Authorizer
-### 2. Lambda Authorizer
+1. IAM Authorizer
+2. Cognito Authorizer
+3. Lambda Authorizer
 
 ## Resource Policy
 Configure access control to this private API using a Resource Policy.
@@ -38,23 +40,23 @@ Used together with usage plan for throttling and quota limits, is not recommende
 |------------------|-----------|
 |NONE|Open access|
 |AWS_IAM|IAM Permission model|
-|CUSTOM|Custom or Lambda authorizer|
+|LAMBDA|Lambda authorizer|
 |COGNITO_USER_POOLS||
 
-## 1. Use IAM permisssions
+## 1. Use IAM permissions
 ### 1.1 Use IAM permissions to invoke an API
 - Set authorizationType to IAM on method's signature
 - Create a policy document for access control to api methods
 - Attach the policy document to user/group/role
-- Policy Document Format
+
 
 |Policy Component|Value|
 |----------------|-----|
 |Effect|Allow, Deny|
 |Action|execute-api:Invoke, execute-api:InvalidateCache|
-|Resource|arn:aws:execute-api:_region:account-id:api-id/stage-name/HTTP-VERB/resource-path-specifier_|
+|Resource|arn:aws:execute-api:region:account-id:api-id/stage-name/HTTP-VERB/resource-path-specifier|
 
-## 2. Use Amazon Cognito User Pools
+### 1.2 Use Amazon Cognito User Pools
 - Create a Cognito User Pool
 - Create an authorizer of type `COGNITO_USER_POOLS` 
 - Attach the authorizer to API methods
