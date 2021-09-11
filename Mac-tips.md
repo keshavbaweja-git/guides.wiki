@@ -1,3 +1,4 @@
+### mac
 |Description|Keyboard shortcut|
 |-----------|-----------------|
 |Lauch Spotlight|Cmd + Space|
@@ -9,3 +10,9 @@
 |Bring up minimized window|Cmd + Tab; press Option, leave Tab|
 |Quit app|Cmd + Q|
 
+### Safari
+|Description|Keyboard shortcut|
+|-----------|-----------------|
+|Smart search|Cmd + L|
+|Close tab|Cmd + W|
+|Reopen closed tab|Shift + Cmd + T|
