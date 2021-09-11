@@ -5,3 +5,7 @@
 |Show Dock|F3|
 |Enter full screen|^ + Cmd + F|
 |Exit full screen|Esc|
+|Minimize window|Cmd + M|
+|Bring up minimized window|Cmd + Tab; press Option, leave Tab|
+|Quit app|Cmd + Q|
+
