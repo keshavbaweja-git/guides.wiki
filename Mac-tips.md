@@ -16,3 +16,4 @@
 |Smart search|Cmd + L|
 |Close tab|Cmd + W|
 |Reopen closed tab|Shift + Cmd + T|
+|Switch between tabs|^ + Tab, ^ + Shift + Tab|
