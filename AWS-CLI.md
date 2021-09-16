@@ -77,4 +77,23 @@ aws iam list-attached-role-policies --role-name <role-name>
 
 # Get a policy by arn
 aws iam get-policy --policy-arn <policy-arn>
+
+# Create role with assume policy document
+aws iam create-role \
+--role-name <role-name> \
+--assume-role-policy-document <file://trust-policy.json>
+
+# Create policy
+aws iam create-policy \
+--policy-name <policy-name> \
+--policy-document <file://policy.json>
+
+# Attach policy to role
+aws iam attach-role-policy \
+--policy-arn <policy-arn> \
+--role-name <role-name>
+
+# List managed policies attached to a role
+aws iam list-attached-role-policies \
+--role-name <role-name>
 ```
