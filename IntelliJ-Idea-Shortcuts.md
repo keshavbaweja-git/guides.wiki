@@ -15,3 +15,12 @@
 |Method Call Hierarchy|Ctrl + Alt + H|
 |Minimize Tool Window(s)|Shift + Escape|
 |Rename ignoring comments and text|Shift + F6 + F6|
+
+### mac os
+|Description|Shortcut|
+|-----------|--------|
+|Show Project tools window|Cmd + 1|
+|Hide Project tools window|Shift + Esc|
+|Show Quick Documentation|Ctrl + j|
+|Format file|Option + Cmd + l|
+|Optimize imports|Option + Ctrl + o|
