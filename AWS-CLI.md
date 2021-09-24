@@ -29,6 +29,13 @@ aws ec2 describe-subnets \
 --filter "Name=tag-key,Values=<tag-key>" \
 --query "Subnets[*].{SubnetId:SubnetId,AvailabilityZone:AvailabilityZone,Tags:Tags}"  \
 --output json
+
+# AWS meta-data
+# Get security token
+TOKEN=`curl -X PUT "http://169.254.169.254/latest/api/token" -H "X-aws-ec2-metadata-token-ttl-seconds: 21600"`
+
+# List Instance Profile
+curl -H "X-aws-ec2-metadata-token: $TOKEN"  http://169.254.169.254/latest/meta-data/iam/info
 ```
 ### STS
 ```
