@@ -125,5 +125,5 @@ aws cloudfront list-distributions \
 
 aws cloudfront list-distributions \
 | jq  '[.DistributionList.Items[] | {"Id", "ARN", "DomainName", "Status"}]' \
-| jq '.[] | select(.Status == "Deployed")'
+| jq '[.[] | select(.Status == "Deployed")]'
 ```
