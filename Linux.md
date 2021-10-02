@@ -134,3 +134,15 @@ lscpu
 
 ### Parse yaml in bash
 [Parse yaml file in bash](https://github.com/jasperes/bash-yaml)
+
+### Amazon Linux 2 - install httpd
+```
+#!/usr/bin/env bash
+sudo yum update -y
+sudo yum install httpd -y
+sudo systemctl enable httpd
+sudo systemctl start httpd
+mkdir -p /var/www/html
+sudo chmod 777 /var/www/html
+echo "<body>Hello from "$HOSTNAME"<body>" > /var/www/html/index.html
+```
