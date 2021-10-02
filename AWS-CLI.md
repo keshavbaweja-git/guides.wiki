@@ -48,15 +48,15 @@ aws sts get-caller-identity
 aws cloudformation list-stacks
 
 aws cloudformation list-stacks \
---stack-status-filter DELETE_FAILED | \
-jq '.StackSummaries[] | {"StackName", "StackStatus"}'
+--stack-status-filter DELETE_FAILED \
+| jq '.StackSummaries[] | {"StackName", "StackStatus"}'
 
-aws cloudformation list-stacks  | \
-jq '[.StackSummaries[] | {"StackName", "StackStatus"}]'
+aws cloudformation list-stacks \
+| jq '[.StackSummaries[] | {"StackName", "StackStatus"}]'
 
-aws cloudformation list-stacks  | \
-jq '[.StackSummaries[] | {"StackName", "StackStatus"}]' | \
-jq '.[] | select(.StackStatus != "DELETE_COMPLETE")'
+aws cloudformation list-stacks \
+| jq '[.StackSummaries[] | {"StackName", "StackStatus"}]' \
+| jq '.[] | select(.StackStatus != "DELETE_COMPLETE")'
 
 # Describe stacks
 aws cloudformation describe-stacks
@@ -116,4 +116,14 @@ AttributeName=SongTitle,AttributeType=S \
 --key-schema AttributeName=Artist,KeyType=HASH AttributeName=SongTitle,KeyType=RANGE \
 --provisioned-throughput ReadCapacityUnits=1,WriteCapacityUnits=1 \
 --endpoint-url http://localhost:8000
+```
+
+### CloudFront
+```
+aws cloudfront list-distributions \
+| jq  '[.DistributionList.Items[] | {"Id", "ARN", "DomainName", "Status"}]'
+
+aws cloudfront list-distributions \
+| jq  '[.DistributionList.Items[] | {"Id", "ARN", "DomainName", "Status"}]' \
+| jq '[.[] | select(.Status == "Deployed")]'
 ```
