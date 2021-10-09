@@ -34,8 +34,8 @@ aws ec2 describe-security-groups \
 | jq '[.SecurityGroups[] | {"GroupName", "GroupId"}]'
 
 aws ec2 describe-instances \                                              
-| jq '[.Reservations[].Instances[] | {"InstanceId", "State", "LaunchTime"}]'
-
+| jq '[.Reservations[].Instances[] | {"InstanceId", "State", "LaunchTime"}]' \
+| jq '.[] | select(.State.Name != "terminated")'
 
 
 # AWS meta-data
