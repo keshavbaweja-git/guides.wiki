@@ -34,7 +34,7 @@ aws ec2 describe-security-groups \
 | jq '[.SecurityGroups[] | {"GroupName", "GroupId"}]'
 
 aws ec2 describe-instances \                                              
-| jq '[.Reservations[].Instances[] | {"InstanceId", "State"}]'
+| jq '[.Reservations[].Instances[] | {"InstanceId", "State", "LaunchTime"}]'
 
 
 
