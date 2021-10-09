@@ -30,6 +30,14 @@ aws ec2 describe-subnets \
 --query "Subnets[*].{SubnetId:SubnetId,AvailabilityZone:AvailabilityZone,Tags:Tags}"  \
 --output json
 
+aws ec2 describe-security-groups \                                        
+| jq '[.SecurityGroups[] | {"GroupName", "GroupId"}]'
+
+aws ec2 describe-instances \                                              
+| jq '[.Reservations[].Instances[] | {"InstanceId", "State"}]'
+
+
+
 # AWS meta-data
 # Get security token
 TOKEN=`curl -X PUT "http://169.254.169.254/latest/api/token" -H "X-aws-ec2-metadata-token-ttl-seconds: 21600"`
