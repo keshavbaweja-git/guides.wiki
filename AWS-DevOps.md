@@ -2,7 +2,7 @@
 - DynamoDB Streams can have at most two active consumers.
 - CloudWatch logs aren't a valid target in CloudWatch Events.
 - ASG Target Tracking Policy does not support Average Memory Utilization as a default metric, as this metric is not published to CloudWatch Events. Supported metrics - Avg. CPU, Avg. network in/out, ALB request counts/target.
-- AWS Support Plans - Basic, Business, Enterprise
+- AWS Support Plans - Basic, Business
 - "pivotal" user is considered the superuser in Chef, and has full permissions, it is not a member of any organization, including the default organization that is used in AWS OpsWorks for Chef Automate. Add the "pivotal" user to the default organization by running knife opc. 
 - Aurora endpoint types
   - Cluster
@@ -12,8 +12,8 @@
 - A SSL certificate can be attached to a Cloudfront distribution. CloudFront distribution supports wildcard certificates
 - RDS Aurora Postgres offers lower replication lag than RDS Postgres
 - RDS Aurora Postgres offers 15 read replicas, RDS Postgres offers 5 read replicas
-- By default, Codepipeline uses AWS managed key for encryption. This AWS managed key can't be changed or deleted.
-- You can configure Codepipeline to use a Customer managed KMS key. This Customer managed key can be changed or rotated as required.
+- By default, CodePipeline uses AWS managed key for encryption. This AWS managed key can't be changed or deleted.
+- You can configure CodePipeline to use a Customer managed KMS key. This Customer managed key can be changed or rotated as required.
 - Error handling in Step Functions - define Retry which is an array of Retriers. A Retries is defined as
   - ErrorEquals (an array of error names)
   - IntervalSeconds
@@ -29,7 +29,7 @@
   - Resolution = 60 seconds: 15 days
   - Resolution > 5 mins: 63 days
   - Resolution > 1 hours: 15 months
-- CloudWatch metric minimun resolution = 1 second
+- CloudWatch metric minimum resolution = 1 second
 - CloudWatch metrics can't be deleted by users, they expire based on retention schedule
 - Use CloudWatch Unified Agent to stream logs from EC2 instances to CloudWatch Logs
 - SecretManager quotas by region
@@ -49,7 +49,7 @@
 - SAM Deployment Preference - Hooks
   - PostTraffic - Lambda function that is invoked post traffic shifting. Can be used to run integration tests. Must return Success/Failure to CodeDeploy. CodeDeploy invokes hook function asynchronously.
   - PreTraffic - Lambda function to test new Lambda version before any traffic has been shifted.
-- Step Functions is designed to run workflows that have a finite duration and number of steps. Executions have a maximun duration of 1 year and a maximun of 25,000 events.
+- Step Functions is designed to run workflows that have a finite duration and number of steps. Executions have a maximum duration of 1 year and a maximum of 25,000 events.
 - Step Functions best practices
   - Use timeouts to avoid stuck executions
   - Use Amazon S3 ARNs instead of passing large payloads
@@ -144,6 +144,115 @@ CloudWatch Logs resource policies are limited to 5120 characters. When CloudWatc
 - CodePipeline failure notifications
   CloudWatch Event Rule with CodePipeline events as Source and SNS as topic
 - CodeStar provides an integrated environment comprised of AWS services for project development. Based on CodeStar template used, the toolchain might include source control, build, deployment.
+- RDS Multi-AZ DB instance - Amazon RDS automatically creates a Primary DB instance and synchronously replicates data to a standby instance in different AZ.
+- By default, all AWS accounts are limited to five (5) Elastic IP addresses per Region. If you think your architecture warrants additional Elastic IP addresses, you can request a quota increase directly from the AWS Service Quotas console. 
+- Amazon Kinesis stores your data for up to 24 hours by default. You can raise data retention period to up to 7 days by enabling extended data retention or up to 365 by enabling long-term data retention using the console, the CLI or the API call.
+- SQS message size limit is 256 KB.
+- You can use the Amazon SQS Extended Client Library for Java to manage Amazon SQS messages using Amazon S3 only with the AWS SDK for Java. You can't do this with the AWS CLI, the Amazon SQS console, the Amazon SQS HTTP API, or any of the other AWS SDKs. This is especially useful for storing and consuming messages up to 2 GB. You can use the Amazon SQS Extended Client Library for Java to do the following:
+  - Specify whether messages are always stored in Amazon S3 or only when the size of a message exceeds 256 KB.
+  - Send a message that references a single message object stored in an S3 bucket.
+  - Retrieve the message object from an S3 bucket.
+  - Delete the message object from an S3 bucket
+- DR strategy - Warm Standby, creates a fully functional second environment. However, the second environment uses minimum number of servers to reduce cost.
+- AWS Macie uses ML to analyze, classify and protect data in S3. Data sources for Macie - 
+  - AWS CloudTrail
+  - Amazon S3 Bucket
+- QuickSight uses ML for analyze data from various relational data stores and S3 to produce dashboards. YAML is not a supported format.
+- AWS Personal Health Dashboard in not integrated with SNS notifications. Use CloudWatch event rule with an event source of AWS PHB event and target of SNS.
+- When metric data points are produced at a low frequency, configure CloudWatch alarms to ignore missing data points. This avoid INSUFFICIENT_DATA alarm state.
+- You can use subscriptions to get access to a real-time feed of log events from CloudWatch Logs and have it delivered to other services such as an Amazon Kinesis stream, an Amazon Kinesis Data Firehose stream, Amazon OpenSearch/ES service or AWS Lambda for custom processing, analysis, or loading to other systems. When log events are sent to the receiving service, they are Base64 encoded and compressed with the gzip format. To begin subscribing to log events, create the receiving resource, such as a Kinesis stream, where the events will be delivered. A subscription filter defines the filter pattern to use for filtering which log events get delivered to your AWS resource, as well as information about where to send matching log events to. Each log group can have up to two subscription filters associated with it.
+- AWS::AutoScaling::AutoScalingGroup - NotificationConfigurations is an array of NotificationConfiguration with attributes as below. NotificationConfiguration specifies the events that the Amazon EC2 Auto Scaling group sends notifications for. 
+  - NotificationTypes
+    - autoscaling:EC2_INSTANCE_LAUNCH
+    - autoscaling:EC2_INSTANCE_LAUNCH_ERROR
+    - autoscaling:EC2_INSTANCE_TERMINATE
+    - autoscaling:EC2_INSTANCE_TERMINATE_ERROR
+    - autoscaling:TEST_NOTIFICATION
+  - TopicARN
+- AWS::AutoScaling::AutoScalingGroup LifecycleHookSpecificationList is an array of LifecycleHookSpecification. A lifecycle hook specifies actions to perform when Amazon EC2 Auto Scaling launches or terminates instances. 
+  - LifecycleTransition
+    - autoscaling:EC2_INSTANCE_LAUNCHING
+    - autoscaling:EC2_INSTANCE_TERMINATING
+  - NotificationTargetARN
+- AWS AutoScaling supports following event types as a CloudWatch event source
+  - Instance launch and terminate
+    - "EC2 Instance Launch Successful",
+    - "EC2 Instance Terminate Successful",
+    - "EC2 Instance Launch Unsuccessful",
+    - "EC2 Instance Terminate Unsuccessful",
+    - "EC2 Instance-launch Lifecycle Action",
+    - "EC2 Instance-terminate Lifecycle Action"
+  - Instance refresh
+    - "EC2 Auto Scaling Instance Refresh Checkpoint Reached",
+    - "EC2 Auto Scaling Instance Refresh Started",
+    - "EC2 Auto Scaling Instance Refresh Succeeded",
+    - "EC2 Auto Scaling Instance Refresh Failed",
+    - "EC2 Auto Scaling Instance Refresh Cancelled"
+- Refreshing instances in AWS AutoScaling Group 
+  - UpdatePolicy in CloudFormation stack
+  - CodeDeploy
+  - `StartInstanceRefresh` API call built in to AutoScaling service
+- ASG LaunchConfiguration is immutable. Clone to create a new version
+- ASG LaunchTemplate is versioned.
+- AWS LaunchTemplate allows to specify a percentage of On-Demand/Spot instances, LaunchConfiguration does not.
+- The maximum transmission unit (MTU) of a network connection is the size, in bytes, of the largest permissible packet that can be passed over the connection. The larger the MTU of a connection, the more data that can be passed in a single packet. Ethernet packets consist of the frame, or the actual data you are sending, and the network overhead information that surrounds it. 
+- Ethernet frames can come in different formats, and the most common format is the standard Ethernet v2 frame format. It supports 1500 MTU, which is the largest Ethernet packet size supported over most of the internet. The maximum supported MTU for an instance depends on its instance type. All Amazon EC2 instance types support 1500 MTU, and many current instance sizes support 9001 MTU, or jumbo frames. 
+-  Jumbo frames allow more than 1500 bytes of data by increasing the payload size per packet, and thus increasing the percentage of the packet that is not packet overhead. Fewer packets are needed to send the same amount of usable data. However, traffic is limited to a maximum MTU of 1500 in the following cases:
+  - Traffic over an internet gateway
+  - Traffic over an inter-region VPC peering connection
+  - Traffic over VPN connections
+  - Traffic outside of a given AWS Region for EC2-Classic
+  If packets are over 1500 bytes, they are fragmented, or they are dropped if the Don't Fragment flag is set in the IP header. Jumbo frames should be used with caution for internet-bound traffic or any traffic that leaves a VPC. Packets are fragmented by intermediate systems, which slows down this traffic. To use jumbo frames inside a VPC and not slow traffic that's bound for outside the VPC, you can configure the MTU size by route, or use multiple elastic network interfaces with different MTU sizes and different routes.
+
+  For instances that are collocated inside a cluster placement group, jumbo frames help to achieve the maximum network throughput possible, and they are recommended in this case. 
+
+  You can use jumbo frames for traffic between your VPCs and your on-premises networks over AWS Direct Connect.
+- DynamoDB GSI allows to define an index with a partition key different from the one defined on main table. GSI does not share throughput with main table.
+- RDS automated snapshots cannot be shared with other accounts or regions
+- Creating a copy of an RDS automated snapshot creates a manual snapshot which can be shared with other accounts and regions.
+- EBS snapshots are stored in S3.
+- Use AWS and user defined tags as cost allocation tags for cost allocation in Cost Explorer dashboard and reports.
+- DynamoDB Global Table is a fully managed multi-region, multi-master table.
+- AWS::EC2::PlacementGroup
+  - Cluster
+  - Partition
+  - Spread
+- Update behaviors of stack resources
+  - Update with no interruption
+  - Update with some interruption
+  - Replacement
+- AWS::RDS::DBInstance - StorageEncrypted (boolean, default is false)
+- CloudFormation best practices - Planning and organizing
+  - Organize your stacks by lifecycle and ownership
+  - Use cross-stack references to export shared resources
+  - Use IAM to control access
+  - Reuse templates to replicate stacks in multiple environments
+  - Verify quotas for all resource types
+  - Use modules to reuse resource configurations
+- CloudFormation best practices - Managing stacks
+  - Manage all stack resources through AWS CloudFormation
+  - Create change sets before updating your stacks
+  - Use stack policies
+  - Use AWS CloudTrail to log AWS CloudFormation calls
+  - Use code reviews and revision controls to manage your templates
+  - Update your Amazon EC2 Linux instances regularly
+- AWS Directory Service AD Connector redirects directory requests to on-premises Microsoft AD without caching any information in the cloud.
+- Elastic Beanstalk configurations are stored as .ebextensions/abc.config
+- Elastic Beanstalk saved configurations are stored as .elasticbeanstalk/saved_configurations/
+- By default, AWS Lambda limits the total concurrent executions across all functions in a region to 1000.
+- AWS Data Pipeline data stores
+  - DynamoDB
+  - RDS
+  - S3
+  - Redshift
+- AWS Data Pipeline compute services
+  - EC2
+  - EMR
+
+
+
+
+
 
 
 
