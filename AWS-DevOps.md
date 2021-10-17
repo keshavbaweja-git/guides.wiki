@@ -119,6 +119,10 @@ CloudWatch Logs resource policies are limited to 5120 characters. When CloudWatc
   - Worker environment - SQS Queue + Worker Daemon
 - ASG Process: AddToLoadBalancer
   Amazon EC2 Auto Scaling launches the instances but does not add them to the load balancer target group or Classic Load Balancer. When you resume the AddToLoadBalancer process, it resumes adding instances to the load balancer when they are launched. However, it does not add the instances that were launched while this process was suspended. You must register those instances manually. 
+- Elastic Beanstalk commands
+  You can use the commands key to execute commands on the EC2 instance. The commands run before the application and web server are set up and the application version file is extracted.The specified commands run as the root user, and are processed in alphabetical order by name. By default, commands run in the root directory. To run commands from another directory, use the cwd option. To troubleshoot issues with your commands, you can find their output in instance logs. 
+- Elastic Beanstalk services
+  You can use the services key to define which services should be started or stopped when the instance is launched. The services key also allows you to specify dependencies on sources, packages, and files so that if a restart is needed due to files being installed, Elastic Beanstalk takes care of the service restart.
 - Elastic Beanstalk container commands
   Container commands run after the application and web server have been set up and the application version archive has been extracted, but before the application version is deployed. The specified commands run as the root user, and are processed in alphabetical order by name. Container commands are run from the staging directory, where your source code is extracted prior to being deployed to the application server. Any changes you make to your source code in the staging directory with a container command will be included when the source is deployed to its final location. 
   You can use leader_only to only run the command on a single instance, or configure a test to only run the command when a test command evaluates to true. Leader-only container commands are only executed during environment creation and deployments, while other commands and server customization operations are performed every time an instance is provisioned or updated. Leader-only container commands are not executed due to launch configuration changes, such as a change in the AMI Id or instance type. 
@@ -330,6 +334,13 @@ CloudWatch Logs resource policies are limited to 5120 characters. When CloudWatc
   - Deployment Settings
     - Deployment Configuration
   - Load balancer target group
+- Permissions can be applied to CloudWatch default event bus to receive events from another AWS Account, or another AWS Organization, or all AWS accounts.
+- Automate snapshot creation of EBS volume => CloudWatch event rule with event source: Schedule, event target: EC2 CreateSnapshot API call with EBS Volume Id as parameter.
+- ASG lifecycle hooks - Instances can remain in wait state for a finite period of time. Default is one hour. You can adjust how long the timeout period lasts in the following ways:
+  - Set the heartbeat timeout for the lifecycle hook when you create the lifecycle hook. With the put-lifecycle-hook command, use the --heartbeat-timeout option.
+  - Continue to the next state if you finish before the timeout period ends, using the complete-lifecycle-action command.
+  - Postpone the end of the timeout period by recording a heartbeat, using the record-lifecycle-action-heartbeat command. This extends the timeout period by the timeout value specified when you created the lifecycle hook. For example, if the timeout value is one hour, and you call this command after 30 minutes, the instance remains in a wait state for an additional hour, or a total of 90 minutes.
+  - The maximum amount of time that you can keep an instance in a wait state is 48 hours or 100 times the heartbeat timeout, whichever is smaller. 
 
 
 
