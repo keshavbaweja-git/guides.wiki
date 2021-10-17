@@ -2,7 +2,7 @@
 - DynamoDB Streams can have at most two active consumers.
 - CloudWatch logs aren't a valid target in CloudWatch Events.
 - ASG Target Tracking Policy does not support Average Memory Utilization as a default metric, as this metric is not published to CloudWatch Events. Supported metrics - Avg. CPU, Avg. network in/out, ALB request counts/target.
-- AWS Support Plans - Basic, Business
+- AWS Support Plans - Basic, Developer, Business, Enterprise
 - "pivotal" user is considered the superuser in Chef, and has full permissions, it is not a member of any organization, including the default organization that is used in AWS OpsWorks for Chef Automate. Add the "pivotal" user to the default organization by running knife opc. 
 - Aurora endpoint types
   - Cluster
@@ -248,14 +248,88 @@ CloudWatch Logs resource policies are limited to 5120 characters. When CloudWatc
 - AWS Data Pipeline compute services
   - EC2
   - EMR
-
-
-
-
-
-
-
-
+- Elastic Beanstalk Deployment preferences
+  - Ignore health check
+  - Command timeout
+  - Healthy threshold
+- Amazon Aurora global databases 
+  - Span multiple AWS Regions 
+  - Enable low latency global reads
+  - Provide fast recovery from region outage
+  - Consists of one primary AWS Region where data is mastered and up to 5 read-only secondary regions
+  - AWS replicates data to secondary AWS Regions over dedicated infrastructure with latency under a second.
+  - Use cluster storage volume and the database engine for replication
+  - Failover types
+    - Managed planned failover for DR testing
+    - Unplanned failover in case of a region outage
+  - During a managed planned over, the chosen secondary DB cluster does not inherit configuration options of primary cluster. Ensure following configuration options are kept same in the chosen secondary cluster
+    - Parameter group
+    - CloudWatch Events and Alarms
+    - Integration with other AWS services
+- Replicate Secret Manager secret across regions
+  - Secret Manger rotates a secret in source AWS Region
+  - CloudTrail receives a log event with eventName: "RotationSuceeded"
+  - CloudTrail event => CloudWatch event
+  - CloudWatch event => Lambda
+  - Lambda performs PutSecretValue in destination AWS Region
+- Amazon Inspector is an AWS tool to perform security assessments of managed instances using AWS managed rules packages. To configure Inspector
+  - Install SSM agent
+  - Instance role needs permission to execute "Run Command"
+  - Install Inspector agent using SSM Run Command
+- CodeDeploy hooks - EC2 In-place deployments
+  - ApplicationStop => DownloadBundle => BeforeInstall => Install => AfterInstall => ApplicationStart => ValidationService
+- CodeDeploy hooks - EC2 Blue/Green deployment
+  1. Replacement environment: ApplicationStop => DownloadBundle => BeforeInstall => Install => AfterInstall => ApplicationStart => ValidationService => BeforeAllowTraffic => AllowTraffic => AfterAllowTraffic =>
+  2. Original environment: BeforeBlockTraffic => BlockTraffic => AfterBlockTraffic
+- CodeDeploy hooks - Lambda deployment
+  - BeforeAllowTraffic => AllowTraffic > AfterAllowTraffic
+- `DEPLOYMENT_GROUP_NAME` - environment variable available to CodeDeploy hooks scripts
+- Trusted Advisor check reference - https://docs.aws.amazon.com/awssupport/latest/user/trusted-advisor-check-reference.html
+- AutoScaling cool down period is a configurable setting that helps ensure that AutoScaling doesn't launch or terminate additional instances before the previous scaling activity takes effect.
+- IAM Action required to allow execution of SSM documents (i.e. RunCommand) - `ssm:SendCommand`
+- Patch Manager supports customized Patch Baseline with multiple Patch Groups associated to it. These Patch Groups can then to individually scheduled for Patching by creating Maintenance Windows.
+- ECS when used as an Event Source while configuring a CloudWatch Event Rule offers following event types
+  - ECS Task State Change
+  - ECS Container Instance Change
+- CodeDeploy for on-premises servers
+  - Local account used to configure on-premises server should have sudo or root privilege
+  - IAM identity used to register on-premises server used to granted proper permissions
+  - VPN/Direct-Connect is not required, CodeDeploy can work over Internet
+- CodeDeploy Application is configured for one of the following compute platforms 
+  - Lambda
+  - ECS
+  - EC2/On-Premises instances
+- CodeDeploy DeploymentGroup for a CodeDeploy Application configured for ECS platform specifies
+  - ECS cluster
+  - ECS service
+  - ALB/NLB
+  - Production listener
+  - Test listener (optional)
+  - Two target groups
+  - Deployment settings
+    - Traffic rerouting
+      - Route traffic immediately
+      - Specify when to reroute traffic
+    - Deployment configuration
+    - Original revision termination
+- CodeDeploy AppSpec file for a CodeDeploy Application configured for ECS platform specifies
+  - ECS task definition
+  - Container name
+  - Container Port
+- CodeDeploy DeploymentGroup for a CodeDeploy Application configured for Lambda platform specifies
+  - Deployment settings
+    - Deployment Configuration
+- CodeDeploy DeploymentGroup for a CodeDeploy Application configured for EC2/On-premises platform specifies
+  - Deployment Type
+    - In-place
+    - Blue/green
+  - Environment Configuration
+    - ASG (list)
+    - EC2 instances (tags based)
+    - On-premises instances (tag based)
+  - Deployment Settings
+    - Deployment Configuration
+  - Load balancer target group
 
 
 
