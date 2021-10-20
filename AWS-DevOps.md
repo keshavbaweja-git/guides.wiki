@@ -126,19 +126,36 @@ CloudWatch Logs resource policies are limited to 5120 characters. When CloudWatc
 - Elastic Beanstalk container commands
   Container commands run after the application and web server have been set up and the application version archive has been extracted, but before the application version is deployed. The specified commands run as the root user, and are processed in alphabetical order by name. Container commands are run from the staging directory, where your source code is extracted prior to being deployed to the application server. Any changes you make to your source code in the staging directory with a container command will be included when the source is deployed to its final location. 
   You can use leader_only to only run the command on a single instance, or configure a test to only run the command when a test command evaluates to true. Leader-only container commands are only executed during environment creation and deployments, while other commands and server customization operations are performed every time an instance is provisioned or updated. Leader-only container commands are not executed due to launch configuration changes, such as a change in the AMI Id or instance type. 
-- CodePipeline Source Provider
-  - Bitbucket
+- CodePipeline Source Action Provider
+  - CodeCommit
   - S3
   - ECR
-  - CodeCommit
-- CodePipeline Build Provider
-  - Jenkins
+  - CodeStarSourceConnection (BB, Github)
+- CodePipeline Build Action Provider
   - CodeBuild
-- CodePipeline Deploy Provider
+  - Jenkins
+  - TeamCity
+  - CloudBees
+- CodePipeline Deploy Action Provider
+  - CodeDeploy
   - S3
   - OpsWorks
   - CloudFormation
-  - CodeDeploy
+    - CHANGE_SET_EXECUTE
+    - CHANGE_SET_REPLACE
+    - CREATE_UPDATE
+    - DELETE_ONLY
+    - REPLACE_ON_FAILURE (use for testing purposes only)
+  - BeanStalk
+  - ECS
+  - AppConfig
+  - Service Catalog
+  - Alexa
+- CodePipeline Approval Action Provider
+  - Manual
+- CodePipeline Invoke Action Provider
+  - Lambda
+  - StepFunctions
 - EBS Volume Initialization 
   Empty EBS volumes receive their maximum performance the moment that they are created and do not require initialization (formerly known as pre-warming).
   For volumes that were created from snapshots, the storage blocks must be pulled down from Amazon S3 and written to the volume before you can access them. This preliminary action takes time and can cause a significant increase in the latency of I/O operations the first time each block is accessed. Volume performance is achieved after all blocks have been downloaded and written to the volume. 
@@ -262,7 +279,7 @@ CloudWatch Logs resource policies are limited to 5120 characters. When CloudWatc
   - Provide fast recovery from region outage
   - Consists of one primary AWS Region where data is mastered and up to 5 read-only secondary regions
   - AWS replicates data to secondary AWS Regions over dedicated infrastructure with latency under a second.
-  - Use cluster storage volume and the database engine for replication
+  - Use cluster storage volume and not the database engine for replication
   - Failover types
     - Managed planned failover for DR testing
     - Unplanned failover in case of a region outage
@@ -341,6 +358,51 @@ CloudWatch Logs resource policies are limited to 5120 characters. When CloudWatc
   - Continue to the next state if you finish before the timeout period ends, using the complete-lifecycle-action command.
   - Postpone the end of the timeout period by recording a heartbeat, using the record-lifecycle-action-heartbeat command. This extends the timeout period by the timeout value specified when you created the lifecycle hook. For example, if the timeout value is one hour, and you call this command after 30 minutes, the instance remains in a wait state for an additional hour, or a total of 90 minutes.
   - The maximum amount of time that you can keep an instance in a wait state is 48 hours or 100 times the heartbeat timeout, whichever is smaller. 
+- AWS Server Migration Service (AWS SMS) automates the migration of your on-premises VMware vSphere, Microsoft Hyper-V/System Center Virtual Machine Manager (SCVMM), and Azure virtual machines to the AWS Cloud. AWS SMS incrementally replicates your server VMs as cloud-hosted Amazon Machine Images (AMIs) ready for deployment on Amazon EC2. Working with AMIs, you can easily test and update your cloud-based images before deploying them in production. 
+- Use of AWS SMS is limited as follows:
+  - 50 concurrent VM migrations per account, unless a customer requests a limit increase.
+  - 90 days of service usage per VM (not per account), beginning with the initial replication of a VM. We terminate an ongoing replication after 90 days unless a customer requests a limit increase.
+  - 50 concurrent application migrations per account, with a limit of 10 groups and 50 servers in each application.
+- AWS Server Migration Service supports the automated migration of multi-server application stacks from your on-premises data center to Amazon EC2. Where server migration is accomplished by replicating a single server as an Amazon Machine Image (AMI), application migration replicates all of the servers in an application as AMIs and generates an AWS CloudFormation template to launch them in a coordinated fashion. Applications can be further subdivided into groups that allow you to launch tiers of servers in a defined order. After your servers are organized into applications and launch groups, you can specify a replication frequency, provide configuration scripts, and configure a target VPC in which to launch them. When you launch an application, AWS SMS configures it based on the generated template. 
+- When a CloudFormation stack reaches `UPDATE_ROLLBACK_FAILED`, this means that the CloudFormation stack was attempting an `UPDATE` operation, the operation failed, and we began a rollback. An issue occurred that stopped CloudFormation from returning to the previous “good” state during the rollback. As a result, the stack can’t update and can’t roll back, thus it assumes this half-way state. The API then stops any further actions on the stack other than `ContinueUpdateRollback` and `DeleteStack`.
+- When a CloudFormation stack update failure occurs and the stack enters an `UPDATE_ROLLBACK_FAILED` state, the API operation simply continues the rollback. However, it provides no fix to the underlying issue. For example, it doesn’t fix the underlying issue of whether a rollback failed due to an account limit. If you don’t address this account limit constraint, `ContinueUpdateRollback` will simply retry the rollback and fail once more. You still need to fix the underlying problem separately and, in a break from best-practices, outside of AWS CloudFormation.
+- To address issues with CloudFormation stacks that have entered UPDATE_ROLLBACK_FAILED state you have three options:
+  1. Delete the stack. If the deletion fails for any reason, you can then use the `DeleteStack` API operation with the `RetainResources` option listing resources that failed deletion.
+  2. Make underlying account changes manually/outside the scope of the stack to re-synchronize the stack with the expectation and then perform `ContinueUpdateRollback`.
+  3. If you address the issues with the underlying stack resources you can use `ContinueUpdateRollback` along with the `ResourcesToSkip` option. CloudFormation will mark the problematic/failing resources as `UPDATE_COMPLETE` and continue with the rest of the rollback.
+- AWS Control Tower helps set up and govern a new, secure, multi-account AWS environment. 
+- AWS Organizations with Service Control Policies provide guardrails in account administration.
+- AWS Config Rules can trigger Lambda functions for corrective actions.
+- Route 53 routing policies
+  - Weighted for Blue/Green
+  - Weighted for Canary
+  - Latency for DR
+- CloudFormation intrinsic functions - You can use intrinsic functions only in specific parts of a template. Currently, you can use intrinsic functions in resource properties, outputs, metadata attributes, and update policy attributes. You can also use intrinsic functions to conditionally create stack resources. 
+  - `Fn::GetAtt` returns the value of an attribute from a resource in the template.
+  - `Ref` returns the value of the specified parameter or resource. 
+  - `Fn::FindInMap` returns the value corresponding to keys in a two-level map that's declared in the Mappings section.
+  - `Fn::GetAZs` returns an array that lists Availability Zones for a specified region in alphabetical order.
+  - `Fn::ImportValue` returns the value of an output exported by another stack. 
+  - `Outputs.Export.Name` specifies a name for an Output that can be imported in another stack.
+- On-premises SAML 2.0 compliant identity provider (like Microsoft Active Directory Federation Service) + AWS SSO endpoint => Federate On-premises users into AWS management console. https://docs.aws.amazon.com/IAM/latest/UserGuide/id_roles_providers_enable-console-saml.html
+- Enable automatic logging of WAF ACLS by using AWS Config. https://aws.amazon.com/blogs/security/enable-automatic-logging-of-web-acls-by-using-aws-config/
+- `AWS::StepFunctions::StateMachine`
+-  ConfigurationItemChanged => Custom config rule => Lambda => Compliant/Non-compliant => list of non-compliant resources. CW schedule event => Lambda => Query config rules for list of non-compliant resources => SNS notification.
+- Cross-region is now automatically built into CloudWatch dashboard.
+- You can add cross-account functionality to your CloudWatch console. Cross-account functionality is integrated with AWS Organizations, to help you efficiently build your cross-account dashboards. Sharing account needs to set up sharing with one monitoring account or an organization id.
+- CloudWatch service-linked roles
+  - `AWSServiceRoleForCloudWatchEvents` - EC2 actions
+  - `AWSServiceRoleForCloudWatchAlarms_ActionSSM` - SSM OpsCenter actions 
+  - `AWSServiceRoleForCloudWatchAlarms_ActionSSMIncidents` - SSM Incident Manager actions
+  - `AWSServiceRoleForCloudWatchCrossAccount` - cross-account, cross-region access
+- CW Logs can be streamed to Kinesis in a different account via  a subscription filter.
+- AWS License Manager streamlines the process of onboarding software licenses to AWS
+- IAM Access Advisor
+
+
+
+
+
 
 
 
