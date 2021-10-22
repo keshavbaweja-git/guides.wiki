@@ -396,8 +396,63 @@ CloudWatch Logs resource policies are limited to 5120 characters. When CloudWatc
   - `AWSServiceRoleForCloudWatchAlarms_ActionSSMIncidents` - SSM Incident Manager actions
   - `AWSServiceRoleForCloudWatchCrossAccount` - cross-account, cross-region access
 - CW Logs can be streamed to Kinesis in a different account via  a subscription filter.
-- AWS License Manager streamlines the process of onboarding software licenses to AWS
-- IAM Access Advisor
+- AWS License Manager streamlines the process of onboarding software licenses to AWS. License Manager supports tracking any software that is licensed based on virtual cores (vCPUs), physical cores, sockets, or number of machines. This includes a variety of software products from Microsoft, IBM, SAP, Oracle, and other vendors. With AWS License Manager, you can centrally track licenses and enforce limits across multiple Regions, by maintaining a count of all the checked out entitlements. License Manager also tracks the end-user identity and the underlying resource identifier, if available, associated with each check out, along with the check-out time. This time-series data can be tracked to the ISV through CloudWatch metrics and events. ISVs can use this data for analytics, auditing, and other similar purposes.
+- License Manager is integrated with Amazon RDS, allowing you to monitor your Oracle license usage on Amazon RDS. Using License Manager along with AWS Systems Manager, you can manage licenses on physical or virtual servers hosted outside of AWS. You can use License Manager with AWS Organizations to manage all of your organizational accounts centrally. 
+- IAM Access Advisor - enables retrieval of service-last-accessed information for OU via console and APIs.
+- Dedicated Host - Provides visibility of the number of sockets and physical cores. Allows you to consistently deploy your instances to the same physical server over time. Provides additional visibility and control over how instances are placed on a physical server. Support BYOL.
+- CodeBuild phases have a `finally` section, commands in finally section are executed regardless of success or failure of commands in `commands` section.
+- CodeBuild phase can specify following values for `on-failure`
+  - `CONTINUE`
+  - `ABORT`
+- CodeBuild `env` section can reference SSM parameter store paths.
+- Elastic BeanStalk Managed Updates - minor and patch version updates, can be configured as below
+  - To automatically upgrade to the latest version of a platform during a scheduled maintenance window.
+  - Application remains in service with no reduction in capacity
+  - Available on both single-instance and load-balanced environments.
+- CW Rule - Event Source: Service, Event Type: `AWS API Call via CloudTrail`
+- Amazon GuardDuty is a threat detection service that continuously monitors your AWS accounts and workloads for malicious activity and delivers detailed security findings for visibility and remediation.
+  - CloudTrail Mngt events
+  - CloudTrail S3 data events
+  - VPC Flow Logs
+  - DNS Logs
+- You can use CloudFormation StackSet to deploy a stack in different AWS accounts under one OU.  
+- DAX is fully managed, highly available, in-memory cache that has a 10X performance improvement for DynamoDB.
+- `validate-template`: CLI command to validate CF template
+- ELB CW metrics for LB
+  - ActiveConnectionCount
+  - ConsumedLCUs (Load balancer capacity units)
+  - ProcessedBytes - Number of bytes processed by load balancer for IPv4 and IPv6
+  - Note NetworkIn is an EC2 metric not ELB metric
+- Amazon EC2 instances have three different virtual network adapters, VIF, Intel 82599 VF, and Elastic Network Adapter (ENA).
+- 10 Gbps between instances: Cluster Placement Group + Enhanced networking instance type
+- 25 Gbps between instances: Cluster Placement Group + Enhanced networking and ENA compatible instance type.
+- Use the `UpdatePolicy` attribute to specify how AWS CloudFormation handles updates to the `AWS::AppStream::Fleet`, `AWS::AutoScaling::AutoScalingGroup`, `AWS::ElastiCache::ReplicationGroup`, `AWS::OpenSearchService::Domain`, `AWS::Elasticsearch::Domain`, or `AWS::Lambda::Alias` resources. 
+- `UpdatePolicy.PauseTime` - The amount of time that CloudFormation pauses after making a change to a batch of instances to give those instances time to start software applications. For example, you might need to specify PauseTime when scaling up the number of instances in an Auto Scaling group.
+- Kinesis Data Firehose has Lambda blueprint for Syslog->Json.
+- Kinesis Data Firehose targets: S3, RedShift, Elasticsearch, Splunk
+- It is possible to override parameters on existing or stack instances being created.
+- AWS Service Catalog allows Administrators to publish products and grant IAM users privileges   
+  to launch the products without granting those users the ability to launch the underlying services. To launch a CloudFormation stack, the user needs privileges to launch all the underlying infrastructure in the stack. 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 
 
