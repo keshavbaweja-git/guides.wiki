@@ -387,7 +387,7 @@ CloudWatch Logs resource policies are limited to 5120 characters. When CloudWatc
 - On-premises SAML 2.0 compliant identity provider (like Microsoft Active Directory Federation Service) + AWS SSO endpoint => Federate On-premises users into AWS management console. https://docs.aws.amazon.com/IAM/latest/UserGuide/id_roles_providers_enable-console-saml.html
 - Enable automatic logging of WAF ACLS by using AWS Config. https://aws.amazon.com/blogs/security/enable-automatic-logging-of-web-acls-by-using-aws-config/
 - `AWS::StepFunctions::StateMachine`
--  ConfigurationItemChanged => Custom config rule => Lambda => Compliant/Non-compliant => list of non-compliant resources. CW schedule event => Lambda => Query config rules for list of non-compliant resources => SNS notification.
+-  Configuration of AWS resource changed => Polled and identified by AWS Config => Custom config rule, persisted to S3 and notified to SNS => Lambda => Compliant/Non-compliant => list of non-compliant resources. CW schedule event => Lambda => Query config rules for list of non-compliant resources => SNS notification.
 - Cross-region is now automatically built into CloudWatch dashboard.
 - You can add cross-account functionality to your CloudWatch console. Cross-account functionality is integrated with AWS Organizations, to help you efficiently build your cross-account dashboards. Sharing account needs to set up sharing with one monitoring account or an organization id.
 - CloudWatch service-linked roles
@@ -433,6 +433,35 @@ CloudWatch Logs resource policies are limited to 5120 characters. When CloudWatc
 - It is possible to override parameters on existing or stack instances being created.
 - AWS Service Catalog allows Administrators to publish products and grant IAM users privileges   
   to launch the products without granting those users the ability to launch the underlying services. To launch a CloudFormation stack, the user needs privileges to launch all the underlying infrastructure in the stack. 
+- SNS notifications produced by AWS Config
+  - `ComplianceChangeNotification`
+  - `ConfigurationItemChangeNotification`
+  - `ConfigRulesEvaluationStarted`
+  - `ConfigurationSnapshotDeliveryCompleted`: `deliver-config-snapshot`
+  - `ConfigurationHistoryDeliveryCompleted`: every six hours, if there are changes. One per resource type
+- Unlike an identity-based policy, a resource-based policy specifies who (which principal) can access that resource. 
+- Trusted Advisor - Performance 
+  - Provisioned IOPS (SSD) volumes in the Amazon Elastic Block Store (Amazon EBS) are designed to deliver the expected performance only when they are attached to an EBS-optimized instance. 
+  - To optimize throughput performance, you should ensure that the maximum throughput of an Amazon EC2 instance is greater than the aggregate maximum throughput of the attached EBS volumes. This check computes the total EBS volume throughput for each five-minute period in the preceding day (based on Coordinated Universal Time (UTC)) for each EBS-optimized instance and alerts you if usage in more than half of those periods was greater than 95% of the maximum throughput of the EC2 instance. 
+  - Checks for cases where data transfer from Amazon Simple Storage Service (Amazon S3) buckets could be accelerated by using Amazon CloudFront, the AWS global content delivery service.
+  When you configure CloudFront to deliver your content, requests for your content are automatically routed to the nearest edge location where content is cached. This routing allows content to be delivered to your users with the best possible performance. A high ratio of data transferred out compared to the data stored in the bucket indicates that you could benefit from using Amazon CloudFront to deliver the data.
+  - Checks the HTTP request headers that CloudFront currently receives from the client and forwards to your origin server. Some headers, such as date, or user-agent, significantly reduce the cache hit ratio (the proportion of requests that are served from a CloudFront edge cache). This increases the load on your origin and reduces performance, because CloudFront must forward more requests to your origin.
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 
 
