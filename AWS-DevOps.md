@@ -481,3 +481,14 @@ CloudWatch Logs resource policies are limited to 5120 characters. When CloudWatc
   - Replication
   - RequestPayment
   - Tagging
+- S3 Object Tagging and ACL
+  - `s3:ExistingObjectTag/<tag-key>` – Use this condition key to verify that an existing object tag has the specific tag key and value.  
+  - `s3:RequestObjectTagKeys` – Use this condition key to restrict the tag keys that you want to allow on objects. This is useful when adding tags to objects using the PutObjectTagging and PutObject, and POST object requests. 
+  - `s3:RequestObjectTag/<tag-key>` – Use this condition key to restrict the tag keys and values that you want to allow on objects. This is useful when adding tags to objects using the PutObjectTagging and PutObject, and POST Bucket requests. 
+
+
+
+
+
+
+  
