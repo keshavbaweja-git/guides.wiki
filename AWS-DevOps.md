@@ -1,6 +1,6 @@
 - There are service limits on AWS Config Aggregator.
 - DynamoDB Streams can have at most two active consumers.
-- CloudWatch logs aren't a valid target in CloudWatch Events.
+- CloudWatch Logs aren't a valid target in CloudWatch Event Rules.
 - ASG Target Tracking Policy does not support Average Memory Utilization as a default metric, as this metric is not published to CloudWatch Events. Supported metrics - Avg. CPU, Avg. network in/out, ALB request counts/target.
 - AWS Support Plans - Basic, Developer, Business, Enterprise
 - "pivotal" user is considered the superuser in Chef, and has full permissions, it is not a member of any organization, including the default organization that is used in AWS OpsWorks for Chef Automate. Add the "pivotal" user to the default organization by running knife opc. 
@@ -9,15 +9,15 @@
   - Reader
   - Custom
   - Instance
-- A SSL certificate can be attached to a Cloudfront distribution. CloudFront distribution supports wildcard certificates
+- A SSL certificate can be attached to a Cloudfront distribution. CloudFront distribution supports wildcard certificates.
 - RDS Aurora Postgres offers lower replication lag than RDS Postgres
 - RDS Aurora Postgres offers 15 read replicas, RDS Postgres offers 5 read replicas
 - By default, CodePipeline uses AWS managed key for encryption. This AWS managed key can't be changed or deleted.
 - You can configure CodePipeline to use a Customer managed KMS key. This Customer managed key can be changed or rotated as required.
 - Error handling in Step Functions - define Retry which is an array of Retriers. A Retries is defined as
   - ErrorEquals (an array of error names)
-  - IntervalSeconds
-  - MaxAttempts
+  - IntervalSeconds (seconds to wait before first retry attempt)
+  - MaxAttempts 
   - BackoffRate
 - Billing Alarm
   1. Enable Billing Alerts, to monitor AWS estimated charges
@@ -26,7 +26,7 @@
   4. Create email subscriptions against the SNS topic
 - CloudWatch metric retention schedule
   - Resolution < 60 seconds: 3 hours
-  - Resolution = 60 seconds: 15 days
+  - Resolution >= 60 seconds: 15 days
   - Resolution > 5 mins: 63 days
   - Resolution > 1 hours: 15 months
 - CloudWatch metric minimum resolution = 1 second
@@ -48,7 +48,7 @@
   - A list of alarms that are monitored. During deployment, if any of these alarms is triggered deployment is rolled back.
 - SAM Deployment Preference - Hooks
   - PostTraffic - Lambda function that is invoked post traffic shifting. Can be used to run integration tests. Must return Success/Failure to CodeDeploy. CodeDeploy invokes hook function asynchronously.
-  - PreTraffic - Lambda function to test new Lambda version before any traffic has been shifted.
+  - PreTraffic - Lambda function to test new Lambda version before any traffic has been shifted. If it returns Success, SAM deployment proceeds with traffic shifting.
 - Step Functions is designed to run workflows that have a finite duration and number of steps. Executions have a maximum duration of 1 year and a maximum of 25,000 events.
 - Step Functions best practices
   - Use timeouts to avoid stuck executions
@@ -89,13 +89,13 @@ CloudWatch Logs resource policies are limited to 5120 characters. When CloudWatc
   - AWS Organisations and the AWS Managed Microsoft AD must be in the same account and the same region.
   - You can use the User Principal Name (UPN) or the DOMAIN\UserName format to authenticate with AD, but you can't use the UPN format if you have two-step verification and Context-aware verification enabled.
 - Elastic Beanstalk environment configuration precedence during environment creation -
-  1. Settings applied directly on CLI/Console/API
+  1. Settings applied directly on Console/CLI/API
   2. Settings from saved configuration file, if specified under .elasticbeanstalk/saved_configs
   3. Configuration file under .ebextensions folder
   4. Default values
-- The AWS::AutoScaling::AutoScalingGroup resource uses the UpdatePolicy attribute to define how an Auto Scaling group resource is updated when the AWS CloudFormation stack is updated. If you don't have the correct settings configured for the UpdatePolicy attribute, your rolling update can produce unexpected results.
-- AutoScalingRollingUpdate policy controls how AWS CloudFormation handles rolling updates for an Auto Scaling group. This common approach keeps the same Auto Scaling group, and then replaces the old instances based on the parameters that you set.
-- AutoScalingReplacingUpdate policy enables you to specify whether AWS CloudFormation replaces an Auto Scaling group with a new one or replaces only the instances in the Auto Scaling group. 
+- The `AWS::AutoScaling::AutoScalingGroup` resource uses the `UpdatePolicy` attribute to define how an Auto Scaling group resource is updated when the AWS CloudFormation stack is updated. If you don't have the correct settings configured for the UpdatePolicy attribute, your rolling update can produce unexpected results.
+- `AutoScalingRollingUpdate` policy controls how AWS CloudFormation handles rolling updates for an Auto Scaling group. This common approach keeps the same Auto Scaling group, and then replaces the old instances based on the parameters that you set.
+- `AutoScalingReplacingUpdate` policy enables you to specify whether AWS CloudFormation replaces an Auto Scaling group with a new one or replaces only the instances in the Auto Scaling group. 
 - Access logging is an optional feature of ELB which is disable by default. After you enable access logging, ELB captures the logs are stores them in S3 bucket that you specify.
 - How to encrypt an attached EBS volume? 
   - Option 1 - Create encrypted destination volume. Attach destination volume to the EC2 instance which has un-encrypted source volume attached. Bulk copy files from source volume to destination volume.
@@ -117,15 +117,15 @@ CloudWatch Logs resource policies are limited to 5120 characters. When CloudWatc
   - Load-balanced, scalable
   - Single instance
   - Worker environment - SQS Queue + Worker Daemon
-- ASG Process: AddToLoadBalancer
-  Amazon EC2 Auto Scaling launches the instances but does not add them to the load balancer target group or Classic Load Balancer. When you resume the AddToLoadBalancer process, it resumes adding instances to the load balancer when they are launched. However, it does not add the instances that were launched while this process was suspended. You must register those instances manually. 
+- ASG Process: AddToLoadBalancer, when this process is suspended, Amazon EC2 Auto Scaling launches instances but does not add them 
+  to the load balancer target group or Classic Load Balancer. When you resume the AddToLoadBalancer process, it resumes adding instances to the load balancer when they are launched. However, it does not add the instances that were launched while this process was suspended. You must register those instances manually. 
 - Elastic Beanstalk commands
   You can use the commands key to execute commands on the EC2 instance. The commands run before the application and web server are set up and the application version file is extracted.The specified commands run as the root user, and are processed in alphabetical order by name. By default, commands run in the root directory. To run commands from another directory, use the cwd option. To troubleshoot issues with your commands, you can find their output in instance logs. 
 - Elastic Beanstalk services
   You can use the services key to define which services should be started or stopped when the instance is launched. The services key also allows you to specify dependencies on sources, packages, and files so that if a restart is needed due to files being installed, Elastic Beanstalk takes care of the service restart.
 - Elastic Beanstalk container commands
   Container commands run after the application and web server have been set up and the application version archive has been extracted, but before the application version is deployed. The specified commands run as the root user, and are processed in alphabetical order by name. Container commands are run from the staging directory, where your source code is extracted prior to being deployed to the application server. Any changes you make to your source code in the staging directory with a container command will be included when the source is deployed to its final location. 
-  You can use leader_only to only run the command on a single instance, or configure a test to only run the command when a test command evaluates to true. Leader-only container commands are only executed during environment creation and deployments, while other commands and server customization operations are performed every time an instance is provisioned or updated. Leader-only container commands are not executed due to launch configuration changes, such as a change in the AMI Id or instance type. 
+  You can use leader_only to only run the command on a single instance, or configure a test to only run the command when a test command evaluates to true. Leader-only container commands are only executed during environment creation and deployments, while other commands and server customization operations are performed every time an instance is provisioned or updated. Leader-only container commands are not executed due to Launch Configuration changes, such as a change in the AMI Id or instance type. 
 - CodePipeline Source Action Provider
   - CodeCommit
   - S3
@@ -157,9 +157,8 @@ CloudWatch Logs resource policies are limited to 5120 characters. When CloudWatc
   - Lambda
   - StepFunctions
 - EBS Volume Initialization 
-  Empty EBS volumes receive their maximum performance the moment that they are created and do not require initialization (formerly known as pre-warming).
-  For volumes that were created from snapshots, the storage blocks must be pulled down from Amazon S3 and written to the volume before you can access them. This preliminary action takes time and can cause a significant increase in the latency of I/O operations the first time each block is accessed. Volume performance is achieved after all blocks have been downloaded and written to the volume. 
-- AWS::CloudFormation::Stack - CloudFormation Nested Stacks
+  Empty EBS volumes receive their maximum performance the moment that they are created and do not require initialization (formerly known as pre-warming). For volumes that were created from snapshots, the storage blocks must be pulled down from Amazon S3 and written to the volume before you can access them. This preliminary action takes time and can cause a significant increase in the latency of I/O operations the first time each block is accessed. Volume performance is achieved after all blocks have been downloaded and written to the volume. 
+- `AWS::CloudFormation::Stack` - CloudFormation Nested Stacks
 - Monitoring based on logging
   CloudWatch Agent => CloudWatch Log Group, Stream and Events => Metric Filter => Alarm => SNS => Email
 - CodePipeline failure notifications
@@ -174,14 +173,15 @@ CloudWatch Logs resource policies are limited to 5120 characters. When CloudWatc
   - Send a message that references a single message object stored in an S3 bucket.
   - Retrieve the message object from an S3 bucket.
   - Delete the message object from an S3 bucket
-- DR strategy - Warm Standby, creates a fully functional second environment. However, the second environment uses minimum number of servers to reduce cost.
+- DR Strategies - Backup & restore, Pilot Light, Warm Standby, Active-Active.
+- DR strategy - Warm Standby, creates a fully functional second environment. However, the second environment uses minimum number of servers to reduce cost and does not serve traffic until failover.
 - AWS Macie uses ML to analyze, classify and protect data in S3. Data sources for Macie - 
   - AWS CloudTrail
   - Amazon S3 Bucket
 - QuickSight uses ML for analyze data from various relational data stores and S3 to produce dashboards. YAML is not a supported format.
 - AWS Personal Health Dashboard in not integrated with SNS notifications. Use CloudWatch event rule with an event source of AWS PHB event and target of SNS.
 - When metric data points are produced at a low frequency, configure CloudWatch alarms to ignore missing data points. This avoid INSUFFICIENT_DATA alarm state.
-- You can use subscriptions to get access to a real-time feed of log events from CloudWatch Logs and have it delivered to other services such as an Amazon Kinesis stream, an Amazon Kinesis Data Firehose stream, Amazon OpenSearch/ES service or AWS Lambda for custom processing, analysis, or loading to other systems. When log events are sent to the receiving service, they are Base64 encoded and compressed with the gzip format. To begin subscribing to log events, create the receiving resource, such as a Kinesis stream, where the events will be delivered. A subscription filter defines the filter pattern to use for filtering which log events get delivered to your AWS resource, as well as information about where to send matching log events to. Each log group can have up to two subscription filters associated with it.
+- You can use subscriptions to get access to a real-time feed of log events from CloudWatch Logs and have it delivered to other services such as an Amazon Kinesis stream, an Amazon Kinesis Data Firehose stream, Amazon OpenSearch/ES service or AWS Lambda for custom processing, analysis, or loading to other systems. When log events are sent to the receiving service, they are Base64 encoded and compressed with the gzip format. To begin subscribing to log events, create the receiving resource, such as a Kinesis stream, where the events will be delivered. A subscription filter defines the filter pattern to use for filtering which log events get delivered to your AWS resource, as well as information about where to send matching log events to. Each Log Group can have up to two subscription filters associated with it.
 - AWS::AutoScaling::AutoScalingGroup - NotificationConfigurations is an array of NotificationConfiguration with attributes as below. NotificationConfiguration specifies the events that the Amazon EC2 Auto Scaling group sends notifications for. 
   - NotificationTypes
     - autoscaling:EC2_INSTANCE_LAUNCH
@@ -213,21 +213,22 @@ CloudWatch Logs resource policies are limited to 5120 characters. When CloudWatc
   - UpdatePolicy in CloudFormation stack
   - CodeDeploy
   - `StartInstanceRefresh` API call built in to AutoScaling service
-- ASG LaunchConfiguration is immutable. Clone to create a new version
+- ASG LaunchConfiguration is immutable. Clone to create a new version.
 - ASG LaunchTemplate is versioned.
 - AWS LaunchTemplate allows to specify a percentage of On-Demand/Spot instances, LaunchConfiguration does not.
-- The maximum transmission unit (MTU) of a network connection is the size, in bytes, of the largest permissible packet that can be passed over the connection. The larger the MTU of a connection, the more data that can be passed in a single packet. Ethernet packets consist of the frame, or the actual data you are sending, and the network overhead information that surrounds it. 
-- Ethernet frames can come in different formats, and the most common format is the standard Ethernet v2 frame format. It supports 1500 MTU, which is the largest Ethernet packet size supported over most of the internet. The maximum supported MTU for an instance depends on its instance type. All Amazon EC2 instance types support 1500 MTU, and many current instance sizes support 9001 MTU, or jumbo frames. 
--  Jumbo frames allow more than 1500 bytes of data by increasing the payload size per packet, and thus increasing the percentage of the packet that is not packet overhead. Fewer packets are needed to send the same amount of usable data. However, traffic is limited to a maximum MTU of 1500 in the following cases:
+- The maximum transmission unit (MTU) of a network connection is the size, in bytes, of the largest permissible packet that can be 
+  passed over the connection. The larger the MTU of a connection, the more data that can be passed in a single packet. Ethernet packets consist of the frame, or the actual data you are sending, and the network overhead information that surrounds it. 
+- Ethernet frames can come in different formats, and the most common format is the standard Ethernet v2 frame format. It supports 1500 
+  MTU, which is the largest Ethernet packet size supported over most of the internet. The maximum supported MTU for an instance depends on its instance type. All Amazon EC2 instance types support 1500 MTU, and many current instance sizes support 9001 MTU, or Jumbo frames. 
+- Jumbo frames allow more than 1500 bytes of data by increasing the payload size per packet, and thus increasing the percentage of 
+  the packet that is not packet overhead. Fewer packets are needed to send the same amount of usable data. However, traffic is limited to a maximum MTU of 1500 in the following cases:
   - Traffic over an internet gateway
   - Traffic over an inter-region VPC peering connection
   - Traffic over VPN connections
   - Traffic outside of a given AWS Region for EC2-Classic
   If packets are over 1500 bytes, they are fragmented, or they are dropped if the Don't Fragment flag is set in the IP header. Jumbo frames should be used with caution for internet-bound traffic or any traffic that leaves a VPC. Packets are fragmented by intermediate systems, which slows down this traffic. To use jumbo frames inside a VPC and not slow traffic that's bound for outside the VPC, you can configure the MTU size by route, or use multiple elastic network interfaces with different MTU sizes and different routes.
-
-  For instances that are collocated inside a cluster placement group, jumbo frames help to achieve the maximum network throughput possible, and they are recommended in this case. 
-
-  You can use jumbo frames for traffic between your VPCs and your on-premises networks over AWS Direct Connect.
+- For instances that are collocated inside a cluster placement group, Jumbo frames help to achieve the maximum network throughput possible, and they are recommended in this case. 
+- You can use Jumbo frames for traffic between your VPCs and your on-premises networks over AWS Direct Connect.
 - DynamoDB GSI allows to define an index with a partition key different from the one defined on main table. GSI does not share throughput with main table.
 - RDS automated snapshots cannot be shared with other accounts or regions
 - Creating a copy of an RDS automated snapshot creates a manual snapshot which can be shared with other accounts and regions.
@@ -242,7 +243,7 @@ CloudWatch Logs resource policies are limited to 5120 characters. When CloudWatc
   - Update with no interruption
   - Update with some interruption
   - Replacement
-- AWS::RDS::DBInstance - StorageEncrypted (boolean, default is false)
+- `AWS::RDS::DBInstance.StorageEncrypted` (boolean, default is false)
 - CloudFormation best practices - Planning and organizing
   - Organize your stacks by lifecycle and ownership
   - Use cross-stack references to export shared resources
@@ -257,6 +258,8 @@ CloudWatch Logs resource policies are limited to 5120 characters. When CloudWatc
   - Use AWS CloudTrail to log AWS CloudFormation calls
   - Use code reviews and revision controls to manage your templates
   - Update your Amazon EC2 Linux instances regularly
+- When you create a stack, all update actions are allowed on all resources. By default, anyone with stack update permissions can 
+  update all of the resources in the stack. You can prevent stack resources from being unintentionally updated or deleted during a stack update by using a stack policy. A stack policy is a JSON document that defines the update actions that can be performed on designated resources. After you set a stack policy, all of the resources in the stack are protected by default. To allow updates on specific resources, you specify an explicit Allow statement for those resources in your stack policy. You can define only one stack policy per stack, but, you can protect multiple resources within a single policy. A stack policy applies to all AWS CloudFormation users who attempt to update the stack. You can't associate different stack policies with different users. A stack policy applies only during stack updates. It doesn't provide access controls like an AWS Identity and Access Management (IAM) policy.
 - AWS Directory Service AD Connector redirects directory requests to on-premises Microsoft AD without caching any information in the cloud.
 - Elastic Beanstalk configurations are stored as .ebextensions/abc.config
 - Elastic Beanstalk saved configurations are stored as .elasticbeanstalk/saved_configurations/
@@ -446,55 +449,19 @@ CloudWatch Logs resource policies are limited to 5120 characters. When CloudWatc
   - Checks for cases where data transfer from Amazon Simple Storage Service (Amazon S3) buckets could be accelerated by using Amazon CloudFront, the AWS global content delivery service.
   When you configure CloudFront to deliver your content, requests for your content are automatically routed to the nearest edge location where content is cached. This routing allows content to be delivered to your users with the best possible performance. A high ratio of data transferred out compared to the data stored in the bucket indicates that you could benefit from using Amazon CloudFront to deliver the data.
   - Checks the HTTP request headers that CloudFront currently receives from the client and forwards to your origin server. Some headers, such as date, or user-agent, significantly reduce the cache hit ratio (the proportion of requests that are served from a CloudFront edge cache). This increases the load on your origin and reduces performance, because CloudFront must forward more requests to your origin.
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
+- CF stack deletion - some resources must be empty before they can be deleted. E.g. S3 Bucket, EC2 Security Group should not be associated with any EC2 instance.
+- Security groups can't be attached to NLBs.
+- Trusted Advisor - real time guidance on 
+  - Cost Optimization
+  - Performance 
+  - Security
+  - Fault Tolerance
+  - Service Limits
+- On-Premises Managed Instances are prefixed with mi- in SSM Fleet Manager
+- SSM Hybrid Activation - register On-Premises server with SSM
+- Run Command + SSM Document
+- `aws:PrincipalTag` - Tags that exist on the user or role making the call.
+- `iam:ResourceTag` -  	Tags that exist on an IAM resource.
+- `StringEquals": { "ec2:ResourceTag/environment": "production" }`
+- `StartConfigRulesEvaluation` - AWS Config API that can be invoked at the rate of 1/min
+- Start CloudWatch Agent on Windows env - `amazon-cloudwatch-agent-ctl.ps1 -m ec2 -a start`
