@@ -469,3 +469,15 @@ CloudWatch Logs resource policies are limited to 5120 characters. When CloudWatc
   1. Download application => Run `commands` in config file => Extract application => Run prebuild hooks in `.platform/hooks/prebuild/*`
   2. Configure app and proxy: `Buildfile` => Configure proxy overrides: `.platform/nginx/*` => `container_commands` in config file => Run predeploy hooks: `.platform/hooks/predeploy/*`
   3. Deploy/flip: `Procfile` => Proxy overrides take effect => Run postdeploy hooks: `.platform/hooks/postdeploy/*`
+- S3 bucket configuration
+  - CORS
+  - Event notification
+  - Lifecycle rules
+  - Location (partition, region)
+  - Access logging
+  - Object lock
+  - Object versioning
+  - Policy and ACL
+  - Replication
+  - RequestPayment
+  - Tagging
