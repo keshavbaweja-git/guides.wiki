@@ -462,6 +462,6 @@ CloudWatch Logs resource policies are limited to 5120 characters. When CloudWatc
 - Run Command + SSM Document
 - `aws:PrincipalTag` - Tags that exist on the user or role making the call.
 - `iam:ResourceTag` -  	Tags that exist on an IAM resource.
-- `StringEquals": { "ec2:ResourceTag/environment": "production" }`
+- `StringEquals: { "ec2:ResourceTag/environment": "production" }`
 - `StartConfigRulesEvaluation` - AWS Config API that can be invoked at the rate of 1/min
 - Start CloudWatch Agent on Windows env - `amazon-cloudwatch-agent-ctl.ps1 -m ec2 -a start`
