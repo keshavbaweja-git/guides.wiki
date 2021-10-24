@@ -465,3 +465,7 @@ CloudWatch Logs resource policies are limited to 5120 characters. When CloudWatc
 - `StringEquals: { "ec2:ResourceTag/environment": "production" }`
 - `StartConfigRulesEvaluation` - AWS Config API that can be invoked at the rate of 1/min
 - Start CloudWatch Agent on Windows env - `amazon-cloudwatch-agent-ctl.ps1 -m ec2 -a start`
+- EB Instance deployment workflow
+  1. Download application => Run `commands` in config file => Extract application => Run prebuild hooks in `.platform/hooks/prebuild/*`
+  2. Configure app and proxy: `Buildfile` => Configure proxy overrides: `.platform/nginx/*` => `container_commands` in config file => Run predeploy hooks: `.platform/hooks/predeploy/*`
+  3. Deploy/flip: `Procfile` => Proxy overrides take effect => Run postdeploy hooks: `.platform/hooks/postdeploy/*`
