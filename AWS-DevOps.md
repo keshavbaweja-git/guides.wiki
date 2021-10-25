@@ -485,10 +485,64 @@ CloudWatch Logs resource policies are limited to 5120 characters. When CloudWatc
   - `s3:ExistingObjectTag/<tag-key>` – Use this condition key to verify that an existing object tag has the specific tag key and value.  
   - `s3:RequestObjectTagKeys` – Use this condition key to restrict the tag keys that you want to allow on objects. This is useful when adding tags to objects using the PutObjectTagging and PutObject, and POST object requests. 
   - `s3:RequestObjectTag/<tag-key>` – Use this condition key to restrict the tag keys and values that you want to allow on objects. This is useful when adding tags to objects using the PutObjectTagging and PutObject, and POST Bucket requests. 
+- CodeBuild `BuildArtifacts` API
+  - artifactId
+  - bucketOwnerAccess
+  - encryptionDisabled
+  - location
+  - overrideArtifactName - name specified in buildspec file overrides the artifact name
+  - md5sum
+  - sha256sum
+- CodeBuild - to override Artifact name specified in console
+  - If you use the console to create your build project, select Enable semantic versioning under Artifact configuration
+  - If you use the AWS CLI, set the `overrideArtifactName` to true in the JSON-formatted file passed to create-project. 
+  - If you use the AWS CodeBuild API, set the `overrideArtifactName` flag on the ProjectArtifacts object when a project is created or updated or a build is started. 
+- A CodeBuild project supports 
+  - Multiple sources and multiple artifacts
+  - `NO_SOURCE`
+  - Caching
+    - CacheType: `S3`
+    - CacheType: `LOCAL`
+      - Mode: `LOCAL_CUSTOM_CACHE`
+      - Mode: `LOCAL_DOCKER_LAYER_CACHE`
+      - Mode: `LOCAL_SOURCE_CACHE`
+  - Cron based scheduled triggers created in CodeBuild
+  - Cron based scheduled triggers created in CloudWatch
+  - Webhook integration with GitHub, GitHub Enterprise Server, and Bitbucket. 
+  - Webhook integration best practices: filter webhooks to trigger build by VCS account id & file paths, scope down permissions of build IAM role, use an inline or S3 stored buildspec.
+  - Project sharing allows project owners to share their AWS CodeBuild projects with other AWS accounts or users. In this model, the account that owns the project (owner) shares a project with other accounts (consumers). A consumer cannot edit or run a project. 
+  - Batch builds for concurrent and coordinated builds
+  - Batch builds introduce a new security role in the batch configuration. This new role is required as CodeBuild must be able to call the StartBuild, StopBuild, and RetryBuild actions on your behalf to run builds as part of a batch. Customers should use a new role, and not the same role they use in their build.
+  - Batch build types
+    - Build graph
+    - Build list (a no. of builds are run in parallel)
+    - Build matrix (build + env var combinations)
+  - Making the build results, logs, and artifacts for your build projects available to the general public. 
+  - Typically, AWS CodeBuild cannot access resources in a VPC. To enable access, you must provide additional VPC-specific configuration information in your CodeBuild project configuration. This includes the VPC ID, the VPC subnet IDs, and the VPC security group IDs. VPC-enabled builds can then access resources inside your VPC. 
+  - You can use AWS CodeBuild with a proxy server to regulate HTTP and HTTPS traffic to and from the internet. To run CodeBuild with a proxy server, you install a proxy server in a public subnet and CodeBuild in a private subnet in a VPC. 
+- CodePipeline pipeline with CodeBuild and multiple sources and artifacts - https://docs.aws.amazon.com/codebuild/latest/userguide/sample-pipeline-multi-input-output.html
+  - One Source stage with two Source action providers
 
 
 
 
 
 
-  
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
