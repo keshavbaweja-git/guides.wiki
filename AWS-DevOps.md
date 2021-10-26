@@ -541,6 +541,30 @@ CloudWatch Logs resource policies are limited to 5120 characters. When CloudWatc
 |KMS|KMS CMK Rotation, Deletion, Imported Key Material Expiration|
 |Trusted Advisor|Check Item Refresh Notification (OK, INFO, WARN, ERROR)|
 |CodeCommit|Repo State Change, Comment on Commit/PR, PR state change, Approval Rule Template Change|
+|CodeDeploy|State Change: CodeDeploy Deployment State-change notification|
+|CodeDeploy|State Change: CodeDeploy Instance State-change notification|
+|CodePipeline|CodePipeline Pipeline Execution State Change|
+|CodePipeline|CodePipeline Stage Execution State Change|
+|CodePipeline|CodePipeline Action Execution State Change|
+
+
+
+- CodeCommit Approval Rule Template
+  - No. of approvals
+  - Approval pool members (optional)
+  - Branch filters
+- CodeCommit Approval Rule Template can be associated with multiple repositories
+
+
+
+
+
+
+
+
+
+
+
 
 
 
