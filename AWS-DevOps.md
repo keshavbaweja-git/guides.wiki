@@ -546,6 +546,12 @@ CloudWatch Logs resource policies are limited to 5120 characters. When CloudWatc
 |CodePipeline|CodePipeline Pipeline Execution State Change|
 |CodePipeline|CodePipeline Stage Execution State Change|
 |CodePipeline|CodePipeline Action Execution State Change|
+|Systems Manager|Run Command: EC2 Command Status-change Notification|
+|Systems Manager|Run Command: EC2 Command Invocation Status-change Notification|
+|Systems Manager|Maintenance Window|
+|Systems Manager|Automation: EC2 Automation Step Status-change Notification|
+|Systems Manager|Automation: EC2 Automation Execution Status-change Notification|
+
 
 
 
