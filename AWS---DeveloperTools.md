@@ -1,3 +1,6 @@
+- A CloudWatch event can be used to route CodeBuild, CodeCommit, CodeDeploy, CodePipeline, and other Code Suite notifications to CodeStar Notifications.
+
+
 ### CodeCommit
 - CodeCommit Notification rules support SNS and AWS ChatBox as targets
 - CodeCommit Triggers support SNS and Lambda as targets
@@ -64,6 +67,22 @@
   - Lambda
   - ECS
 
+- Application
+  - DeploymentGroup
+    - DeploymentType
+    - DeploymentConfiguration
+  - AppSpec
+
+- CodeDeploy hooks - EC2 In-place deployments
+  - ApplicationStop => DownloadBundle => BeforeInstall => Install => AfterInstall => ApplicationStart => ValidationService
+- CodeDeploy hooks - EC2 Blue/Green deployment
+  1. Replacement environment: ApplicationStop => DownloadBundle => BeforeInstall => Install => AfterInstall => ApplicationStart => ValidationService => BeforeAllowTraffic => AllowTraffic => AfterAllowTraffic =>
+  2. Original environment: BeforeBlockTraffic => BlockTraffic => AfterBlockTraffic
+- CodeDeploy hooks - Lambda deployment
+  - BeforeAllowTraffic => AllowTraffic > AfterAllowTraffic
+
+- `DEPLOYMENT_GROUP_NAME` - environment variable available to CodeDeploy hooks scripts
+
 #### CodeDeploy deployment type: In-place:EC2/On-Premises
   The application on each instance in the deployment group is stopped, the latest application revision is installed, and the new version of the application is started and validated. You can use a load balancer so that each instance is deregistered during its deployment and then restored to service after the deployment is complete.
 
@@ -100,6 +119,8 @@
   - Test Listener (optional)
   - Two Target Groups
   - DeploymentConfiguration
+  - Traffic re-routing
+  - Original version termination
 - AppSpec
   - ECS Task definition
   - Container name
