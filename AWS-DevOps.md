@@ -1,6 +1,6 @@
 ### CloudWatch
 - CloudWatch Logs aren't a valid target in CloudWatch Event Rules.
-- ASG Target Tracking Policy does not support Average Memory Utilization as a default metric, as this metric is not published to CloudWatch Events. Supported metrics - Avg. CPU utilization, Avg. network in/out, ALB request counts/target.
+- ASG Target Tracking Policy does not support Average Memory Utilization as a default metric, as this metric is not published to CloudWatch. Supported metrics - Avg. CPU utilization, Avg. network in/out, ALB request counts/target.
 - Billing Alarm
   1. Enable Billing Alerts, to monitor AWS estimated charges
   2. Create billing alarm using metric EstimatedCharges
@@ -89,6 +89,17 @@
 - S3 bucket resource policy to deny upload of un-encrypted objects: `"s3:x-amz-server-side-encryption": "aws:kms"`
 - S3 bucket resource policy to deny access of objects over non-secure channel: `"aws:SecureTransport": "false"`
 - Unlike an identity-based policy, a resource-based policy specifies who (which principal) can access that resource. 
+- DR Strategies 
+  - Backup & restore, Pilot Light, Warm Standby, Active-Active.
+  - Warm Standby: creates a fully functional second environment. However, the second environment uses minimum number of servers to reduce cost and does not serve traffic until failover.
+- `AWS::EC2::PlacementGroup`
+  - Cluster
+  - Partition
+  - Spread
+- Route 53 routing policies
+  - Weighted for Blue/Green
+  - Weighted for Canary
+  - Latency for DR
 
 ### RDS
 - Aurora endpoint types
@@ -101,6 +112,7 @@
 - RDS Multi-AZ DB instance - Amazon RDS automatically creates a Primary DB instance and synchronously replicates data to a standby instance in different AZ.
 - RDS automated snapshots cannot be shared with other accounts or regions
 - Creating a copy of an RDS automated snapshot creates a manual snapshot which can be shared with other accounts and regions.
+- `AWS::RDS::DBInstance.StorageEncrypted` (boolean, default is false)
 - Amazon Aurora global databases 
   - Span multiple AWS Regions 
   - Enable low latency global reads
@@ -153,8 +165,7 @@ CloudWatch Logs resource policies are limited to 5120 characters. When CloudWatc
 - Replicate Secret Manager secret across regions
   - Secret Manger rotates a secret in source AWS Region
   - CloudTrail receives a log event with eventName: "RotationSuceeded"
-  - CloudTrail event => CloudWatch event
-  - CloudWatch event => Lambda
+  - CloudTrail log event triggers a CloudWatch rule with a Lambda function as target
   - Lambda performs PutSecretValue in destination AWS Region
 
 
@@ -269,8 +280,30 @@ To provide enough time for new instances to be ready to start serving applicatio
   - CodeDeploy
   - `StartInstanceRefresh` API call built in to AutoScaling service
 - ASG LaunchConfiguration is immutable. Clone to create a new version.
-- ASG LaunchTemplate is versioned.
-- AWS LaunchTemplate allows to specify a percentage of On-Demand/Spot instances, LaunchConfiguration does not.
+- ASG LaunchTemplate is versioned, LaunchConfiguration is not.
+- ASG LaunchTemplate allows to specify a percentage of On-Demand/Spot instances, LaunchConfiguration does not.
+- Scaling policy types
+  - Dynamic scaling policy
+    - Target tracking
+    - Step scaling (scale in multiple steps based on an Active CW Alarm)
+    - Simple (scale based on an Active CW Alarm)
+  - Predictive scaling policy: Scales based on predicted usage. Provide metric to be monitoed and target utilization as inputs to policy.
+  - Scheduled action: Provide Desired/Min/Max capacity with a once-off or recurring schedule.
+- Warm pool
+  - Warm pool instance state: `Stopped` | `Running`
+  - Warm pool size
+  - Max prepared capacity: ASG Max | Set number of instances
+- An instance refresh allows you to trigger a rolling replacement of instances in the Auto Scaling group with a new group of instances. You can optionally add checkpoints to replace instances in phases and perform verifications on your instances at specific points.
+
+### ASG - Instance scale in protection0
+- To control whether an Auto Scaling group can terminate a particular instance when scaling in, use instance scale-in protection. You can enable the instance scale-in protection setting on an Auto Scaling group or on an individual Auto Scaling instance. When the Auto Scaling group launches an instance, it inherits the instance scale-in protection setting of the Auto Scaling group. You can change the instance scale-in protection setting for an Auto Scaling group or an Auto Scaling instance at any time. 
+Instance scale-in protection starts when the instance state is InService. If you detach an instance that is protected from scale-in, its instance scale-in protection setting is lost. When you attach the instance to the group again, it inherits the current instance scale-in protection setting of the group. 
+If all instances in an Auto Scaling group are protected from termination during scale in, and a scale-in event occurs, its desired capacity is decremented. However, the Auto Scaling group can't terminate the required number of instances until their instance scale-in protection settings are disabled. 
+
+### ASG - Standby
+- You can put an instance that is in the `InService` state into the `Standby` state, update or troubleshoot the instance, and then return the instance to service. Instances that are on standby are still part of the Auto Scaling group, but they do not actively handle load balancer traffic.
+This feature helps you stop and start the instances or reboot them without worrying about Amazon EC2 Auto Scaling terminating the instances as part of its health checks or during scale-in events. 
+By default, the value that you specified as your desired capacity is decremented when you put an instance on standby. This prevents the launch of an additional instance while you have this instance on standby. Alternatively, you can specify that your desired capacity is not decremented. If you specify this option, the Auto Scaling group launches an instance to replace the one on standby. The intention is to help you maintain capacity for your application while one or more instances are on standby. 
 
 ### SQS
 - SQS message size limit is 256 KB.
@@ -279,8 +312,6 @@ To provide enough time for new instances to be ready to start serving applicatio
   - Send a message that references a single message object stored in an S3 bucket.
   - Retrieve the message object from an S3 bucket.
   - Delete the message object from an S3 bucket
-- DR Strategies - Backup & restore, Pilot Light, Warm Standby, Active-Active.
-- DR strategy - Warm Standby, creates a fully functional second environment. However, the second environment uses minimum number of servers to reduce cost and does not serve traffic until failover.
 
 
 ### Jumbo frames
@@ -302,13 +333,7 @@ To provide enough time for new instances to be ready to start serving applicatio
 - DynamoDB GSI allows to define an index with a partition key different from the one defined on main table. GSI does not share throughput with main table.
 - DynamoDB Global Table is a fully managed multi-region, multi-master table.
 - DAX is fully managed, highly available, in-memory cache that has a 10X performance improvement for DynamoDB.
-- `AWS::RDS::DBInstance.StorageEncrypted` (boolean, default is false)
 - DynamoDB Streams can have at most two active consumers.
-
-- AWS::EC2::PlacementGroup
-  - Cluster
-  - Partition
-  - Spread
 
 ### CloudFormation best practices
 - Planning and organizing
@@ -344,6 +369,27 @@ To provide enough time for new instances to be ready to start serving applicatio
   - Install SSM agent
   - Instance role needs permission to execute "Run Command"
   - Install Inspector agent using SSM Run Command
+- Rules packages
+  - Network reachability
+  - Common vulnerabilities and exposures CVEs
+  - Center for Internet Security (CIS) benchmarks
+  - Security best practices for Amazon Inspector
+    - Disable root login over SSH
+    - Disable password authentication over SSH
+    - Support SSHv2 only
+    - Enable Address Space Layout Randomization
+    - Enable Data Execution Prevention
+- Assessment template
+  - Rules package
+  - Duration
+  - SNS topic for notifications
+  - Tags to apply on findings
+- Assessment report: can be generated via Console or API call `GetAssessmentReport`
+- CloudFormation resources
+  - `AWS::Inspector::AssessmentTarget`
+  - `AWS::Inspector::AssessmentTemplate`
+  - `AWS::Inspector::ResourceGroup`
+- When Security Hub and Inspector are both enabled in an account, Findings from an Inspector run are automatically send to Security Hub.
 
 ### AWS Systems Manager
 - IAM Action required to allow execution of SSM documents (i.e. RunCommand) - `ssm:SendCommand`
@@ -375,16 +421,13 @@ To provide enough time for new instances to be ready to start serving applicatio
   1. Delete the stack. If the deletion fails for any reason, you can then use the `DeleteStack` API operation with the `RetainResources` option listing resources that failed deletion.
   2. Make underlying account changes manually/outside the scope of the stack to re-synchronize the stack with the expectation and then perform `ContinueUpdateRollback`.
   3. If you address the issues with the underlying stack resources you can use `ContinueUpdateRollback` along with the `ResourcesToSkip` option. CloudFormation will mark the problematic/failing resources as `UPDATE_COMPLETE` and continue with the rest of the rollback.
+
+# Multi account structure
 - AWS Control Tower helps set up and govern a new, secure, multi-account AWS environment. 
 - AWS Organizations with Service Control Policies provide guardrails in account administration.
-- AWS Config Rules can trigger Lambda functions for corrective actions.
-- Route 53 routing policies
-  - Weighted for Blue/Green
-  - Weighted for Canary
-  - Latency for DR
 
 ### CloudFormation  
-- CloudFormation intrinsic functions - You can use intrinsic functions only in specific parts of a template. Currently, you can use intrinsic functions in resource properties, outputs, metadata attributes, and update policy attributes. You can also use intrinsic functions to conditionally create stack resources. 
+- CloudFormation intrinsic functions - You can use intrinsic functions only in specific parts of a template. Currently, you can use intrinsic functions in resource attributes, outputs, metadata attributes, and update policy attributes. You can also use intrinsic functions to conditionally create stack resources.
   - `Fn::GetAtt` returns the value of an attribute from a resource in the template.
   - `Ref` returns the value of the specified parameter or resource. 
   - `Fn::FindInMap` returns the value corresponding to keys in a two-level map that's declared in the Mappings section.
@@ -400,11 +443,9 @@ To provide enough time for new instances to be ready to start serving applicatio
 - You can use CloudFormation StackSet to deploy a stack in different AWS accounts under one OU.  
 - `validate-template`: CLI command to validate CF template
 
-
-
 ### AWS Config
 - Enable automatic logging of WAF ACLS by using AWS Config. https://aws.amazon.com/blogs/security/enable-automatic-logging-of-web-acls-by-using-aws-config/
--  Configuration of AWS resource changed => Polled and identified by AWS Config => Custom config rule, persisted to S3 and notified to SNS => Lambda => Compliant/Non-compliant => list of non-compliant resources. CW schedule event => Lambda => Query config rules for list of non-compliant resources => SNS notification.
+-  Configuration of AWS resource changed => Polled and identified by AWS Config => Custom config rule, event is normalized, persisted to S3 and notified to SNS => Lambda => Compliant/Non-compliant => list of non-compliant resources. CW schedule event => Lambda => Query config rules for list of non-compliant resources => SNS notification.
 - SNS notifications produced by AWS Config
   - `ComplianceChangeNotification`
   - `ConfigurationItemChangeNotification`
@@ -419,16 +460,24 @@ To provide enough time for new instances to be ready to start serving applicatio
 
 ### GuardDuty
 - Amazon GuardDuty is a threat detection service that continuously monitors your AWS accounts and workloads for malicious activity and delivers detailed security findings for visibility and remediation.
-  - CloudTrail Mngt events
+  - CloudTrail Log events
+  - CloudTrail Management events
   - CloudTrail S3 data events
   - VPC Flow Logs
   - DNS Logs
+- Finding types
+  - EC2 finding types
+  - IAM finding types
+  - S3 finding types
+- GuardDuty sends all of the findings it generates to Security Hub. The findings are sent to Security Hub using the AWS Security Finding Format (ASFF). Findings are sent to Security Hub usually within 5 minutes.
 
 ### CloudFormation update policy
 - Use the `UpdatePolicy` attribute to specify how AWS CloudFormation handles updates to the `AWS::AppStream::Fleet`, `AWS::AutoScaling::AutoScalingGroup`, `AWS::ElastiCache::ReplicationGroup`, `AWS::OpenSearchService::Domain`, `AWS::Elasticsearch::Domain`, or `AWS::Lambda::Alias` resources. 
 - `UpdatePolicy.PauseTime` - The amount of time that CloudFormation pauses after making a change to a batch of instances to give those instances time to start software applications. For example, you might need to specify PauseTime when scaling up the number of instances in an Auto Scaling group.
 - It is possible to override parameters on existing or stack instances being created.
-- AWS Service Catalog allows Administrators to publish products and grant IAM users privileges   
+
+# Service Catalog
+AWS Service Catalog allows Administrators to publish products and grant IAM users privileges   
   to launch the products without granting those users the ability to launch the underlying services. To launch a CloudFormation stack, the user needs privileges to launch all the underlying infrastructure in the stack. 
 
 
