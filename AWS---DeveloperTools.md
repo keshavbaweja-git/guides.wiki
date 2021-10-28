@@ -119,6 +119,19 @@
 ### CodePipeline
 - By default, CodePipeline uses AWS managed key for encryption. This AWS managed key can't be changed or deleted.
 - You can configure CodePipeline to use a Customer managed KMS key. This Customer managed key can be changed or rotated as required.
+- CodePipeline failure notifications: CloudWatch Event Rule with CodePipeline events as Source and SNS as topic
+- CodePipeline does not support resource based IAM policies.
+- CodePipeline executions
+  - Stages are locked when an execution is being processed
+  - Subsequent executions wait for the stage to be unlocked
+  - Waiting executions are superseded by more recent executions
+  - A transition can be disabled, with this executions can't enter the next stage, such waiting executions are known as Inbound executions. Inbound executions can be superseded.
+  - An `Approval` action prevents a pipeline from transitioning to next action until permission is granted.
+  - Pipeline failure: an action in a stage does not complete successfully. This failed execution can be retried or superseded.
+-  CodePipeline Stages use input and output artifacts that are stored in the Amazon S3 artifact bucket you chose when you created the pipeline. CodePipeline zips and transfers the files for input or output artifacts as appropriate for the action type in the stage. 
+- When you use the console to create your first pipeline, CodePipeline creates an Amazon S3 bucket in the same AWS Region to store items for all pipelines. Every time you use the console to create another pipeline in that Region, CodePipeline creates a folder for that pipeline in the bucket. It uses that folder to store artifacts for your pipeline as the automated release process runs. This bucket is named codepipeline-region-12345EXAMPLE, where region is the AWS Region in which you created the pipeline, and 12345EXAMPLE is a 12-digit random number that ensures the bucket name is unique. 
+- If you use the AWS CLI to create a pipeline, you can store the artifacts for that pipeline in any Amazon S3 bucket as long as that bucket is in the same AWS Region as the pipeline. You might do this if you are concerned about exceeding the limits of Amazon S3 buckets allowed for your account. If you use the AWS CLI to create or edit a pipeline, and you add a cross-Region action (an action with an AWS provider in a Region different from your pipeline), you must provide an artifact bucket for each additional Region where you plan to execute an action. 
+- CodePipeline pipeline with CodeBuild and multiple sources and artifacts - https://docs.aws.amazon.com/codebuild/latest/userguide/sample-pipeline-multi-input-output.html
 
 
 |Action Type|Action Provider|
@@ -127,6 +140,21 @@
 | |S3|
 | |BitBucket|
 | |GitHub|
+|Build|CodeBuild|
+| |Jenkins|
+| |TeamCity|
+| |CloudBees|
+|Deploy|CodeDeploy|
+| |CloudFormation: CHANGE_SET_EXECUTE, CHANGE_SET_REPLACE, CREATE_UPDATE, DELETE_ONLY, REPLACE_ON_FAILURE (use for testing purposes only)|
+| |Elastic Beanstalk|
+| |ECS|
+| |AppConfig|
+| |Service Catalog|
+|Approval|Manual|
+|Invoke|Lambda|
+| |Step Functions|
+
+
 
 
 
