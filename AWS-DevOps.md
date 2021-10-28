@@ -522,6 +522,7 @@ CloudWatch Logs resource policies are limited to 5120 characters. When CloudWatc
   - You can use AWS CodeBuild with a proxy server to regulate HTTP and HTTPS traffic to and from the internet. To run CodeBuild with a proxy server, you install a proxy server in a public subnet and CodeBuild in a private subnet in a VPC. 
 - CodePipeline pipeline with CodeBuild and multiple sources and artifacts - https://docs.aws.amazon.com/codebuild/latest/userguide/sample-pipeline-multi-input-output.html
   - One Source stage with two Source action providers
+- CodePipeline does not support resource based IAM policies.
 - CodePipeline executions
   - Stages are locked when an execution is being processed
   - Subsequent executions wait for the stage to be unlocked
@@ -560,12 +561,27 @@ CloudWatch Logs resource policies are limited to 5120 characters. When CloudWatc
   - Approval pool members (optional)
   - Branch filters
 - CodeCommit Approval Rule Template can be associated with multiple repositories
+- CodeCommit Environment Variable type: PlainText, Parameter, Secrets Manager
 
-
-
-
-
-
+- S3 bucket resource policy to deny upload of un-encrypted objects: `"s3:x-amz-server-side-encryption": "aws:kms"`
+- S3 bucket resource policy to deny access of objects over non-secure channel: `"aws:SecureTransport": "false"`
+- The health status of an Auto Scaling instance is either healthy or unhealthy. All instances in your Auto Scaling group start in the healthy state. Instances are assumed to be healthy unless Amazon EC2 Auto Scaling receives notification that they are unhealthy. This notification can come from one or more of the following sources: Amazon EC2, Elastic Load Balancing (ELB), or a custom health check.
+After Amazon EC2 Auto Scaling marks an instance as unhealthy, it is scheduled for replacement. If you do not want unhealthy instances to be replaced, you can suspend the ReplaceUnhealthy process for any individual Auto Scaling group. For details, see Suspending and resuming a process for an Auto Scaling group.
+To provide enough time for new instances to be ready to start serving application traffic without being terminated due to failed health checks, set the health check grace period of the group to match the expected startup period of your application. For more information, see Health check grace period. 
+- CodeDeploy monitoring
+  - CloudWatch Alarms: Up to 10 alarms can be attached to a DeploymentGroup. Deployment stops if status information for any of the alarms can't be retrieved.
+  - CloudWatch Events: A list of events that can trigger automated rollback.
+  - CloudTrail Log Events
+  - SNS notifications
+- OpsWorks Stacks: Layer
+  - Each layer can have a set of recipes assigned to each lifecycle event. Setup => Deploy => Configure => Undeploy => Shutdown.
+- OpsWorks Stacks: Instance types
+  - 24/7 instances are started manually and run until you stop them.
+  - Time-based instances are run by AWS OpsWorks Stacks on a specified daily and weekly schedule. They allow your stack to automatically adjust the number of instances to accommodate predictable usage patterns.
+  - Load-based instances are automatically started and stopped by AWS OpsWorks Stacks, based on specified load metrics, such as CPU utilization.    
+- OpsWorks Stacks: Use externally hosted cookbooks in Chef Supermarket
+  - In you cookbook, declare dependency on another cookbook
+  - Install and initialize Berkshelf, use Berkshelf to download and package dependencies
 
 
 
