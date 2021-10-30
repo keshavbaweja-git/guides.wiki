@@ -295,7 +295,7 @@ To provide enough time for new instances to be ready to start serving applicatio
   - Max prepared capacity: ASG Max | Set number of instances
 - An instance refresh allows you to trigger a rolling replacement of instances in the Auto Scaling group with a new group of instances. You can optionally add checkpoints to replace instances in phases and perform verifications on your instances at specific points.
 
-### ASG - Instance scale in protection0
+### ASG - Instance scale in protection
 - To control whether an Auto Scaling group can terminate a particular instance when scaling in, use instance scale-in protection. You can enable the instance scale-in protection setting on an Auto Scaling group or on an individual Auto Scaling instance. When the Auto Scaling group launches an instance, it inherits the instance scale-in protection setting of the Auto Scaling group. You can change the instance scale-in protection setting for an Auto Scaling group or an Auto Scaling instance at any time. 
 Instance scale-in protection starts when the instance state is InService. If you detach an instance that is protected from scale-in, its instance scale-in protection setting is lost. When you attach the instance to the group again, it inherits the current instance scale-in protection setting of the group. 
 If all instances in an Auto Scaling group are protected from termination during scale in, and a scale-in event occurs, its desired capacity is decremented. However, the Auto Scaling group can't terminate the required number of instances until their instance scale-in protection settings are disabled. 
@@ -352,7 +352,7 @@ By default, the value that you specified as your desired capacity is decremented
   - Update your Amazon EC2 Linux instances regularly
 - Stack Policy
   When you create a stack, all update actions are allowed on all resources. By default, anyone with stack update permissions can update all of the resources in the stack. You can prevent stack resources from being unintentionally updated or deleted during a stack update by using a stack policy. A stack policy is a JSON document that defines the update actions that can be performed on designated resources. After you set a stack policy, all of the resources in the stack are protected by default. To allow updates on specific resources, you specify an explicit Allow statement for those resources in your stack policy. You can define only one stack policy per stack, but, you can protect multiple resources within a single policy. A stack policy applies to all AWS CloudFormation users who attempt to update the stack. You can't associate different stack policies with different users. A stack policy applies only during stack updates. It doesn't provide access controls like an AWS Identity and Access Management (IAM) policy.
-
+- Use the aws cloudformation `create-stack command` with the `--stack-policy-body` option to type in a modified policy or the `--stack-policy-url` option to specify a file containing the policy. 
 
 ### AWS Data Pipeline  
 - AWS Data Pipeline data stores
