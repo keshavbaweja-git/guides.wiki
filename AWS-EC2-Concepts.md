@@ -13,3 +13,20 @@
 
 ## Storage
 ![](https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/images/architecture_storage.png)
+
+## CPU architectures, processor families
+|CPU Architecture|Processor Family|
+|----------------|----------------|
+|x86_64|Intel|
+|x86_64_mac|Intel|
+|arm64|AMD|
+|arm64|Graviton|
+
+## Hypervisors
+- Xen (Intel)
+- Nitro (AWS) 
+
+
+
+
+
