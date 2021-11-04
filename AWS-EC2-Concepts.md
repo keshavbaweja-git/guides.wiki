@@ -26,6 +26,23 @@
 - Xen (Intel)
 - Nitro (AWS) 
 
+## Instance types
+|Instance type|Identifier|
+|-------------|----------|
+|General purpose|M|
+|General purpose - burstable|T|
+|Compute optimized|C|
+|Memory optimized|R, X|
+|Storage optimized|I, D, H|
+|Accelerated computing|P|
+| |DL|
+| |Inf|
+| |G|
+| |F|
+| |VT1|
+
+
+
 
 
 
