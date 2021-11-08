@@ -3,7 +3,7 @@
 @startuml
 
 autonumber
-S3 -> KMS: GenerateDataKeyWithPlainText (keyId)
+S3 -> KMS: GenerateDataKeyWithPlainText (KeyId)
 KMS --> S3: [PlainTextDataKey, EncryptedDataKey]
 
 S3 -> S3: Encrypt data with PlainTextDataKey
