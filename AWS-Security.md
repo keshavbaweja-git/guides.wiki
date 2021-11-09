@@ -57,7 +57,7 @@ AWS WAF Foundational security
 - CloudFormation Templates
 - Managed Rules for AWS WAF 
   - Marketplace
-  - Security experts
+  - Created by security experts
   - Pay as you go
   - Subscribed and deployed from Marketplace/WAF console
   - Choice of protection rules
@@ -67,7 +67,9 @@ AWS WAF Foundational security
     - IP reputation lists
     - CMS rules (Wordpress, Joomla)
     - Apache & Nginx vulnerabilites
-- AWS WAF is powerful rule language framework that allows creation and customization of security rules
+
+
+AWS WAF is powerful rule language framework that allows creation and customization of security rules
 
 - Analyse WAF security rules
  - CloudWatch Metrics on rules - Counted, Allowed|Blocked
@@ -78,6 +80,7 @@ AWS WAF Foundational security
 - Lambda based AWS WAF automations
  - Bad BOTs, known attacks - AWS WAF Security Automations
  - Guard Duty findings - Automate Threat Mitigation using AWS WAF and Amazon GuardDuty
+
 - AWS Firewall Manager (Config based rule policies)
   - Manage WAF security rules across accounts by defining policies
   - Customize policy scope to resource type and accounts
@@ -85,13 +88,14 @@ AWS WAF Foundational security
   - Enable rapid response to attacks
   - AWS Firewall Manager plugs into AWS Config to retrieve security rule policies
 
-- AWS Shield for comprehensive DDoS attack
- - friction less with minimum architectural changes
-   - identifies and mitigates 1000s of DDoS attacks within 1 min 
- - Low operational overhead for known and edge cases
- - Global Threat Environment Dashboard 
- - AWS WAF and Firewall manager at no additional cost
- - Cost protection for scaling
+### AWS Shield
+AWS Shield for comprehensive DDoS attack prevention, friction less with minimum architectural changes, identifies and mitigates 1000s of DDoS attacks within 1 min
+ 
+Low operational overhead for known and edge cases
+
+Global Threat Environment Dashboard 
+
+AWS Shield Advanced provides you with AWS WAF and Firewall manager at no additional cost, cost protection for scaling
  
 Layer 3/4 protection for all
 - Baseline and anomaly detection across all AWS accounts
@@ -99,13 +103,11 @@ Layer 3/4 protection for all
 - Automatic defense against most common network and transport layer DDoS attacks
 
 
-- Shield Standard
-- Shield Advanced
-  - Customer specific attack detection and mitigation
-  - Layer 7 attacks
-  - 24*7 access to DDoS Response Team
+Shield Advanced
+- Customer specific attack detection and mitigation
+- Layer 7 attacks
+- 24*7 access to DDoS Response Team
 
-1.4 Tbps memcached reflection attack, - CloudFront and Shield Advanced
  
 Other architectures
 - Serverless API
