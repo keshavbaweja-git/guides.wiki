@@ -1,13 +1,11 @@
-Build a fast, scalable, secure, well-monitored, DDoS protected application.
+## Build a fast, scalable, secure, well-monitored, DDoS protected application.
 - Using Amazon CloudFront for fast, secure content delivery.
 - Creating a firewall with AWS WAF to counter any exploits
 - Using AWS Shield for comprehensive DDoS protection
 - Security automation
 
-Layered perimeter protection
-
-CloudFront
-Cloud Delivery Network - a network of data servers that is distributed globally and reduces latency for customers. Accelerates static (images, CSS, HTML), streaming media and dynamic content. Adds security layer. CloudFront is compliant with many industry standards - PCI DSS, HIPPA, GDPR.
+### Layered perimeter protection
+CloudFront: Cloud Delivery Network - a network of data servers that is distributed globally and reduces latency for customers. Accelerates static (images, CSS, HTML), streaming media and dynamic content. Adds security layer. CloudFront is compliant with many industry standards - PCI-DSS, HIPPA, GDPR.
  
 Users -> Local Edge Locations -> Regional Edge Cache -> Application Origin
 
@@ -15,17 +13,17 @@ User -> Local ISP DNS Resolver -> Recursive DNS Name Servers -> Route 53 -> Clou
 
 Edge Locations have layered caches - L1, L2, L3. -> Regional Cache -> Application Origin
 
-Dynamic content is not cached, CloudFront accelerates the request for dynamic content through AWS network backbone. 
-CloudFront also terminates TLS handshakes, reducing roundtrip time for these handshakes.
-Dynamic Content - HTTP/REST APIs, WebSocket protocol
+Dynamic content(HTTP/REST APIs, WebSocket protocol) is not cached, CloudFront accelerates the request for dynamic content through AWS network backbone. 
 
+CloudFront also terminates TLS handshakes, reducing roundtrip time for these handshakes.
+ 
 CloudFront support for domain names 
 - Default CloudFront domain name with CloudFront certificate shared across customers.
 - Custom domain names with customer certificate
   - SNI (Server Name Extension)
   - Dedicated IP
 
-Securing CloudFront
+### Securing CloudFront
 - Signed URLs
 - Signed cookies
 - Geo Restriction
@@ -38,7 +36,11 @@ Securing CloudFront
 
 Automatically update an ALB/EC2 security group for CloudFront using AWS Lambda - As new IP addresses are added to CloudFront network, an event is fired, triggering a Lambda which updates ALB/EC2 security groups.
 
+
+### Web Application Firewall
+
 Route 53 -> Shield -> WAF & Firewall Manager -> CloudFront -> ALB -> EC2
+
 
 Volumetric attacks, application attacks
 Short lived attacks are more frequent
