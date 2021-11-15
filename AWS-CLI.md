@@ -135,3 +135,11 @@ aws cloudfront list-distributions \
 | jq  '[.DistributionList.Items[] | {"Id", "ARN", "DomainName", "Status"}]' \
 | jq '[.[] | select(.Status == "Deployed")]'
 ```
+
+### RDS
+```
+aws rds describe-db-clusters \
+--db-cluster-identifier database-1 \
+--region us-east-1 \
+| jq '[.DBClusters[] | {DBClusterIdentifier, DBClusterMembers}]'
+```
