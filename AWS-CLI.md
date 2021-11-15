@@ -141,5 +141,10 @@ aws cloudfront list-distributions \
 aws rds describe-db-clusters \
 --db-cluster-identifier database-1 \
 --region us-east-1 \
-| jq '[.DBClusters[] | {DBClusterIdentifier, DBClusterMembers}]'
+| jq '[.DBClusters[] | {DBClusterIdentifier, Status, DBClusterMembers}]'
+
+aws rds describe-db-instances \
+--db-instance-identifier database-1-instance-1 \
+--region us-east-1 \
+| jq '[.DBInstances[] | {DBInstanceIdentifier, DBInstanceStatus, Endpoint}]'
 ```
