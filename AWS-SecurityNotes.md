@@ -60,18 +60,14 @@ If you have access to private key of the key pair that was used to launch the in
 - AWS owned: Varies
 
 ## KMS: import key material
-1/ Create `Symmetric` AWS Key with no key material. KMS key's origin value will be set to `EXTERNAL`. When AWS KMS generates key material, origin value is set to `AWS_KMS`. A KMS key with no key material is in the `pending import` state and is not available for use. 
+1. Create `Symmetric` AWS Key with no key material. KMS key's origin value will be set to `EXTERNAL`. When AWS KMS generates key material, origin value is set to `AWS_KMS`. A KMS key with no key material is in the `pending import` state and is not available for use. 
 ```
 aws kms create-key --origin EXTERNAL
 ```
-
-2/ Download public key and import token. Import token is valid for 24 hours.
-
-3/ Generate key material. Encrypt key material and import token using public key downloaded in step 2.
-
-4/ Import the encrypted key material, import token will also need to be specified
-
-5/ Deleting imported key material: When you import key material, you can specify an expiration 
+2. Download public key and import token. Import token is valid for 24 hours.
+3. Generate key material. Encrypt key material and import token using public key downloaded in step 2.
+4. Import the encrypted key material, import token will also need to be specified
+5. Deleting imported key material: When you import key material, you can specify an expiration 
 date. When the key material expires, AWS KMS deletes the key material and the AWS KMS key becomes unusable. You can also delete key material on demand. Key state changes to `pending import` once key material has been deleted.
 
 ## KMS: multi-Region keys
@@ -100,11 +96,9 @@ Following actions can't be performed on keys with external key material origin
 - Export of key material 
 
 ## Provide access to 3rd party AWS account
-1/ Create a cross account role that can be assumed by 3rd party account.
-
-2/ While creating cross account role, mandate that 3rd party account provide an `EXTERNAL_ID`
-
-3/ Provide cross account role ARN to 3rd party account
+1. Create a cross account role that can be assumed by 3rd party account.
+2. While creating cross account role, mandate that 3rd party account provide an `EXTERNAL_ID`
+3. Provide cross account role ARN to 3rd party account
 
 
 ## IAM Access Advisor APIs
@@ -199,9 +193,12 @@ GuardDuty can detect if any of your EC2 instances are exhibiting unusual behavio
 ## VPC Flow Log: Port scan attack
 Security administrators can leverage VPC flow logs to detect vulnerability scans against their network by checking for ping sweeps, port scans and other malicious activity associated with attempts to discover weaknesses in the network.
 
+## AWS Config
+AWS Config generates configuration items when the configuration of a resource changes, and it maintains historical records of the configuration items of your resources from the time you start the configuration recorder. 
 
-
-
+## CloudTrail: Centralized logging
+1. You can have CloudTrail deliver log files from multiple AWS accounts into a single Amazon S3 bucket. To accomplish this, turn on CloudTrail in the account where the destination bucket will belong, configure the bucket policy to allow cross-account permission. Turn on CloudTrail in the other accounts, configure all accounts to log to the destination bucket. You cannot configure cross account access using the bucket ACL
+2. Using AWS CloudTrail, a user in a management account can create an organization trail that logs all events for all AWS accounts in that organization. Organization trails are automatically applied to all member accounts in the organization. Member accounts can see the organization trail, but can't modify or delete it. By default, member accounts don't have access to the log files for the organization trail in the Amazon S3 bucket. This helps you uniformly apply and enforce your event logging strategy across the accounts in your organization.
 
 
 
