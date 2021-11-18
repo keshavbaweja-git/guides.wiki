@@ -130,8 +130,8 @@ aws iam get-service-last-accessed-details-with-entities \
 - Cognito Identity Pools support unauthenticated identities, these can then be associated with an IAM role.
 - Custom authentication challenges like CAPTCHA can be defined and associated with Lambda functions for logic implementation
 - Integration with API Gateway
-1. Create a Cognito User Pools authorizer
-2. Configure a single-space separated list of OAuth scope on API method
+  1. Create a Cognito User Pools authorizer
+  2. Configure a single-space separated list of OAuth scope on API method
 
 
 ## ACM: Import certificates
