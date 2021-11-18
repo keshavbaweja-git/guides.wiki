@@ -54,8 +54,15 @@ If you have access to private key of the key pair that was used to launch the in
 - Option 1: You can use AWS Systems Manager `AWSSupport-ResetAccess` Automation document.
 - Option 2: You can create an Amazon Machine Image (AMI) of the existing instance, launch a new instance, and then select a new key pair.
 
+
+## KM Key material origin
+- `AES_KMS`
+- `EXTERNAL`
+- `CLOUD_HSM`
+
 ## KMS keys rotation
 - Customer managed: 1 year automated, if enabled
+- Customer managed - external key material origin, custom key store (CloudHSM): Manual
 - AWS managed: 3 years automated
 - AWS owned: Varies
 
@@ -140,9 +147,9 @@ aws iam get-service-last-accessed-details-with-entities \
 ## WAF
 - WAF integrates with ALB, CloudFront, API Gateway, AppSync.
 - WAF rule can be configured to: Allow | Deny | Count web requests based on conditions you define
+- WAF managed rule groups come with a pre-configured action (Allow | Block | Count). You can override them to Count.
 - WAF web ACL is comprised of rules and rule groups
 - WAF web ACL can be configured to Allow or Deny all web traffic by default.
-
 
 ## Port 25 restriction
 AWS blocks outbound traffic on port 25 (SMTP) of all EC2 instances and Lambda functions by default. If you want to send outbound traffic on port 25, you can request for this restriction to be removed.
@@ -187,6 +194,11 @@ AWS Network Firewall is a stateful, managed, network firewall and intrusion dete
 
 The firewall protects the subnets within your VPC by filtering traffic going between the subnets and locations outside of your VPC. To enable the firewall's protection, you modify your Amazon VPC route tables to send your network traffic through the Network Firewall firewall endpoints. 
 
+## GuardDuty
+- Trusted IP list
+- Threat IP list
+- Suppression rules (to suppress findings)
+
 ## GuardDuty: Port scan attack
 GuardDuty can detect if any of your EC2 instances are exhibiting unusual behaviour, for example if an EC2 instance is trying to connect to multiple ports over a short period of time, then it might be engaged in a possible port scan attack. The purpose of a port scan attack is to locate open ports to discover what services the machine is running and to identify its operating system.
 
@@ -200,18 +212,75 @@ AWS Config generates configuration items when the configuration of a resource ch
 1. You can have CloudTrail deliver log files from multiple AWS accounts into a single Amazon S3 bucket. To accomplish this, turn on CloudTrail in the account where the destination bucket will belong, configure the bucket policy to allow cross-account permission. Turn on CloudTrail in the other accounts, configure all accounts to log to the destination bucket. You cannot configure cross account access using the bucket ACL
 2. Using AWS CloudTrail, a user in a management account can create an organization trail that logs all events for all AWS accounts in that organization. Organization trails are automatically applied to all member accounts in the organization. Member accounts can see the organization trail, but can't modify or delete it. By default, member accounts don't have access to the log files for the organization trail in the Amazon S3 bucket. This helps you uniformly apply and enforce your event logging strategy across the accounts in your organization.
 
+## S3 Website HTTPS endpoint
+S3 does not support HTTPS for website endpoints. To enable custom domain and HTTPS for your S3 website, you would need a CloudFront distribution with S3 as the origin.  You also need to configure CloudFront to use your domain certificates and configure Route 53 alias to point to your distribution.
+
+## S3 VPC Interface endpoint
+- Allows access to S3 in the same region in which endpoint has been created
+
+## Directory Services
+- AWS Directory Service Enterprise Edition: > 5000 users, integrated with SQL Server
+- AWS Directory Service Standard Edition: = 5000 users, is not integrated with SQL Server
+- AD Connector: Proxy service which forwards requests On-premises AD. Small: <=500 users, Large: <=5000 users
+
+
+## AWS Client VPN
+AWS Client VPN is a fully managed service that provides customers with the ability to securely access AWS and on-premises resources from any location using OpenVPN based clients.
+
+## ELB: Security policy
+Using the ELB Security policy, you can specify the protocols and ciphers that are allowed for secure communication. AWS also provides a set of predefined policies that you can use (if that meets the needs), or you can create a custom policy. When you create a TLS listener, you must select a security policy. 
+
+Load balancers do not support resource-based IAM policies. 
+
+## Penetration testing
+As part of the AWS Penetration Testing policy, customers can carry out security assessments or penetration tests against their AWS infrastructure without prior approval for eight services listed under permitted services. Testing must limited be limited to customer resources in permitted services. DoS or DDoS attack of any kind is prohibited. AWS will send an abuse notification email if AWS receives an abuse report for activities related to the customer’s security testing. 
+
+## Block access to temporary security credentials
+You cannot delete temporary credentials. So, the only way to deny access is to update the permission policy of the creator of temporary credentials.  Creator refers to the identity that was used when calling STS APIs to generate temporary credentials.  In case of a role, you can attach a deny all policy to the role.  If a user identity was used to generate temporary credentials, you could attach a deny all policy to the user. You can also deny access based on time.  For example, you can attach a deny all policy that applies only if the temporary credential was issued before a specific time (using aws:TokenIssueTime variable). 
+
+## NACL: Ephemeral ports
+The client that initiates the request chooses the ephemeral port range. The range varies depending on the client's operating system. 
+
+## AWS Config: IAM resources
+AWS Config can monitor IAM resources and ensure they comply with the defined baseline.  Out of compliant resources are flagged, and you can view the compliance timeline and change timeline.  CloudTrail log events are used by AWS config to pinpoint how the permissions were modified. However, Config is responsible for determining if the change is appropriate and if it complies with the configured baseline.
+
+## Security Group vc NACL
+|Security Group|NACL|
+|--------------|----|
+|Only Allow rules|Allow and deny rules|
+|Stateful|Stateless|
+|Instance, ALB level|Subnet level|
+|No of rules: 300, can be increased to 1000|40 rules|
+
+## Automate detection of processes running on certain ports, with reachability from Internet
+AWS Config (monitors Security Groups, NACLs) => AWS Config => Configuration change CW event => Amazon Inspector network assessment.
+
+## Systems Manager
+1. SSM Agent needs to be installed in the instance, and it needs to be running to register the instance with the systems manager.  
+2. The SSM Agent needs permission to talk to the SSM Service, and the permission is granted using IAM Roles.  
+3. If the instance is not in the public subnet, you need to add SSM service-specific endpoints to the VPC. Once the instance is registered, the systems manager will track and manage the instance. 
+
+## EC2 source/destination checks
+Each EC2 instance performs source/destination checks by default. This means that the instance must be the source or destination of any traffic it sends or receives. However, a NAT instance must be able to send and receive traffic when the source or destination is not itself. Therefore, you must disable source/destination checks on the NAT instance. 
+
+## Resource Access Manager
+Use Resource Access Manager to share AMIs across accounts and OUs.
+
+## Global Accelerator
+- Cross-region load balancing. CloudFront does not support region based origins. Route 53 DNS resolution is slower to respond to change (DNS cache and TTL) in comparison with Global Accelerator which evaluates each request for traffic routing.
+- Global Accelerator with its distributed edge network can block certain types of DDoS attacks and let only valid requests go through to your application. 
+- Two Static IP addresses to access your global service, 
+- Hides infrastructure as your load balancer can be private, 
+- Responds instantaneously to changes in health and traffic conditions, 
+- Request from edge travels in AWS Global network and not public internet
+- Client affinity
+- AWS Shield can be integrated, AWS WAF can't
+- Bring your own IP
+- Traffic shaping: Endpoint groups + Traffic dial
+- Traffic shaping: Endpoint within an endpoint group + Weight
 
 
 
-
-
-
-
-
-
-
-
-  
 
 
 
