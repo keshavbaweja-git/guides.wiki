@@ -10,6 +10,16 @@ To manage an EC2 instance via Systems Manager, the EC2 instance should be associ
 
 Additionally, to allow Session Manager to launch remote session, an inline policy that enables encrypted session channel must be attached to the role. Please see [here](https://docs.aws.amazon.com/systems-manager/latest/userguide/getting-started-add-permissions-to-existing-profile.html)
 
+## Document Types
+|Document Type|Owner|Count(Oregon)|
+|-------------|-----|-------------|
+|Automation|AWS|302|
+|Command|AWS|77|
+|Session|AWS|12|
+|Policy|AWS|1|
+
+
+
 # Node management
 ## Fleet Manager
 View and perform actions on Managed Instances. 
@@ -91,7 +101,23 @@ Amazon Windows Amazon Machine Images (AMIs) contain a set of drivers to permit a
 ## Run command
 Execute SSM documents on Managed Instances without logging in or using a remote session. Allows to executed parameterized SSM documents on servers and view outputs
 
+# Change Management
+## Maintenance Windows
+Maintenance Windows helps you define a schedule for when to perform potentially disruptive actions on your instances such as patching an operating system, updating drivers, or installing software or patches. With Maintenance Windows, you can schedule actions on numerous other AWS resource types, such as Amazon Simple Storage Service (Amazon S3) buckets, Amazon Simple Queue Service (Amazon SQS) queues, AWS Key Management Service (AWS KMS) keys, and many more. 
 
+Each maintenance window has 
+- a schedule, 
+- a maximum duration, 
+- a set of registered targets, and 
+- a set of registered tasks. 
+
+You can add tags to your maintenance windows when you create or update them. You can also specify dates that a maintenance window shouldn't run before or after, and you can specify the international time zone on which to base the maintenance window schedule. 
+
+Maintenance windows support running four types of tasks:
+- Commands in Run Command
+- Workflows in Automation
+- Functions in AWS Lambda
+- Tasks in AWS Step Functions
 
 
 
