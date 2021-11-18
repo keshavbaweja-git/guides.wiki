@@ -158,8 +158,8 @@ To remove the port 25 restriction on your Lambda function, associate your functi
 If you created a presigned URL using a temporary token, then the URL expires when the token expires. The URL expires even if the URL was created with a later expiration time.
 
 The credentials that you can use to create a presigned URL include:
-- AWS Identity and Access Management (IAM) instance profile: Valid up to six hours.
-- AWS Security Token Service (STS): Valid up to 36 hours when signed by an IAM user, or valid up to one hour when signed by the root user.
+- IAM instance profile: Valid up to six hours.
+- STS: Valid up to 36 hours when signed by an IAM user, or valid up to one hour when signed by the root user.
 - IAM user: Valid up to seven days when using AWS Signature Version 4.
 
 To allow users access to the objects in your Amazon S3 bucket for longer than seven days, then consider using one of these options:
