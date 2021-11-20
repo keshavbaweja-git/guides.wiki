@@ -133,6 +133,12 @@ aws iam get-service-last-accessed-details-with-entities \
   1. Create a Cognito User Pools authorizer
   2. Configure a single-space separated list of OAuth scope on API method
 
+## ACM : Private CA
+- You can create and manage a Private CA in ACM.
+- ACM Private CA integrates with IAM policies
+- You can generate an Audit report to list all the certificates that ACM has generated or revoked
+- A Private CA in ACM is scoped to a single region, if you need HA, then create multiple CAs in different regions
+- ALB HTTPS listener supports multiple SSL certificates using SNI
 
 ## ACM: Import certificates
 - ACM allows to import a self-signed certificate; you will need to provide the private key of the certificate as well
@@ -172,8 +178,13 @@ Three different approaches can be used to allow the external account to gain acc
 - the bucket's ACL, 
 - the bucket's policy, 
 - Creating an IAM role in the production account that the customer from the external account can assume. 
+
 Implementing a solution using either the bucket's ACL or creating a bucket policy to allow the external account access to the production account's S3 bucket results in the copied object being owned by the external account and not the production account. 
 The best-suited approach is to have the customer assume a role that provides the necessary permissions to copy objects to the S3 bucket. When the customer assumes the IAM role, the customer temporarily becomes an identity in the production account, which results in the copied object in the S3 bucket being owned by the production account.
+
+## S3: website endpoints
+- S3 buckets configured as static websites can only serve traffic over HTTP, SSL connection is not supported. 
+- A DNS CNAME record can be configured to point to S3 website endpoint. A Route 53 Public Hosted Zone allows to configure domain apex to point to S3 website endpoint. This Route 53 behavior is an extension to DNS standard which requires that domain apex point to an authoritative A record (IP Address).
 
 ## Secrets Manager: password rotation
 When you enable automatic rotation of an RDS password in Secrets Manager, the password is rotated immediately, so any applications still using embedded credentials will no longer have valid credentials.
@@ -221,6 +232,11 @@ S3 does not support HTTPS for website endpoints. To enable custom domain and HTT
 - AWS Directory Service Standard Edition: = 5000 users, is not integrated with SQL Server
 - AD Connector: Proxy service which forwards requests On-premises AD. Small: <=500 users, Large: <=5000 users
 
+# S3 ACL Policy
+- Can grant permissions only to other Accounts, not to individual users
+- Does not support condition keys
+- Only supports explicit allows, not explicit denys
+- Can provide public access
 
 ## AWS Client VPN
 AWS Client VPN is a fully managed service that provides customers with the ability to securely access AWS and on-premises resources from any location using OpenVPN based clients.
@@ -232,6 +248,10 @@ Load balancers do not support resource-based IAM policies.
 
 ## Penetration testing
 As part of the AWS Penetration Testing policy, customers can carry out security assessments or penetration tests against their AWS infrastructure without prior approval for eight services listed under permitted services. Testing must limited be limited to customer resources in permitted services. DoS or DDoS attack of any kind is prohibited. AWS will send an abuse notification email if AWS receives an abuse report for activities related to the customer’s security testing. 
+- Penetration testing: No approval is required to test eight permitted services including EC2, NAT gateways, ALBs, CloudFront, API Gateway, Lambda & Lambda@Edge, RDS, Aurora
+- Stress testing: AWS approval is required before conducting Stress testing against your resources
+- DDoS testing: This can only be performed by approved AWS Partners.
+
 
 ## Block access to temporary security credentials
 You cannot delete temporary credentials. So, the only way to deny access is to update the permission policy of the creator of temporary credentials.  Creator refers to the identity that was used when calling STS APIs to generate temporary credentials.  In case of a role, you can attach a deny all policy to the role.  If a user identity was used to generate temporary credentials, you could attach a deny all policy to the user. You can also deny access based on time.  For example, you can attach a deny all policy that applies only if the temporary credential was issued before a specific time (using aws:TokenIssueTime variable). 
@@ -276,7 +296,6 @@ Use Resource Access Manager to share AMIs across accounts and OUs.
 - Bring your own IP
 - Traffic shaping: Endpoint groups + Traffic dial
 - Traffic shaping: Endpoint within an endpoint group + Weight
-
 
 
 
