@@ -36,4 +36,20 @@ Direct Connect Virtual Interface is a logical interface built on top of the phys
 |Direct Connect|No|
 |S2S VPN over Direct Connect|Yes|
 
+## SLAs
+|Connectivity type|SLA|
+|-----------------|-----------------|
+|Direct Connect with Maximum Resiliency|99.99%|
+|Direct Connect with High Resiliency|99.9%|
+|Any other connection type|No SLA|
 
+## Performance
+|Connectivity type|Bandwidth|
+|-----------------|-----------------|
+|Direct Connect Dedicated/Hosted with LAG or ECMP|> 10 Gbps|
+|Direct Connect Dedicated/Hosted|> 1.2 Gbps|
+|AWS Accelerated S2S VPN with ECMP|> 1.2 Gbps|
+|AWS S2S VPN|<= 1.2 Gbps|
+
+
+https://docs.aws.amazon.com/whitepapers/latest/hybrid-connectivity/hybrid-connectivity.pdf
