@@ -146,3 +146,12 @@ mkdir -p /var/www/html
 sudo chmod 777 /var/www/html
 echo "<body>Hello from "$HOSTNAME"<body>" > /var/www/html/index.html
 ```
+
+### ssh agent
+```
+# List keys added to ssh-agent
+ssh-add -l
+
+# Add key to ssh-agent
+ssh-add -K <path-to-private-key-pem>
+```
