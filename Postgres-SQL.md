@@ -1,16 +1,22 @@
 # psql commands
 ```
 # clear screen
-\! cls
+\! clear
 
 # List databases with access privileges
 \l
+
+# Choose database
+\c <database-name>
 
 # List schemas in current database with access privileges
 \dn+
 
 # List default access privileges for schemas in current database
 \ddp
+
+# List tables in current database
+\dt
 
 # List access privileges for a table
 \dp <schema.table>
