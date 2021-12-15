@@ -38,11 +38,20 @@ grant connect on database <database-name> to <role-name>;
 # 1. Download dvdrental.tar https://www.postgresqltutorial.com/postgresql-sample-database/
 pg_restore \
 --host=$HOST \
---port=5432 \
+--port=$PORT \
 --username=postgres \
 --password \
 --dbname=dvdrental \
 ~/Downloads/dvdrental.tar
+
+# Load sample Russian flight db
+psql \
+--host=$HOST \
+--port=$PORT \
+--username=postgres \
+--password \
+-a \
+-f ../postgres-sample-db/demo-big-en-20170815.sql
 ```
 
 ### Write Ahead Log
