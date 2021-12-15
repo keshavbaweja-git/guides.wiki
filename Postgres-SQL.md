@@ -34,6 +34,15 @@ create user <user-name> with password '<password>';
 # Grant connect
 grant connect on database <database-name> to <role-name>;
 
+# Load dvdrental sample database
+# 1. Download dvdrental.tar https://www.postgresqltutorial.com/postgresql-sample-database/
+pg_restore \
+--host=$HOST \
+--port=5432 \
+--username=postgres \
+--password \
+--dbname=dvdrental \
+~/Downloads/dvdrental.tar
 ```
 
 ### Write Ahead Log
