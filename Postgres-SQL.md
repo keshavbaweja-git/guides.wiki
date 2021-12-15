@@ -53,6 +53,12 @@ psql \
 --password \
 -a \
 -f ../postgres-sample-db/demo-big-en-20170815.sql
+
+# Create use with IAM authentication
+create user jane;
+grant all privileges on database dvdrental to jane;
+grant all privileges on database demo to jane;
+GRANT rds_iam TO jane;
 ```
 
 ### Write Ahead Log
