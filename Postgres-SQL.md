@@ -45,6 +45,7 @@ pg_restore \
 ~/Downloads/dvdrental.tar
 
 # Load sample Russian flight db
+# https://postgrespro.com/docs/postgrespro/10/demodb-bookings-installation.html
 psql \
 --host=$HOST \
 --port=$PORT \
