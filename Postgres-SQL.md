@@ -62,6 +62,11 @@ GRANT rds_iam TO jane;
 ```
 ### Connect to Private RDS instance
 https://aws.amazon.com/premiumsupport/knowledge-center/rds-connect-using-bastion-host-linux/
+```
+ssh -i "<path-to-private-key.pem>" -f -N -L \
+5432:<rds-private-dns-name>:5432 \
+ec2-user@<bastion-host-public-ip> -v
+```
 
 ### Write Ahead Log
 #### WAL Level
