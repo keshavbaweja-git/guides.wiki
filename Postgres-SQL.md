@@ -60,6 +60,8 @@ grant all privileges on database dvdrental to jane;
 grant all privileges on database demo to jane;
 GRANT rds_iam TO jane;
 ```
+### Connect to Private RDS instance
+https://aws.amazon.com/premiumsupport/knowledge-center/rds-connect-using-bastion-host-linux/
 
 ### Write Ahead Log
 #### WAL Level
