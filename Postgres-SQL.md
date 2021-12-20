@@ -68,6 +68,9 @@ ssh -i "<path-to-private-key.pem>" -f -N -L \
 ec2-user@<bastion-host-public-ip> -v
 ```
 
+### Export data as csv
+https://dataschool.com/learn-sql/export-to-csv-from-psql/
+
 ### Write Ahead Log
 #### WAL Level
 - logical - allows logical change sets to be extracted from WAL records
