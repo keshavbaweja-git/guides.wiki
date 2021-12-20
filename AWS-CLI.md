@@ -148,3 +148,10 @@ aws rds describe-db-instances \
 --region us-east-1 \
 | jq '[.DBInstances[] | {DBInstanceIdentifier, DBInstanceStatus, Endpoint}]'
 ```
+
+### Glue
+```
+# Get names of all ETL jobs
+aws glue get-jobs \
+| jq ".Jobs[].Name"
+```
