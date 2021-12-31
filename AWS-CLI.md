@@ -154,4 +154,9 @@ aws rds describe-db-instances \
 # Get names of all ETL jobs
 aws glue get-jobs \
 | jq -r ".Jobs[].Name"
+
+# Get workflow runs
+aws glue get-workflow-runs \
+--name workflow-test01 \
+| jq -r "[.Runs[] | {"WorkflowRunId", "Status"}]"
 ```
