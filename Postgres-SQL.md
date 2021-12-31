@@ -21,6 +21,13 @@
 # List access privileges for a table
 \dp <schema.table>
 
+# List columns in table
+\d+ <table_name>
+
+SELECT * FROM information_schema.columns
+WHERE table_schema = 'your_schema'
+AND table_name = 'your_table';
+
 # List roles
 \du
 
