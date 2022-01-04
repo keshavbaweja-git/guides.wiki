@@ -160,3 +160,10 @@ aws glue get-workflow-runs \
 --name workflow-test01 \
 | jq -r "[.Runs[] | {"WorkflowRunId", "Status"}]"
 ```
+
+### S3
+```
+# Sync objects from one bucket into another
+aws s3 sync s3://amazon-reviews-pds/parquet/ s3://keshavkb2-amazon-revies-pds/parquet/
+aws s3 sync <source-s3-uri> <destination-s3-uri>
+```
