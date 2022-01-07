@@ -1,0 +1,119 @@
+1. ## Check AWS CLI version
+```
+aws --version
+```
+
+2. ## Uninstall AWS CLI v1
+```
+sudo pip uninstall awscli
+```
+
+3. ## Install AWS CLI v2
+```
+cd /tmp
+curl "https://awscli.amazonaws.com/awscli-exe-linux-x86_64.zip" -o "awscliv2.zip"
+unzip awscliv2.zip
+sudo ./aws/install
+export PATH=$PATH:/usr/local/aws-cli/v2/current/bin
+```
+
+## Install jq
+```
+cd /tmp
+wget https://github.com/stedolan/jq/releases/download/jq-1.6/jq-linux64
+chmod +x jq-linux64
+mkdir /home/ec2-user/bin
+mv jq-linux64 /home/ec2-user/bin/jq
+```
+
+4. ## Export Amazon MSK Cluster ARN
+```
+export CLUSTER_ARN=<>
+```
+
+5. ## View Amazon MSK Cluster Information
+```
+aws kafka describe-cluster --cluster-arn $CLUSTER_ARN | jq "."
+```
+6. ## Export Kafka brokers
+```
+export MY_BROKERS=$(aws kafka  get-bootstrap-brokers --cluster-arn $CLUSTER_ARN | jq -r ".BootstrapBrokerString")
+
+export MY_BROKERS_TLS=$(aws kafka  get-bootstrap-brokers --cluster-arn $CLUSTER_ARN | jq -r ".BootstrapBrokerStringTls")
+```
+
+7. ## Export Zookeeper servers
+```
+export MY_ZK=$(aws kafka describe-cluster --cluster-arn $CLUSTER_ARN | jq -r ".ClusterInfo.ZookeeperConnectString")
+```
+
+8. ## Add Kafka binaries to PATH
+```
+export PATH=$PATH:/home/ec2-user/kafka/bin
+```
+
+9. ## Create topic
+```
+kafka-topics.sh \
+--zookeeper $MY_ZK \
+--create \
+--topic ExampleTopic10 \
+--partitions 10 \
+--replication-factor 3
+
+kafka-topics.sh \
+--zookeeper $MY_ZK \
+--create \
+--topic TestAclFail \
+--partitions 10 \
+--replication-factor 3
+```
+
+10. ## Describe topic
+```
+kafka-topics.sh --zookeeper $MY_ZK --describe
+kafka-topics.sh --zookeeper $MY_ZK --describe --topic ExampleTopic10
+```
+
+11. ## Setup topic authorization
+```
+kafka-acls.sh \
+--authorizer-properties \
+zookeeper.connect=$MY_ZK \
+--add \
+--allow-principal $dn \
+--operation Read \
+--group=* \
+--topic ExampleTopic10
+
+kafka-acls.sh \
+--authorizer-properties \
+zookeeper.connect=$MY_ZK \
+--add \
+--allow-principal $dn \
+--operation Write \
+--topic ExampleTopic10
+
+kafka-acls.sh \
+--authorizer-properties \
+zookeeper.connect=$MY_ZK \
+--list \
+
+```
+
+12. ## Start Kafka console producer
+
+13. ## Start Kafka console consumer
+```
+kafka-console-consumer.sh \
+--bootstrap-server $MY_BROKERS_TLS \
+--topic ExampleTest10 \
+--consumer.config /tmp/client.properties_tls \
+--from-beginning
+
+```
+
+14. ## Delete topic
+```
+kafka-topics.sh --zookeeper $MY_ZK --delete --topic ExampleTopic10
+```
