@@ -134,6 +134,10 @@ kafka-reassign-partitions.sh --zookeeper $MY_ZK \
 kafka-reassign-partitions.sh --zookeeper $MY_ZK \
 --reassignment-json-file expand-cluster-reassignment.json \
 --execute
+
+kafka-reassign-partitions.sh --zookeeper $MY_ZK \
+--reassignment-json-file expand-cluster-reassignment.json \
+--verify
 ```
 
 13. ## Start Kafka console consumer with TLS
