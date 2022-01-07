@@ -106,18 +106,25 @@ zookeeper.connect=$MY_ZK \
 ```
 
 12. ## Start Kafka console producer
+```
+kafka-console-producer.sh --broker-list $MY_BROKERS --topic ExampleTopic10
+```
 
 13. ## Start Kafka console consumer
+```
+kafka-console-consumer.sh --bootstrap-server $MY_BROKERS --topic ExampleTopic10 --from-beginning
+```
+
+14. ## Delete topic
+```
+kafka-topics.sh --zookeeper $MY_ZK --delete --topic ExampleTopic10
+```
+
+13. ## Start Kafka console consumer with TLS
 ```
 kafka-console-consumer.sh \
 --bootstrap-server $MY_BROKERS_TLS \
 --topic ExampleTest10 \
 --consumer.config /tmp/client.properties_tls \
 --from-beginning
-
-```
-
-14. ## Delete topic
-```
-kafka-topics.sh --zookeeper $MY_ZK --delete --topic ExampleTopic10
 ```
