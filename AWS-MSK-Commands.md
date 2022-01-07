@@ -120,6 +120,22 @@ kafka-console-consumer.sh --bootstrap-server $MY_BROKERS --topic ExampleTopic10 
 kafka-topics.sh --zookeeper $MY_ZK --delete --topic ExampleTopic10
 ```
 
+## Partition Reassignment
+``` 
+# Create a file topics-to-move.json with following contents
+# { "topics": [ { "topic" : "ExampleTopic10"}], "version":1}
+
+kafka-reassign-partitions.sh --zookeeper $MY_ZK \
+--topics-to-move-json-file topics-to-move.json \
+--broker-list "1,2,3,4,5,6" --generate
+
+# Create a file expand-cluster-reassignment.json with contents of proposed partition reassignment configuration
+
+kafka-reassign-partitions.sh --zookeeper $MY_ZK \
+--reassignment-json-file expand-cluster-reassignment.json \
+--execute
+```
+
 13. ## Start Kafka console consumer with TLS
 ```
 kafka-console-consumer.sh \
