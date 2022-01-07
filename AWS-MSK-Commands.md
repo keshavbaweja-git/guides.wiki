@@ -32,7 +32,7 @@ mv jq-linux64 /home/ec2-user/bin/jq
 aws kafka list-clusters | jq "[.ClusterInfoList[] | {ClusterArn, ClusterName}]"
 
 # export Cluster ARN
-export CLUSTER_ARN=<CLUSTER_ARN_PLACEHOLDER>
+export CLUSTER_ARN=$(aws kafka list-clusters | jq -r '.ClusterInfoList[] | select(.ClusterName == "MSKWorkshopCluster") | .ClusterArn')
 ```
 
 5. ## View Amazon MSK Cluster Information
