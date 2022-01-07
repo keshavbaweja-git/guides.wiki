@@ -28,7 +28,11 @@ mv jq-linux64 /home/ec2-user/bin/jq
 
 4. ## Export Amazon MSK Cluster ARN
 ```
-export CLUSTER_ARN=<>
+# List Cluster ARN and name
+aws kafka list-clusters | jq "[.ClusterInfoList[] | {ClusterArn, ClusterName}]"
+
+# export Cluster ARN
+export CLUSTER_ARN=<CLUSTER_ARN_PLACEHOLDER>
 ```
 
 5. ## View Amazon MSK Cluster Information
