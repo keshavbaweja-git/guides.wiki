@@ -1,14 +1,14 @@
-1. ## Check AWS CLI version
+## 1. Check AWS CLI version
 ```
 aws --version
 ```
 
-2. ## Uninstall AWS CLI v1
+## 2. Uninstall AWS CLI v1
 ```
 sudo pip uninstall awscli
 ```
 
-3. ## Install AWS CLI v2
+## 3. Install AWS CLI v2
 ```
 cd /tmp
 curl "https://awscli.amazonaws.com/awscli-exe-linux-x86_64.zip" -o "awscliv2.zip"
@@ -26,7 +26,7 @@ mkdir /home/ec2-user/bin
 mv jq-linux64 /home/ec2-user/bin/jq
 ```
 
-4. ## Export Amazon MSK Cluster ARN
+## 4. Export Amazon MSK Cluster ARN
 ```
 # List Cluster ARN and name
 aws kafka list-clusters | jq "[.ClusterInfoList[] | {ClusterArn, ClusterName}]"
@@ -35,28 +35,29 @@ aws kafka list-clusters | jq "[.ClusterInfoList[] | {ClusterArn, ClusterName}]"
 export CLUSTER_ARN=$(aws kafka list-clusters | jq -r '.ClusterInfoList[] | select(.ClusterName == "MSKWorkshopCluster") | .ClusterArn')
 ```
 
-5. ## View Amazon MSK Cluster Information
+## 5. View Amazon MSK Cluster Information
 ```
 aws kafka describe-cluster --cluster-arn $CLUSTER_ARN | jq "."
 ```
-6. ## Export Kafka brokers
+
+## 6. Export Kafka brokers
 ```
 export MY_BROKERS=$(aws kafka  get-bootstrap-brokers --cluster-arn $CLUSTER_ARN | jq -r ".BootstrapBrokerString")
 
 export MY_BROKERS_TLS=$(aws kafka  get-bootstrap-brokers --cluster-arn $CLUSTER_ARN | jq -r ".BootstrapBrokerStringTls")
 ```
 
-7. ## Export Zookeeper servers
+## 7. Export Zookeeper servers
 ```
 export MY_ZK=$(aws kafka describe-cluster --cluster-arn $CLUSTER_ARN | jq -r ".ClusterInfo.ZookeeperConnectString")
 ```
 
-8. ## Add Kafka binaries to PATH
+## 8. Add Kafka binaries to PATH
 ```
 export PATH=$PATH:/home/ec2-user/kafka/bin
 ```
 
-9. ## Create topic
+## 9. Create topic
 ```
 kafka-topics.sh \
 --zookeeper $MY_ZK \
@@ -73,13 +74,59 @@ kafka-topics.sh \
 --replication-factor 3
 ```
 
-10. ## Describe topic
+## 10. Describe topic
 ```
 kafka-topics.sh --zookeeper $MY_ZK --describe
 kafka-topics.sh --zookeeper $MY_ZK --describe --topic ExampleTopic10
 ```
 
-11. ## Setup topic authorization
+## 11. Start Kafka console producer
+```
+kafka-console-producer.sh --broker-list $MY_BROKERS --topic ExampleTopic10
+```
+
+## 12. Start Kafka console consumer
+```
+kafka-console-consumer.sh --bootstrap-server $MY_BROKERS --topic ExampleTopic10 --from-beginning
+```
+
+## 13. Delete topic
+```
+kafka-topics.sh --zookeeper $MY_ZK --delete --topic ExampleTopic10
+```
+
+## 14. Partition Reassignment
+``` 
+# Create a file topics-to-move.json with following contents
+# { "topics": [ { "topic" : "ExampleTopic10"}], "version":1}
+
+kafka-reassign-partitions.sh --zookeeper $MY_ZK \
+--topics-to-move-json-file topics-to-move.json \
+--broker-list "1,2,3,4,5,6" --generate
+
+# Create a file expand-cluster-reassignment.json with contents of proposed partition reassignment configuration
+
+kafka-reassign-partitions.sh --zookeeper $MY_ZK \
+--reassignment-json-file expand-cluster-reassignment.json \
+--execute
+
+kafka-reassign-partitions.sh --zookeeper $MY_ZK \
+--reassignment-json-file expand-cluster-reassignment.json \
+--verify
+```
+
+## 15. Run Prometheus in a Docker container
+```
+sudo docker run -d -p 9090:9090 \
+--name=prometheus \
+-v /home/ec2-user/environment/prometheus/prometheus.yml:/etc/prometheus/prometheus.yml \
+-v /home/ec2-user/environment/prometheus/targets.json:/etc/prometheus/targets.json prom/prometheus \
+--config.file=/etc/prometheus/prometheus.yml
+```
+
+
+
+## Setup topic authorization
 ```
 kafka-acls.sh \
 --authorizer-properties \
@@ -105,42 +152,8 @@ zookeeper.connect=$MY_ZK \
 
 ```
 
-12. ## Start Kafka console producer
-```
-kafka-console-producer.sh --broker-list $MY_BROKERS --topic ExampleTopic10
-```
 
-13. ## Start Kafka console consumer
-```
-kafka-console-consumer.sh --bootstrap-server $MY_BROKERS --topic ExampleTopic10 --from-beginning
-```
-
-14. ## Delete topic
-```
-kafka-topics.sh --zookeeper $MY_ZK --delete --topic ExampleTopic10
-```
-
-## Partition Reassignment
-``` 
-# Create a file topics-to-move.json with following contents
-# { "topics": [ { "topic" : "ExampleTopic10"}], "version":1}
-
-kafka-reassign-partitions.sh --zookeeper $MY_ZK \
---topics-to-move-json-file topics-to-move.json \
---broker-list "1,2,3,4,5,6" --generate
-
-# Create a file expand-cluster-reassignment.json with contents of proposed partition reassignment configuration
-
-kafka-reassign-partitions.sh --zookeeper $MY_ZK \
---reassignment-json-file expand-cluster-reassignment.json \
---execute
-
-kafka-reassign-partitions.sh --zookeeper $MY_ZK \
---reassignment-json-file expand-cluster-reassignment.json \
---verify
-```
-
-13. ## Start Kafka console consumer with TLS
+## Start Kafka console consumer with TLS
 ```
 kafka-console-consumer.sh \
 --bootstrap-server $MY_BROKERS_TLS \
