@@ -31,7 +31,7 @@ mv jq-linux64 /home/ec2-user/bin/jq
 # List Cluster ARN and name
 aws kafka list-clusters | jq "[.ClusterInfoList[] | {ClusterArn, ClusterName}]"
 
-# export Cluster ARN
+# Export Cluster ARN
 export CLUSTER_ARN=$(aws kafka list-clusters | jq -r '.ClusterInfoList[] | select(.ClusterName == "MSKWorkshopCluster") | .ClusterArn')
 ```
 
@@ -124,7 +124,12 @@ sudo docker run -d -p 9090:9090 \
 --config.file=/etc/prometheus/prometheus.yml
 ```
 
-
+## 16. Run Grafana in a Docker container
+```
+docker run -d -p 3000:3000 \
+--name=grafana -e "GF_INSTALL_PLUGINS=grafana-clock-panel" \
+grafana/grafana
+```
 
 ## Setup topic authorization
 ```
