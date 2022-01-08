@@ -1,3 +1,4 @@
+# Prerequisites
 ## 1. Check AWS CLI version
 ```
 aws --version
@@ -26,6 +27,7 @@ mkdir /home/ec2-user/bin
 mv jq-linux64 /home/ec2-user/bin/jq
 ```
 
+# Cluster environment variables
 ## 4. Export Amazon MSK Cluster ARN
 ```
 # List Cluster ARN and name
@@ -57,6 +59,7 @@ export MY_ZK=$(aws kafka describe-cluster --cluster-arn $CLUSTER_ARN | jq -r '.C
 export PATH=$PATH:/home/ec2-user/kafka/bin
 ```
 
+# Topic management
 ## 9. Create topic
 ```
 kafka-topics.sh \
@@ -95,7 +98,8 @@ kafka-console-consumer.sh --bootstrap-server $MY_BROKERS --topic ExampleTopic10 
 kafka-topics.sh --zookeeper $MY_ZK --delete --topic ExampleTopic10
 ```
 
-## 14. Partition Reassignment
+# Partition Reassignment
+## 14. Reassign partitions
 ``` 
 # Create a file topics-to-move.json with following contents
 # { "topics": [ { "topic" : "ExampleTopic10"}], "version":1}
@@ -114,7 +118,7 @@ kafka-reassign-partitions.sh --zookeeper $MY_ZK \
 --reassignment-json-file expand-cluster-reassignment.json \
 --verify
 ```
-
+# Monitoring - Prometheus
 ## 15. Run Prometheus in a Docker container
 ```
 sudo docker run -d -p 9090:9090 \
