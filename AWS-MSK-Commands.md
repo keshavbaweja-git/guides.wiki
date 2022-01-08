@@ -211,6 +211,8 @@ keytool -import \
 -alias msk-client \
 -storepass password \
 -keypass password
+
+keytool -list -v -keystore kafka.client.keystore.jks
 ```
 
 ## 23. Create Kafka client properties file
