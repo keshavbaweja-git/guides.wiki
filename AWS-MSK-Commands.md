@@ -29,7 +29,7 @@ mv jq-linux64 /home/ec2-user/bin/jq
 ## 4. Export Amazon MSK Cluster ARN
 ```
 # List Cluster ARN and name
-aws kafka list-clusters | jq "[.ClusterInfoList[] | {ClusterArn, ClusterName}]"
+aws kafka list-clusters | jq '[.ClusterInfoList[] | {ClusterArn, ClusterName}]'
 
 # Export Cluster ARN
 export CLUSTER_ARN=$(aws kafka list-clusters | jq -r '.ClusterInfoList[] | select(.ClusterName == "MSKWorkshopCluster") | .ClusterArn')
@@ -37,19 +37,19 @@ export CLUSTER_ARN=$(aws kafka list-clusters | jq -r '.ClusterInfoList[] | selec
 
 ## 5. View Amazon MSK Cluster Information
 ```
-aws kafka describe-cluster --cluster-arn $CLUSTER_ARN | jq "."
+aws kafka describe-cluster --cluster-arn $CLUSTER_ARN | jq '.'
 ```
 
 ## 6. Export Kafka brokers
 ```
-export MY_BROKERS=$(aws kafka  get-bootstrap-brokers --cluster-arn $CLUSTER_ARN | jq -r ".BootstrapBrokerString")
+export MY_BROKERS=$(aws kafka  get-bootstrap-brokers --cluster-arn $CLUSTER_ARN | jq -r '.BootstrapBrokerString')
 
-export MY_BROKERS_TLS=$(aws kafka  get-bootstrap-brokers --cluster-arn $CLUSTER_ARN | jq -r ".BootstrapBrokerStringTls")
+export MY_BROKERS_TLS=$(aws kafka  get-bootstrap-brokers --cluster-arn $CLUSTER_ARN | jq -r '.BootstrapBrokerStringTls')
 ```
 
 ## 7. Export Zookeeper servers
 ```
-export MY_ZK=$(aws kafka describe-cluster --cluster-arn $CLUSTER_ARN | jq -r ".ClusterInfo.ZookeeperConnectString")
+export MY_ZK=$(aws kafka describe-cluster --cluster-arn $CLUSTER_ARN | jq -r '.ClusterInfo.ZookeeperConnectString')
 ```
 
 ## 8. Add Kafka binaries to PATH
