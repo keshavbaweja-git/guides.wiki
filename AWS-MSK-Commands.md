@@ -195,12 +195,12 @@ export CERTIFICATE_ARN=<certificate-arn>
 aws acm-pca get-certificate \
 --certificate-authority-arn $CA_ARN \
 --certificate-arn $CERTIFICATE_ARN \
-| jq -r '.Certificate'
+| jq -r '.Certificate' > signed-certificate-from-acm
 
 aws acm-pca get-certificate \
 --certificate-authority-arn $CA_ARN \
 --certificate-arn $CERTIFICATE_ARN \
-| jq -r '.CertificateChain'
+| jq -r '.CertificateChain' >> signed-certificate-from-acm
 ```
 
 ## 22. Import signed client certificate
