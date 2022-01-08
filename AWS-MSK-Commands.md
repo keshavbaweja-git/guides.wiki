@@ -190,7 +190,7 @@ aws acm-pca issue-certificate \
 export CERTIFICATE_ARN=<certificate-arn>
 ```
 
-## 21. Get Certificate
+## 21. Get client certificate
 ```
 aws acm-pca get-certificate \
 --certificate-authority-arn $CA_ARN \
@@ -203,7 +203,7 @@ aws acm-pca get-certificate \
 | jq -r '.CertificateChain' >> signed-certificate-from-acm
 ```
 
-## 22. Import signed client certificate
+## 22. Import client certificate
 ```
 keytool -import \
 -keystore kafka.client.keystore.jks \
@@ -224,7 +224,7 @@ ssl.key.password=password
 EOF
 ```
 
-## 24. Start console producer with TLS
+## 24. Start Kafka console producer with TLS
 ```
 kafka-console-producer.sh \
 --broker-list $MY_BROKERS_TLS \
@@ -232,7 +232,7 @@ kafka-console-producer.sh \
 --producer.config /tmp/tls/client.properties
 ```
 
-## 25. Start console consumer with TLS
+## 25. Start Kafka console consumer with TLS
 ```
 kafka-console-consumer.sh \
 --bootstrap-server $MY_BROKERS_TLS \
