@@ -177,6 +177,8 @@ client-cert-sign-request
 
 ## 20. Issue client certificate
 ```
+aws acm-pca list-certificate-authorities
+
 export CA_ARN=<private-ca-arn>
 
 aws acm-pca issue-certificate \
