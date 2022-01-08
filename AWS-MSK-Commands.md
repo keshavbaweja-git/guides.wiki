@@ -165,6 +165,14 @@ keytool -certreq \
 -alias msk-client \
 -storepass password \
 -keypass password
+
+sed -i \
+'s/-----BEGIN NEW CERTIFICATE REQUEST-----/-----BEGIN CERTIFICATE REQUEST-----/' \
+client-cert-sign-request
+
+sed -i \
+'s/-----END NEW CERTIFICATE REQUEST-----/-----END CERTIFICATE REQUEST-----/' \
+client-cert-sign-request
 ```
 
 ## 20. Issue client certificate
