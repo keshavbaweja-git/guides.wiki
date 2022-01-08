@@ -243,28 +243,14 @@ kafka-console-consumer.sh \
 --consumer.config /tmp/tls/client.properties
 ```
 
-
-
-
-
-
-
-## Setup topic authorization
+## 26. Setup topic authorization
 ```
 kafka-acls.sh \
 --authorizer-properties \
 zookeeper.connect=$MY_ZK \
 --add \
---allow-principal $dn \
+--allow-principal User:CN=msk-client \
 --operation Read \
---group=* \
---topic ExampleTopic10
-
-kafka-acls.sh \
---authorizer-properties \
-zookeeper.connect=$MY_ZK \
---add \
---allow-principal $dn \
 --operation Write \
 --topic ExampleTopic10
 
@@ -272,6 +258,5 @@ kafka-acls.sh \
 --authorizer-properties \
 zookeeper.connect=$MY_ZK \
 --list \
-
 ```
 
