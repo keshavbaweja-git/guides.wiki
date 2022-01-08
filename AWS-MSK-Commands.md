@@ -9,26 +9,19 @@ aws --version
 sudo pip uninstall awscli
 ```
 
-## 3. Install AWS CLI v2
+## 3. Add AWS CLI v2 to PATH
 ```
-cd /tmp
-curl "https://awscli.amazonaws.com/awscli-exe-linux-x86_64.zip" -o "awscliv2.zip"
-unzip awscliv2.zip
-sudo ./aws/install
 export PATH=$PATH:/usr/local/aws-cli/v2/current/bin
 ```
 
-## Install jq
+## 4. Add Kafka binaries to PATH
 ```
-cd /tmp
-wget https://github.com/stedolan/jq/releases/download/jq-1.6/jq-linux64
-chmod +x jq-linux64
-mkdir /home/ec2-user/bin
-mv jq-linux64 /home/ec2-user/bin/jq
+export PATH=$PATH:/home/ec2-user/kafka/bin
 ```
 
+
 # Cluster environment variables
-## 4. Export Amazon MSK Cluster ARN
+## 5. Export Amazon MSK Cluster ARN
 ```
 # List Cluster ARN and name
 aws kafka list-clusters | jq '[.ClusterInfoList[] | {ClusterArn, ClusterName}]'
@@ -37,26 +30,21 @@ aws kafka list-clusters | jq '[.ClusterInfoList[] | {ClusterArn, ClusterName}]'
 export CLUSTER_ARN=$(aws kafka list-clusters | jq -r '.ClusterInfoList[] | select(.ClusterName == "MSKWorkshopCluster") | .ClusterArn')
 ```
 
-## 5. View Amazon MSK Cluster Information
+## 6. View Amazon MSK Cluster Information
 ```
 aws kafka describe-cluster --cluster-arn $CLUSTER_ARN | jq '.'
 ```
 
-## 6. Export Kafka brokers
+## 7. Export Kafka brokers
 ```
 export MY_BROKERS=$(aws kafka  get-bootstrap-brokers --cluster-arn $CLUSTER_ARN | jq -r '.BootstrapBrokerString')
 
 export MY_BROKERS_TLS=$(aws kafka  get-bootstrap-brokers --cluster-arn $CLUSTER_ARN | jq -r '.BootstrapBrokerStringTls')
 ```
 
-## 7. Export Zookeeper servers
+## 8. Export Zookeeper servers
 ```
 export MY_ZK=$(aws kafka describe-cluster --cluster-arn $CLUSTER_ARN | jq -r '.ClusterInfo.ZookeeperConnectString')
-```
-
-## 8. Add Kafka binaries to PATH
-```
-export PATH=$PATH:/home/ec2-user/kafka/bin
 ```
 
 # Topic management
@@ -258,5 +246,24 @@ kafka-acls.sh \
 --authorizer-properties \
 zookeeper.connect=$MY_ZK \
 --list \
+```
+
+# Appendix
+## Install AWS CLI v2
+```
+cd /tmp
+curl "https://awscli.amazonaws.com/awscli-exe-linux-x86_64.zip" -o "awscliv2.zip"
+unzip awscliv2.zip
+sudo ./aws/install
+export PATH=$PATH:/usr/local/aws-cli/v2/current/bin
+```
+
+## Install jq
+```
+cd /tmp
+wget https://github.com/stedolan/jq/releases/download/jq-1.6/jq-linux64
+chmod +x jq-linux64
+mkdir /home/ec2-user/bin
+mv jq-linux64 /home/ec2-user/bin/jq
 ```
 
