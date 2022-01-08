@@ -231,6 +231,7 @@ kafka-console-consumer.sh \
 --consumer.config /tmp/tls/client.properties
 ```
 
+# Topic Authorization
 ## 26. Setup topic authorization
 ```
 kafka-acls.sh \
