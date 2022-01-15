@@ -14,6 +14,21 @@
 - aws-node - A DaemonSet that deploy one pod to each node in the cluster. These pods run Amazon VPC CNI controller. This workload is not deployed to Fargate nodes as Fargate nodes already have it.
 - kube-proxy - A DaemonSet, enable networking communication among pods.
 
+## AutoScaling
+### Cluster Autoscaler 
+Cluster Autoscaler automatically adjusts the number of nodes in your cluster when pods fail or are rescheduled onto other nodes. The Cluster Autoscaler is typically installed as a Deployment in your cluster. It uses leader election to ensure high availability, but scaling is done by only one replica at a time.
+
+Kubernetes Cluster Autoscaler is a core component of the Kubernetes control plane that makes scheduling and scaling decisions.  Cluster Autoscaler on AWS is an implementation of Kubernetes Cluster Autoscaler that communicates with AWS services like Amazon EC2. 
+
+Node group is an abstraction for a group of nodes used in Cluster Autoscaler and Cluster API. Nodes in a node group share several common properties like labels and taints. They can consists of nodes in more than one AZ or different instance types.
+
+Amazon EC2 Auto Scaling groups are configured to launch instances that automatically join their Kubernetes cluster. They also apply labels and taints to their corresponding node resource in the Kubernetes API.
+
+Managed node groups are managed using Amazon EC2 Auto Scaling groups, and are compatible with the Cluster Autoscaler.
+
+### Karpenter
+Karpenter works in tandem with the Kubernetes scheduler by observing incoming pods over the lifetime of the cluster. It launches or terminates nodes to maximize application availability and cluster utilization. When there is enough capacity in the cluster, the Kubernetes scheduler will place incoming pods as usual. When pods are launched that cannot be scheduled using the existing capacity of the cluster, Karpenter bypasses the Kubernetes scheduler and works directly with your provider’s compute service, (for example, Amazon EC2), to launch the minimal compute resources needed to fit those pods and binds the pods to the nodes provisioned. As pods are removed or rescheduled to other nodes, Karpenter looks for opportunities to terminate under-utilized nodes. Running fewer, larger nodes in your cluster reduces overhead from daemonsets and Kubernetes system components and provides more opportunities for efficient bin-packing.
+
 ### Vertical Pod Autoscaler
 Vertical Pod Autoscaler (VPA) frees the users from necessity of setting up-to-date resource limits and requests for the containers in their pods. When configured, it will set the requests automatically based on usage and thus allow proper scheduling onto nodes so that appropriate resource amount is available for each pod. It will also maintain ratios between limits and requests that were specified in initial containers configuration.
 
