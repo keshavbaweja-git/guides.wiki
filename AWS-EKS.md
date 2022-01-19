@@ -45,20 +45,38 @@ in the Kubernetes documentation.
 ## Networking
 - VPCs and subnets must be tagged appropriately, so that Kubernetes knows that it can use them for deploying resources, such as load balancers.
 - The nodes and control plane must be able to communicate over all ports through appropriately tagged security groups.
+- Private subnets must have access to required AWS services, like ECR to pull container images.
+- Public subnets must be configured to auto-assign IPv4 or IPV6 addresses
 - You can implement a network segmentation and tenant isolation network policy. Network policies are similar to AWS security groups in that you can create network ingress and egress rules. Instead of assigning instances to a security group, you assign network policies to pods using pod selectors and labels. For more information, see Installing Calico on Amazon EKS.
+
+- EKS control plane is deployed in a EKS managed VPC. EKS creates and manages ENIs in customer VPC that allow data plane components and workloads deployed on EC2 or Fargate to communicate with control plane.
+
+- Each worker node is assigned a private IP address from the CIDR range of the subnet it is deployed in. Multiple ENIs can be associated with a worker node and each ENI can have multiple IP addresses associated with it. `aws-node` in the AWS implementation of CNI and provides native VPC routing for pods. `aws-node` is deployed on each worker node.
+
+- By default, the source IPv4 address of each pod that communicates with resources outside of the VPC is translated through network address translation (NAT) to the primary IP address of the primary network interface attached to the node. You can change this behavior to instead have a NAT device in a private subnet translate each pod's IPv4 address to the NAT device's IPv4 address.
+
 - Fargate pods are deployed to private subnets only. Each pod is assigned a private IPv4 (and optionally, an IPv6) address from the CIDR block assigned to the subnet. Fargate does not support all pod networking options. 
+
 - Amazon EKS recommends running a cluster in a VPC with public and private subnets so that Kubernetes can create public load balancers in the public subnets that load balance traffic to pods running on nodes that are in private subnets. You can run a cluster in a VPC with only private or only public subnets, depending on your networking and security requirements.
+
 - When you create an Amazon EKS cluster, you specify the VPC subnets where Amazon EKS can place Elastic network interfaces. Amazon EKS requires subnets in at least two Availability Zone, and creates up to four network interfaces across these subnets to facilitate control plane communication to your nodes. The Amazon EKS created cluster security group and any additional security groups that you specify when you create your cluster are applied to these network interfaces. 
+
 - Make sure that the subnets that you specify during cluster creation have enough available IP addresses for the Amazon EKS created network interfaces. If you're going to deploy a cluster that uses the IPv4 family, we recommend creating small (/28), dedicated subnets for Amazon EKS created network interfaces, and only specifying these subnets as part of cluster creation. Other resources, such as nodes and load balancers, should be launched in separate subnets from the subnets specified during cluster creation.
+
 - If your Amazon VPC is running out of IPv4 addresses, you can associate a secondary CIDR to an existing VPC. With the new associated CIDR, you can create subnets using a subset of the newly associated CIDR. After creating the new subnet or subnets, you can create additional node groups, either managed or self-managed, that use the newly associated CIDR and subnets.
+
 - Cluster Security Group - Amazon EKS clusters, starting with Kubernetes version 1.14 and platform version eks.3, create a cluster security group when they are created. This also happens when a cluster of an earlier version is upgraded to this Kubernetes version and platform version. A cluster security group is designed to allow all traffic from the control plane and managed node groups to flow freely between each other. By assigning the cluster security group to the elastic network interfaces created by Amazon EKS that allow the control plane to communicate with the managed node group instances, you don't need to configure complex security group rules to allow this communication. Any instance or network interface that is assigned this security group can freely communicate with other resources with this security group.
 
 ### CNI
 - Amazon EKS supports native VPC networking with the Amazon VPC Container Network Interface (CNI) plugin for Kubernetes. This plugin assigns a private IPv4 or IPv6 address from your VPC to each pod. The plugin is an open-source project that is maintained on GitHub. The Amazon VPC CNI plugin is fully supported for use on Amazon EKS and self-managed Kubernetes clusters on AWS.
 - Kubernetes can use the Container Networking Interface (CNI) for configurable networking setups. The Amazon VPC CNI plugin might not meet requirements for all use cases. Amazon EKS maintains a network of partners that offer alternative CNI solutions with commercial support options. 
+
 - When you create an Amazon EKS node, it has one network interface. All Amazon EC2 instance types support more than one network interface. The network interface attached to the instance when the instance is created is called the primary network interface. Any additional network interface attached to the instance is called a secondary network interface. Each network interface can be assigned multiple private IP addresses. One of the private IP addresses is the primary IP address, whereas all other addresses assigned to the network interface are secondary IP addresses.
+
 - [How many network interfaces and private IP addresses are supported for each network interface](https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/using-eni.html#AvailableIpPerENI). For example, an m5.large instance type supports three network interfaces and ten private IP addresses for each network interface. 
+
 - The Amazon VPC Container Network Interface (CNI) plugin for Kubernetes is deployed with each of your Amazon EC2 nodes in a Daemonset with the name aws-node. The plugin consists of two primary components - L-IPAM daemon, CNI plugin
+
 - L-IPAM daemon – Responsible for creating network interfaces and attaching the network interfaces to Amazon EC2 instances, assigning secondary IP addresses to network interfaces, and maintaining a warm pool of IP addresses on each node for assignment to Kubernetes pods when they are scheduled. When the number of pods running on the node exceeds the number of addresses that can be assigned to a single network interface, the plugin starts allocating a new network interface, as long as the maximum number of network interfaces for the instance aren't already attached. There are configuration variables that allow you to change the default value for when the plugin creates new network interfaces. See see [WARM_ENI_TARGET, WARM_IP_TARGET and MINIMUM_IP_TARGET](https://github.com/aws/amazon-vpc-cni-k8s/blob/master/docs/eni-and-ip-target.md)
 
 - How many pods can be deployed to a node?
@@ -71,7 +89,16 @@ Using this formula, an m5.large instance type can support a maximum of 29 pods. 
 
 - CNI plugin – Responsible for wiring the host network (for example, configuring the network interfaces and virtual Ethernet pairs) and adding the correct network interface to the pod namespace.
 
-- Amazon VPC CNI plugin requires IAM permissions. Creates and is configured to use a service account named aws-node when it's deployed. The service account is bound to a Kubernetes `clusterrole` named aws-node, which is assigned the required Kubernetes permissions.
+- Amazon VPC CNI plugin requires IAM permissions. Creates and is configured to use a service account named aws-node when it's deployed. The service account is bound to a Kubernetes `clusterrole` named aws-node, which is assigned the required Kubernetes permissions. 
+
+- Use eksctl CLI to create a k8s serviceaccount, IAM role with `AmazonEKS_CNI_Policy` and annotate the serviceaccount with the created IAM role. aws-node DS is then patched to use this serviceaccount. Once this has been done, `AmazonEKS_CNI_Policy` can be removed from worker node Instance role.
 
 ### Increase available IP addresses
-- You can configure version 1.9.0 or later of the Amazon VPC CNI add-on to assign /28 IPv4 address prefixes. Without enabling this capability, the add-on must make more Amazon EC2 API calls to configure the network interfaces and IP addresses necessary for pod connectivity. The frequency of these API calls combined with a high number of network interfaces in each VPC can lead to longer pod and instance launch times as clusters grow to larger sizes. This results in scaling delays to meet the demand of large and spiky workloads, and adds cost and management overhead because you need to provision additional clusters and VPCs to meet scaling requirements. 
+- You can configure version 1.9.0 or later of the Amazon VPC CNI add-on to assign /28 IPv4 address prefixes. Without enabling this capability, the add-on must make more Amazon EC2 API calls to configure the network interfaces and IP addresses necessary for pod connectivity. The frequency of these API calls combined with a high number of network interfaces in each VPC can lead to longer pod and instance launch times as clusters grow to larger sizes. This results in scaling delays to meet the demand of large and spiky workloads, and adds cost and management overhead because you need to provision additional clusters and VPCs to meet scaling requirements.
+
+### External SNAT
+- Communication within a VPC (such as pod to pod) is direct between private IP addresses and requires no source network address translation (SNAT). When IP traffic is destined for an IPv4 address outside of the VPC, the Amazon VPC CNI plugin for Kubernetes translates the private IP address of each pod to the primary private IP address assigned to the primary elastic network interface of the Amazon EC2 node that the pod is running on, by default. 
+
+- SNAT Enables pods to communicate bi-directionally with the internet. The node must be in a public subnet and have a public or Elastic IP address assigned to the primary private IP address of its primary network interface. The traffic is translated to and from the public or Elastic IP address and routed to and from the internet by an internet gateway. SNAT is necessary because the internet gateway can only translate between the primary private and public or Elastic IP address assigned to the primary network interface of the Amazon EC2 instance node that pods are running on.
+
+- If your Pods with private IP address need to communicate with other private IP address spaces (for example, Direct Connect, VPC Peering or Transit VPC), then you need to enable external SNAT, i.e. disable SNAT in the CNI:
