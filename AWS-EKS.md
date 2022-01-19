@@ -101,4 +101,9 @@ Using this formula, an m5.large instance type can support a maximum of 29 pods. 
 
 - SNAT Enables pods to communicate bi-directionally with the internet. The node must be in a public subnet and have a public or Elastic IP address assigned to the primary private IP address of its primary network interface. The traffic is translated to and from the public or Elastic IP address and routed to and from the internet by an internet gateway. SNAT is necessary because the internet gateway can only translate between the primary private and public or Elastic IP address assigned to the primary network interface of the Amazon EC2 instance node that pods are running on.
 
-- If your Pods with private IP address need to communicate with other private IP address spaces (for example, Direct Connect, VPC Peering or Transit VPC), then you need to enable external SNAT, i.e. disable SNAT in the CNI:
+- If your Pods with private IP address need to communicate with other private IP address spaces (for example, Direct Connect, VPC Peering or Transit VPC), then you need to enable external SNAT, i.e. disable SNAT in the CNI
+
+### IAM authentication
+- Securely authenticate users via well-known IAM methods
+- Map users and roles to users within the cluster
+- Centrally manage Kubernetes RBAC along with IAM permissions
