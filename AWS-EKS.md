@@ -107,3 +107,36 @@ Using this formula, an m5.large instance type can support a maximum of 29 pods. 
 - Securely authenticate users via well-known IAM methods
 - Map users and roles to users within the cluster
 - Centrally manage Kubernetes RBAC along with IAM permissions
+
+### Calico
+- Kubernetes network policies are implemented by network plugins rather than Kubernetes itself. Simply creating a network policy resource without a network plugin to implement it, will have no effect on network traffic.
+
+- The Calico plugin implements the full set of Kubernetes network policy features. In addition, Calico supports Calico network policies, providing additional features and capabilities beyond Kubernetes network policies. Kubernetes and Calico network policies work together seamlessly, so you can choose whichever is right for you, and mix and match as desired.
+
+- How Kubernetes assigns IP address to pods is determined by the IPAM (IP Address Management) plugin being used. The AWS IPAM plugin dynamically allocates small blocks of IP addresses to nodes as required, using IP addresses from the underlying VPC (Virtual Private Cloud). The AWS IPAM plugin is used in conjunction with the Amazon VPC CNI plugin to provide VPC native pod networking.
+
+- The CNI (Container Network Interface) plugin being used by Kubernetes determines the details of exactly how pods are connected to the underlying network.
+
+- The AWS Amazon VPC CNI and IPAM plugins provide pods with IP addresses from the underlying VPC (Virtual Private Cloud) to provide a VPC-Native pod network. The AWS VPC is used to route pod traffic between nodes, and understands which pod IP address are located on which nodes. This avoids the need for an overlay, and typically has good network performance characteristics.
+
+- In addition, pod IPs are understood by the broader AWS network, so for example, VMs outside of the cluster can connect directly to any pod without going via a Kubernetes service if desired.
+
+- No overlay - Operating without using an overlay provides the highest performance network. The packets that leave your pods are the packets that go on the wire. For completeness, in contrast, with an overlay network, packets between pods on different nodes are encapsulated using a protocol such as VXLAN or IPIP, wrapping each original packet in an outer packet that uses node IPs, and hiding the pod IPs of the inner packet. This can be done very efficiently by the Linux kernel, but it still represents a small overhead, which you might want to avoid if running particularly network intensive workloads.
+
+Calico stores the operational and configuration state of your cluster in a central datastore. If the datastore is unavailable, your Calico network continues operating, but cannot be updated (no new pods can be networked, no policy changes can be applied, etc.). Calico has two datastore drivers you can choose from
+- etcd - for direct connection to an etcd cluster
+- Kubernetes - for connection to a Kubernetes API server
+
+The advantages of using Kubernetes as the datastore are:
+- It doesn’t require an extra datastore, so is simpler to install and manage
+- You can use Kubernetes RBAC to control access to Calico resources
+- You can use Kubernetes audit logging to generate audit logs of changes to Calico resources
+
+For completeness, the advantages of using etcd as the datastore are:
+- Allows you to run Calico on non-Kubernetes platforms (e.g. OpenStack)
+- Allows separation of concerns between Kubernetes and Calico resources, for example allowing you to scale the datastores independently
+- Allows you to run a Calico cluster that contains more than just a single Kubernetes cluster, for example, bare metal servers with Calico host protection inter networking with a Kubernetes cluster or multiple Kubernetes clusters.
+
+
+
+
