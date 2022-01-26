@@ -10,8 +10,6 @@ After you create the cluster, you can increase the storage volume per broker but
 
 By default, MSK encrypts data as it transits between brokers within a cluster. 
 
-Storage scaling has a cool-down period of at least six hours between events. Even though the operation makes additional storage available right away, the service performs optimizations on your cluster that can take up to 24 hours or more. The duration of these optimizations is proportional to your storage size.
-
 Recommended Storage Utilization Target is between 50% and 60%.
 Maximum storage capacity per broker : 16 TiB
 

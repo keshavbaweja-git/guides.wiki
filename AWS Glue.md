@@ -54,26 +54,27 @@ Manage dependencies between ETL jobs using job completion triggers
 
 
 ## Job sizing
-1 DPU: 4 vCPU + 16 GB RAM
-1 DPU: 2 executors
-1 executor: 4 tasks
+- 1 DPU: 4 vCPU + 16 GB RAM
+- 1 DPU: 2 executors (Standard Worker)
+- 1 DPU: 1 executor (G.1X, G.2X)
+- 1 DPU: 8 tasks
 
 ### For formats like gzip that can't be split
-No. of input partitions = no. of files
+- No. of input partitions = no. of files
 
 ### For formats that can be split
-Input split size for semi-structured formats like csv, json : 64 MB
-Input split size for structured formats like parquet, orc: 128 MB
-No. of input partitions = (Total file size) / Input split size
+- Input split size for semi-structured formats like csv, json : 64 MB
+- Input split size for structured formats like parquet, orc: 128 MB
+- No. of input partitions = (Total file size) / Input split size
 
 ### After no. of partitions are known
-No. of tasks = No. of input partitions
-No. of executors = (No. of tasks) / 4
-No. of DPUs = (No. of executors + 1(driver)) / 2  
+- No. of tasks = No. of input partitions
+- No. of executors = (No. of tasks) / 4
+- No. of DPUs = (No. of executors + 1(driver)) / 2  
 
 ### Max. no. of DPUs
-G.1X nodes is 299
-G.2X nodes is 149
+- G.1X nodes is 299
+- G.2X nodes is 149
 
 ### File grouping
 When no. input partitions is high, above formulae can result in very large DPUs requirements, higher that max. allowed. 
@@ -81,6 +82,13 @@ When no. input partitions is high, above formulae can result in very large DPUs 
 For these scenarios, Glue provides following options
 groupFiles: inPartition, acrossPartition
 groupSize: no. of bytes 
+
+### Glue Worker types
+|Worker type|# DPUs|# Executors|vCPU|RAM|EBS|
+|-|-|-|-|-|-|
+|Standard|1|2|4|16 GB|50 GB|
+|G.1X|1|1|4|16 GB|64 GB|
+|G.2X|2|1|8|32 GB|128 GB|
 
 
 
