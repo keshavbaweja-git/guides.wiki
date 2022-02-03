@@ -260,4 +260,6 @@ k get nodes -o json | jq -r '[.items[] | {name: .metadata.name}] | .[].name'
 k get nodes -o jsonpath='{.items[*].metadata.name}' | tr  " " "\n"
 
 k get pods -o=custom-columns=NAME:.metadata.name,NODE:.spec.nodeName
+
+k get pods -o json | jq '.items[] | [{name: .metadata.name, images: [.spec.containers[].image]}]'
 ```
