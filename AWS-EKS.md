@@ -138,5 +138,9 @@ For completeness, the advantages of using etcd as the datastore are:
 - Allows you to run a Calico cluster that contains more than just a single Kubernetes cluster, for example, bare metal servers with Calico host protection inter networking with a Kubernetes cluster or multiple Kubernetes clusters.
 
 
+### Why Amazon VPC CNI plugin
+- Custom networking where in pods can be scheduled in different subnets(with different CIDR ranges) than the ones that were used in cluster creation required Amazon VPC CNI plugin
+- Amazon EKS only officially supports Amazon VPC CNI plugin. Amazon EKS runs upstream K8s and is certified K8s conformant, so alternate CNI plugins like Calico, Cilium, Weave Net can be used with EKS. However Amazon recommends to have enterprise support available for these products from respective vendors.
+
 
 
