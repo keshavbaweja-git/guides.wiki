@@ -48,7 +48,8 @@ curl -H "X-aws-ec2-metadata-token: $TOKEN"  http://169.254.169.254/latest/meta-d
 
 ### ELB
 ```
-aws elbv2 describe-load-balancers | jq '[.LoadBalancers[] | {LoadBalancerName, State: .State.Code, DNSName}]'
+aws elbv2 describe-load-balancers \
+| jq '[.LoadBalancers[] | {LoadBalancerName, State: .State.Code, DNSName}]'
 ```
 
 ### STS
