@@ -139,8 +139,9 @@ For completeness, the advantages of using etcd as the datastore are:
 
 
 ### Why Amazon VPC CNI plugin
-- Custom networking where in pods can be scheduled in different subnets(with different CIDR ranges) than the ones that were used in cluster creation required Amazon VPC CNI plugin
-- Amazon EKS only officially supports Amazon VPC CNI plugin. Amazon EKS runs upstream K8s and is certified K8s conformant, so alternate CNI plugins like Calico, Cilium, Weave Net can be used with EKS. However Amazon recommends to have enterprise support available for these products from respective vendors.
-
+1. Supports custom networking where in pods can be scheduled in different subnets(with different CIDR ranges) than the ones that were used in cluster creation.
+2. Amazon EKS only officially supports Amazon VPC CNI plugin. Amazon EKS runs upstream K8s and is certified K8s conformant, so alternate CNI plugins like Calico, Cilium, Weave Net can be used with EKS. However Amazon recommends to have enterprise support available for these products from respective vendors.
+3. No performance overhead associated with an overlay network, where in there is a performance cost associated with wrapping/unwrapping of original IP packet from the pod.
+4. Implements simple networking model, where in pods are assigned IP addresses from a flat IP address space of VPC. This makes it easier to troubleshoot issues. 
 
 
