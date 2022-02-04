@@ -144,4 +144,12 @@ For completeness, the advantages of using etcd as the datastore are:
 3. No performance overhead associated with an overlay network, where in there is a performance cost associated with wrapping/unwrapping of original IP packet from the pod.
 4. Implements simple networking model, where in pods are assigned IP addresses from a flat IP address space of VPC. This makes it easier to troubleshoot issues. 
 
-
+### Why AWS Load Balancer Controller
+1. Ingress groups annotation allows multiple ingress resources to be grouped together. The controller merges ingress rules from all ingresses within an ingress group and supports them with a single ALB. Consideration - all users of ingress groups must be within the same trust boundary, there is a risk that an ingress rule may be overwritten by a new rule in the same ingress group.
+2. SSL Redirect - every HTTP listener is configured with a default action which redirects to HTTPS port, other rules are ignored.
+3. Target type of `ip` where traffic is routed directly to pods allows stick sessions on the ALB.
+4. Build sophisticated routing rules using `actions` and `conditions` annotations. E.g. use actions to route incoming request across tow services. Use conditions to specify routing conditions bases of http header, request method, query string, source ip in addition to host and path based routing available in Ingress spec.
+5. Access control - `alb.ingress.kubernetes.io/inbound-cidrs`
+6. Authentication - ALB provisioned can be integrated with OIDC or Cognito.
+7. SSL Certificate - `alb.ingress.kubernetes.io/certificate-arn`, if certificate arn has not been specified, it will be discovered based on 
+`spec.tls.hosts` or `rules.host`
