@@ -9,6 +9,8 @@ aws eks describe-nodegroup --nodegroup-name <nodegroup-name> --cluster-name <clu
 ### EC2
 ```
 aws ec2 describe-vpcs
+aws ec2 describe-vpcs | jq '.Vpcs[].Tags[]? | select (.Key == "Name") | .Value'  | jq -s
+
 aws ec2 describe-subnets
 
 aws ec2 describe-subnets \
