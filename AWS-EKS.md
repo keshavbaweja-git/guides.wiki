@@ -144,6 +144,18 @@ For completeness, the advantages of using etcd as the datastore are:
 3. No performance overhead associated with an overlay network, where in there is a performance cost associated with wrapping/unwrapping of original IP packet from the pod.
 4. Implements simple networking model, where in pods are assigned IP addresses from a flat IP address space of VPC. This makes it easier to troubleshoot issues. 
 
+### Networking best practices
+1. If you have pods deployed in private subnets, consider deploying NAT Gateway in each AZ for a zone independent architecture.
+2. Size the subnets you will use for pod networking for future growth. /16 network has 65534 usable IP addresses, which are divided into eight subnets (3 AZS) (1 public + 1 private / AZ) (Two reserved) with 8190 addresses,
+3. CNI metrics helper is a tool that you can use to scrape network interface and IP address information, aggregate metrics at the cluster level, and publish the metrics to Amazon CloudWatch. Metrics reported - no. network interfaces supported, allocated, no. of IP addresses avaiblable, allocated. Track and troubleshoot issues.
+4. If pods with private IP addresses need to communicate with other private IP address spaces (S2S VPN, Direct Connect, VPC Peering, Transit Gateway) then you need to enable external SNAT.
+5. When CNI custom networking is enabled, worker nodes primary network interface is not used for pod placement. You will need to create an ENIconfig custom resource for each subnet you want to use for Pod networking. - The securityGroups field should have the ID of the security group attached to the worker nodes. The name field should be the name of the Availability Zone in your VPC.
+6. CoreDNS fulfills name resolution and service discovery functions in Kubernetes. It is installed by default on EKS clusters. For interoperability, the Kubernetes Service for CoreDNS is still named kube-dns. CoreDNS Pods run as part of a Deployment in kube-system namespace, and in EKS, by default, it runs two replicas with declared requests and limits. DNS queries are sent to the kube-dns Service that runs in the kube-system Namespace.
+7. Monitor CoreDNS metrics - latency, error, memory consumption which are exported in Prometheus format. 
+8. You can improve the Cluster DNS performance by running NodeLocal DNSCache. This feature runs a DNS caching agent on cluster nodes as a DaemonSet. All the pods use the DNS caching agent running on the node for name resolution instead of using kube-dns Service. 
+9. Another method of improving Cluster DNS performance is by automatically horizontally scaling the CoreDNS Deployment based on the number of nodes and CPU cores in the cluster. Horizontal cluster-proportional-autoscaler is a container that resizes the number of replicas of a Deployment based on the size of the schedulable data-plane. 
+
+
 ### Why AWS Load Balancer Controller
 1. Ingress groups annotation allows multiple ingress resources to be grouped together. The controller merges ingress rules from all ingresses within an ingress group and supports them with a single ALB. Consideration - all users of ingress groups must be within the same trust boundary, there is a risk that an ingress rule may be overwritten by a new rule in the same ingress group.
 2. SSL Redirect - every HTTP listener is configured with a default action which redirects to HTTPS port, other rules are ignored.
