@@ -153,3 +153,27 @@ For completeness, the advantages of using etcd as the datastore are:
 6. Authentication - ALB provisioned can be integrated with OIDC or Cognito.
 7. SSL Certificate - `alb.ingress.kubernetes.io/certificate-arn`, if certificate arn has not been specified, it will be discovered based on 
 `spec.tls.hosts` or `rules.host`
+
+
+### Cluster Autoscaler best practices
+1. Keep version of Cluster Autoscaler(CA) same as version of the cluster.
+2. Enable Auto Discovery, allowing CA to automatically discover node groups to manage based on tags
+3. Each node in a node group has identical scheduling properties - labels, taints and resources.
+4. For ASGs configured with MixedInstancePolicies, selected instance types should have same shape for CPU, Memory and GPU.
+5. First instance type specified in MixedInstancePolicy is used to simulate scheduling. With different instance types it is possible to have resource wastage or pod scheduling failures.
+6. Fewer node groups with higher number of nodes are preferred.
+7. Tune scalability/performance of CA - resources allocated, scan interval, no. of node groups. CA loads entire cluster state into memory - pods, nodes and node groups. Default scan interval is 10 secs, this can be reduced to 1min and launching a node on EC2 can take 1min or more.
+8. VPA or Addon Resizer can be used to scale CA.
+9. Reducing the no. of nodes groups - use namespaces with ResourceQuotas to isolate pods, Pods should have Resource Requests and Limits specified, larger node types result in more efficient bin packing, NodeTaints and NodeSelectors should be used as an exception.
+10. For a very large no. of node groups, it is possible to set up multiple instances of CA, each configured to manage a subset of node groups. Mutliple instances of CAs don;t communicate, it is possible for multiple CAs to action a scale out event.
+11. `--expander=priority` enables your cluster to prioritize a node group / ASG, and if it is unable to scale for any reason, it will choose the next node group in the prioritized list. 
+12. To avoid deployment latency, Overprovisioning is implemented using temporary pods with negative priority, which occupy space in the cluster. When newly created pods are unschedulable and have higher priority, the temporary pods will be preempted to make room. The temporary pods then become unschedulable, triggering the Cluster Autoscaler to scale out new overprovisioned nodes.
+
+
+
+
+
+
+
+
+
