@@ -181,6 +181,11 @@ For completeness, the advantages of using etcd as the datastore are:
 11. `--expander=priority` enables your cluster to prioritize a node group / ASG, and if it is unable to scale for any reason, it will choose the next node group in the prioritized list. 
 12. To avoid deployment latency, Overprovisioning is implemented using temporary pods with negative priority, which occupy space in the cluster. When newly created pods are unschedulable and have higher priority, the temporary pods will be preempted to make room. The temporary pods then become unschedulable, triggering the Cluster Autoscaler to scale out new overprovisioned nodes.
 
+### EKS Security best practices - Runtime
+1. Consider dropping Linux capabilities before writing seccomp/AppArmor profiles.
+2. seccomp is a Linux kernel native feature to control access to system calls. `strace` - identify syscalls your application is making, `syscall2seccomp` - create a seccomp profile from strace output. Docker has a default seccomp profile
+3. AppArmor is like seccomp, in addition also restricts filesystem access of the container. It is only available on Ubuntu/Debian distributions
+4. Use 3rd party solution
 
 
 
