@@ -264,4 +264,6 @@ k get pods -o=custom-columns=NAME:.metadata.name,NODE:.spec.nodeName
 k get pods -o json | jq '.items[] | [{name: .metadata.name, images: [.spec.containers[].image]}]'
 
 k exec -ti mybusybox-578566d4df-lx4bt -- wget -O- http://mynginx.fargate1:80
+
+k create deploy mybusybox --image busybox $do -- sleep 1d | sed 's/commad/args/g' | k apply -f -
 ```
