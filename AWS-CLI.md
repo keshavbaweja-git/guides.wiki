@@ -189,3 +189,9 @@ aws ecr get-login-password --region ap-southeast-1 | sudo docker login --usernam
 aws s3 sync s3://amazon-reviews-pds/parquet/ s3://keshavkb2-amazon-revies-pds/parquet/
 aws s3 sync <source-s3-uri> <destination-s3-uri>
 ```
+
+### Misc
+```
+# List services by region
+curl -s  https://api.regional-table.region-services.aws.a2z.com/index.json |  jq '.prices[] | select (."attributes"."aws:region" == "ap-southeast-3") | .attributes."aws:serviceName"' | sort
+```
