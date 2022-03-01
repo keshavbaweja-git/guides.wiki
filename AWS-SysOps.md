@@ -57,3 +57,42 @@ Tags that are applied to S3 objects can't be tracked as cost allocation tags.
 There are three types of placement groups: cluster, partition, and spread. Cluster placement groups provide the closest physical placement of instances. Instances in the same cluster placement group have a higher throughput limit for each flow for TCP/IP traffic and are placed in the same high-bisection bandwidth segment of the network. Cluster placement groups are Single-AZ deployments only.
 
 When resiliency is most important, partition and spread placement groups provide options of Multi-AZ or Single-AZ deployments while ensuring that individual nodes run on separate racks. Partition placement groups divide the cluster into three partitions that are physically separated in the Availability Zone. Spread placement groups place each instance on its own rack inside the Availability Zone. Service quotas can be a factor in the selection of a placement group.
+
+An egress-only internet gateway is for use with IPv6 traffic only. To enable outbound-only internet communication over IPv4, use a NAT gateway instead. An egress-only internet gateway also prevents the internet from initiating an IPv6 connection with instances.
+
+A Multi AZ RDS deployment improves availability but not performance, as the primary instance specs remain the same and the standby replica does not handle any traffic.
+
+To improve performance of RDS DB instance - increase size of DB instance, create read replicas.
+
+CloudFront does not have a geolocation routing feature. You can use CloudFront to restrict content delivery through geographic blocking, but this feature does not address routing.
+
+General Purpose EBS SSD storage provides a balance of price and performance. It can burst up to 3,000 IOPS for extended periods of time.
+
+DynamoDB can function as a session store. The main benefits of DynamoDB are its ability to scale reliably to millions of concurrent users and requests while ensuring consistently low latency that is measured in single-digit milliseconds. In addition, as a fully managed service, DynamoDB has no operational overhead. The company's developers can focus on their development instead of database management.
+
+When an instance is terminated, the value of the DeleteOnTermination attribute for each attached EBS volume determines whether to preserve or delete the volume. By default, the DeleteOnTermination attribute is set to True for the root volume. By default, the DeleteOnTermination attribute is set to False for all other volume types. To preserve the root volume when an instance is terminated, change the DeleteOnTermination attribute for the root volume to False.
+
+The maximum throughput of a Site-to-Site VPN connection is 1.25 Gbps. If you need higher throughput, you could use equal cost multipath (ECMP) routing. ECMP routing is available for VPN connections that are attached to a transit gateway. With ECMP routing, you can aggregate multiple VPN connections to achieve a higher effective throughput.
+
+Amazon Cognito user pools are user directories that provide sign-up and sign-in options for web users and mobile app users. You can add MFA to Amazon Cognito user pools for secondary validation.
+
+When you launch an RDS instance with encryption enabled, logs and backups are automatically encrypted.
+
+AWS Config conformance packs are collections of AWS Config rules and remediation actions that you can deploy as a single entity in an account and a Region or across an organization in AWS Organizations.
+
+You can make a change with the EC2 ModifyVolume action without incurring any volume downtime, allowed actions - change volume type, increase volume size. CloudWatch GetMetricData action can show the IOPS and throughput of an io1 volume to help you determine if the io1 volume is a good candidate for modification to a lower-cost volume type.
+
+### STS
+By default AWS STS is a global service with endpoints hosted in us-east-1. AWS recommends to use regional AWS STS endpoints to reduce latency, built in redundancy and increase session toke validity.
+
+GetFederationToken: Returns a set of temporary security credentials for a federated user. You must call the GetFederationToken operation using the long-term security credentials of an IAM user. As a result, this call is appropriate in contexts where those credentials can be safely stored, usually in a server-based application. 
+
+### SQS
+SQS Standard Queues offer more throughput that SQS FIFO queues.
+
+A Lambda function can be triggered for every message received in a SQS queue.
+
+To delete a message from SQS queue, specify ReceiptHandle of the message and not Message Id.
+
+Messages in SQS queue are not encrypted by default, you can enable encryption
+
