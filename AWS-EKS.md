@@ -188,9 +188,9 @@ For completeness, the advantages of using etcd as the datastore are:
 4. Use 3rd party solution
 
 
+### Load balancers
+AWS allows you to terminate TLS at any of the load balancer types available. L7 load balancers are required to terminate TLS so they can read information from the request. L4 load balancers are able to perform SSL passthrough, which allows your ingress controller to terminate TLS. L7 load balancers can inform your ingress controller of whether the request originated encrypted by setting X-Forwarded-Proto whereas L4 load balancers cannot.
 
+If you are terminating TLS at the load balancer, you can use Amazon Certificate Manager (ACM) to manage your TLS certificates. If you are terminating TLS at your ingress controller, then your ingress controller is responsible for how it manages TLS certificates. If you chose to terminate TLS at your ingress controller or at an L7 load balancer, your ingress controller will be able to identify if the request arrived over an encrypted connection or not, and fully manage if you want to allow, deny, or automatically redirect cleartext traffic to an encrypted connection.
 
-
-
-
-
+L7 load balancers preserve client IP this information by appending to the `X-Forwarded-For` header. This passes the IP address of your client to your ingress controller and upstream services. L4 load balancers cannot preserve this information in the same way. Instead, the ability to do this requires some tradeoffs.
