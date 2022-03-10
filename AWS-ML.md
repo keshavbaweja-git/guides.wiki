@@ -24,3 +24,11 @@ Deep Learning Container, but at this time tested again Hugging Face NLP models
 PyTorch or TensorFlow
 
 Minimal code changes
+
+### Amazon Lex Automated Chatbot Designer 
+Extends Amazon Lex by analyzing thousands of lines of transcripts in a couple of hours to give you an automated initial bot design that includes common intents
+
+Integrated with Amazon Connect Contact Lens
+
+### Amazon Textract AnalyzeID
+API for Amazon Textract that will automatically extract relevant information from identification documents, such as driver’s licenses and passports, without the need for templates or configuration
