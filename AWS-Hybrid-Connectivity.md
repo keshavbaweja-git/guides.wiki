@@ -9,10 +9,10 @@ AWS Transit Gateway is a highly available and scalable regional service that ena
 
 # Hybrid network connection
 ## Site-to-Site VPN
-A site to site IPSec VPN enables two different sites (networks) to communicate securely over an untrusted transport like Internet. A VPN connection is established between On-Premises site and Amazon VPC.
-### AWS Managed Site-to-Site VPN
-### AWS Managed Site-to-Site VPN with Accelerated Site-to-Site VPN connections
-### Software Site-to-Site VPN
+A site to site IPSec VPN enables two different sites (networks) to communicate securely over an untrusted transport like Internet. A VPN connection is established between On-Premises site and Amazon VPC. A S2S VPN connection is comprised of two IPSec tunnels for HA.
+- AWS Managed Site-to-Site VPN
+- AWS Managed Site-to-Site VPN with Accelerated Site-to-Site VPN connections
+- Software Site-to-Site VPN
 
 ## Direct Connect Connection
 Establish a dedicated and private network connection from on-premises to AWS. A Direct Connect connection can be Dedicated or Hosted (provisioned by an AWS partner). 
