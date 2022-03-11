@@ -18,6 +18,12 @@ A managed Distributed Denial of Service (DDoS) protection service with always-on
 ### AWS WAF 
 A web application firewall that monitors and controls HTTP/HTTPS access to CloudFront, API Gateway, Application Load Balancer and AppSync GraphQL API. AWS provides managed rule groups for baseline and use case specific protection. With an AWS Shield Advanced subscription, AWS WAF is offered at no additional charge.
 
+### AWS Network Firewall
+A stateful firewall service to protect AWS VPC resources in your account from network threats. Provides active traffic flow inspection to identify and block vulnerability exploits.
+
+### Amazon Inspector
+An automated vulnerability management service that continually scans EC2 and container workloads for software vulnerabilities and unintended network exposure. (currently not available in Singapore region) 
+
 ### AWS Systems Manager
 Easily configure and manage Amazon EC2 and on-premises systems to apply OS patches, create secure system images, and configure secure operating systems.
 
