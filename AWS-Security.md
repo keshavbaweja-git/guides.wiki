@@ -9,7 +9,37 @@ Provides a detailed view of configuration of an AWS resource in your AWS account
 Records actions taken by IAM user/role or an AWS service in an AWS account. These actions could have been initiated by AWS Management Console, AWS CLI, SDKs or APIs. AWS CloudTrail enables operational and risk auditing in your account.
 
 ### Amazon SecurityHub
+Provides a centralized and consolidated view of security events from AWS accounts, services and a number of (30+) 3rd party partner products to identify high priority security issues and analyse security trends. Findings from Amazon GuardDuty, AWS Config, Amazon Macie and Amazon Inspector are integrated with SecurityHub, all these findings are normalized and presented in a consistent manner in SecurityHub. For automated security incident response, SecurityHub is integrated with Amazon EventBridge which can be used to trigger Lambda functions and Step Functions workflows.
 
 ## Infrastructure Protection
 ### AWS Shield 
-A managed Distributed Denial of Service (DDoS) protection service with always-on detection and automated mitigations to minimize application downtime and latency. Offered in two tiers, AWS Standard provides protection from common layer 3 and 4 attacks. AWS 
+A managed Distributed Denial of Service (DDoS) protection service with always-on detection and automated mitigations to minimize application downtime and latency. Offered in two tiers, Shield Standard provides protection from common layer 3 and 4 attacks. Shield Advanced provides protection for EC2, ELB, CloudFront, Global Accelerator and Route %3 against larger and sophisticated attacks, access to 24X7 response team and cost protection from scaling charges due to DDoS attacks.
+
+### AWS WAF 
+A web application firewall that monitors and controls HTTP/HTTPS access to CloudFront, API Gateway, Application Load Balancer and AppSync GraphQL API. AWS provides managed rule groups for baseline and use case specific protection. With an AWS Shield Advanced subscription, AWS WAF is offered at no additional charge.
+
+### AWS Systems Manager
+Easily configure and manage Amazon EC2 and on-premises systems to apply OS patches, create secure system images, and configure secure operating systems.
+
+## Data Protection
+### AWS Key Management Service (KMS)
+Streamlines the creation and management of secure cryptographic keys. AWS KMS is integrated with a number of AWS services for data encryption requirements, integrated with CloudTrail to log generation and use of KMS keys.
+
+### AWS CloudHSM
+A cloud-based FIPS 140-2 Level 3 validated hardware security module(HSM) that enables you to deploy PCI, FedRAMP compliant workloads. AWS CloudHSM can be configured as a custom key store in AWS KMS with customer control over key material.
+
+### AWS Secrets Manager
+Securely store, retrieve and manage sensitive information like credentials and API keys. AWS Secrets Manager has built in integration with RDS, Redshift and DocumentDB for automated rotation of database credentials and can be extended similarly for other secret types.
+
+### Amazon Macie
+A data security and privacy service that uses ML and pattern matching to discover and protect sensitive data on Amazon S3 buckets.
+
+## Incident Response
+### Amazon EventBridge
+### AWS Lambda
+### AWS Step Functions
+
+## Identity and Access Management
+### Identity and Access Management (IAM)
+### AWS Organizations
+AWS Organizations enable you to implement a multi account structure in a secure and scalable manner. AWS Organizations enables you to implement security policies and audits in a centralized manner.
