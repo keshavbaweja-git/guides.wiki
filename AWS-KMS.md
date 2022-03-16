@@ -13,6 +13,8 @@ S3 -> S3: Store encrypted object with EncryptedDataKey as metadata
 
 @enduml
 ```
+![s3-sse-kms-encrypt](https://user-images.githubusercontent.com/16498005/158563567-7a4592a5-aa35-4ebc-a0ff-92d2a018f996.png)
+
 
 ### S3 SSE KMS - Decrypt
 ```
@@ -27,3 +29,5 @@ S3 -> S3: Remove PlainTextDataKey from memory
 
 @enduml
 ```
+![s3-sse-kms-decrypt](https://user-images.githubusercontent.com/16498005/158563587-b5ae28e8-686b-4400-8f73-9aba1ef05063.png)
+
