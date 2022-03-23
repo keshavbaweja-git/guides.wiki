@@ -59,6 +59,15 @@ aws elbv2 describe-load-balancers \
 
 aws elbv2 describe-load-balancers \
 | jq '[.LoadBalancers[] | {LoadBalancerName, State: .State.Code, DNSName} | select(.State == "active")] | length'
+
+# Security groups can't be associated with NLBs
+# List source IP address of NLB for traffic it forwards to target groups
+# Reference: https://aws.amazon.com/premiumsupport/knowledge-center/elb-find-load-balancer-IP/
+aws ec2 describe-network-interfaces \
+--filters Name=description,Values="ELB net/<load-balancer-name>/<load-balancer-id>" \
+--query 'NetworkInterfaces[*].PrivateIpAddresses[*].PrivateIpAddress' \
+--output text
+
 ```
 
 ### STS
