@@ -260,3 +260,8 @@ k create deploy mybusybox --image busybox $do -- sleep 1d | sed 's/commad/args/g
 
 k get nodes $oj | jq '.items[] | {name: .metadata.name, taints: .spec.taints}'
 ```
+
+### Links
+- Install kubeadm - https://kubernetes.io/docs/setup/production-environment/tools/kubeadm/install-kubeadm/
+- Install kubeadm completions - https://kubernetes.io/docs/reference/setup-tools/kubeadm/generated/kubeadm_completion/
+- 
