@@ -4,7 +4,7 @@
 kubectl cluster-info
 
 # View nodes in a cluster
-kubectl get nodes
+kubectl get nodes -o wide
 ```
 
 ### Context
@@ -21,15 +21,6 @@ A Context comprises
 - Namespace
 - User
 
-### List Resources
-|Description|Command|
-|-----------|-------|
-|View pods|`kubectl get pods`|
-|View pod|`kubectl get pod <pod-name>`|
-|Describe pod|`kubectl describe pod <pod-name>`|
-|View deployments|`kubectl get deployments`|
-|View deployment|`kubectl get deployment <deployment-name>`|
-|Describe deployment|`kubectl describe deployment <deployment-name>`|
 
 ### Pod management
 ```
@@ -266,4 +257,6 @@ k get pods -o json | jq '.items[] | [{name: .metadata.name, images: [.spec.conta
 k exec -ti mybusybox-578566d4df-lx4bt -- wget -O- http://mynginx.fargate1:80
 
 k create deploy mybusybox --image busybox $do -- sleep 1d | sed 's/commad/args/g' | k apply -f -
+
+k get nodes $oj | jq '.items[] | {name: .metadata.name, taints: .spec.taints}'
 ```
