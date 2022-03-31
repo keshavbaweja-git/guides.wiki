@@ -6,7 +6,7 @@ A threat detection service that continuously monitors your AWS accounts and work
 Provides a detailed view of configuration of an AWS resource in your AWS accounts along with its relationship to other AWS resources and a timeline view. With AWS Config Rules and Conformance Packs configuration of AWS resources can be evaluated for compliance and auto-remediated in case of non-compliance. E.g. a Config rule can check if EBS encryption is enabled by default in your AWS account, and if not remediate it by enabling this configuration in the account. 
 
 ### AWS CloudTrail
-Records actions taken by IAM user/role or an AWS service in an AWS account. These actions could have been initiated by AWS Management Console, AWS CLI, SDKs or APIs. AWS CloudTrail enables operational and risk auditing in your account.
+AWS CloudTrail enables operational and risk auditing in your account. It records actions taken by IAM user/role or an AWS service in an AWS account. These actions could have been initiated by AWS Management Console, AWS CLI, SDKs or APIs. 
 
 ### Amazon SecurityHub
 Provides a centralized and consolidated view of security events from AWS accounts, services and a number of (30+) 3rd party partner products to identify high priority security issues and analyse security trends. Findings from Amazon GuardDuty, AWS Config, Amazon Macie and Amazon Inspector are integrated with SecurityHub, all these findings are normalized and presented in a consistent manner in SecurityHub. For automated security incident response, SecurityHub is integrated with Amazon EventBridge which can be used to trigger Lambda functions and Step Functions workflows.
@@ -38,7 +38,7 @@ A cloud-based FIPS 140-2 Level 3 validated hardware security module(HSM) that en
 Securely store, retrieve and manage sensitive information like credentials and API keys. AWS Secrets Manager has built in integration with RDS, Redshift and DocumentDB for automated rotation of database credentials and can be extended similarly for other secret types.
 
 ### Amazon Macie
-A data security and privacy service that uses ML and pattern matching to discover and protect sensitive data on Amazon S3 buckets.
+A data security and privacy service that uses ML and pattern matching to discover and protect sensitive data on Amazon S3 buckets. Macie automatically detects a number of sensitive data types, including personally identifiable information (PII) such as names, addresses, and credit card numbers. You can add custom-defined data types using regular expressions to enable Macie to discover proprietary or unique sensitive data for your business. Macie gives you constant visibility of the data security and data privacy of your data stored in Amazon S3. 
 
 ## Incident Response
 ### Amazon EventBridge
