@@ -34,3 +34,17 @@ S3 -> S3: Remove PlainTextDataKey from memory
 ```
 ![s3-sse-kms-decrypt](https://user-images.githubusercontent.com/16498005/158563587-b5ae28e8-686b-4400-8f73-9aba1ef05063.png)
 
+### Features
+AWS KMS uses hardware security modules (HSM) for key management, these HSMs are compliant with FIPS 140-2 Cryptographic Module Validation Program. 
+
+AWS KMS is integrated with more than 90 AWS services for data encryption.
+
+AWS KMS is integrated with AWS CloudTrail to log key usage for auditing, regulatory and compliance needs.
+
+AWS IAM policies and KMS key policies are used to control access to KMS keys.
+
+AWS KMS supports "bring your own key", (BYOK), you can import your own key material into KMS key. With this option you can generate and manage key material outside of AWS infrastructure. You can manually delete imported key material at any time. Imported key material is supported only for symmetric KMS keys in AWS KMS key stores.
+
+AWS KMS supports custom key stores backed by AWS CloudHSM clusters. AWS CloudHSM provides dedicated, single tenant hardware security module (HSM) which is FIPS 140-2 Level 3 certified. CloudHSM allows you to securely generate, store, and manage cryptographic keys with the keys only accessible by you, AWS personnel have no access to keys stored on CloudHSM. You can set up CloudHSM clusters with multiple HSMs for HA.
+
+AWS KMS supports automated rotation of symmetric KMS generated keys once per year. The service automatically retains older versions of the key to decrypt data encrypted with older versions. Automated rotation is not supported for asymmetric KMS keys, keys with imported key material and keys in custom key stores like CloudHSM.
