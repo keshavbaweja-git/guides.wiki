@@ -5,6 +5,7 @@
 - Automated dashboards to provide visibility of nodes, cluster, services, pods/tasks, containers, diagnostic information like crashloop backoffs 
 - Metrics collected by CloudWatch Insights are also available in Metrics section of the CloudWatch console
 - EKS + EC2: Two DaemonSets (cloudwatch-agent, fluentbit)
+- EKS + Fargate: AWS Distro for Open Telemetry (ADOT) deployed as a StatefulSet 
 
 ### Fluent Bit
 - open source and multi-platform log processor and forwarder
@@ -31,3 +32,15 @@
 - Using Container Insights along with Log Insights will provide insights you need to understand how your applications and AWS resources are behaving with no additional set up or maintenance requirement on your side. It also provides you fast and interactive tools to analyze and visual them in near real time. 
 - Log Insights can also handle any log format, and it auto-discovers fields from JSON logs. Together, Container Insights and Logs Insights provide you with a powerful platform to address your operational needs/issues and identify areas for improvement within your EKS clusters.
 
+### Container Insights for EKS Fargate with ADOT
+- The ADOT Collector has the concept of a pipeline which comprises three key types of components, namely, receiver, processor, and exporter. - A receiver is how data gets into the collector. It accepts data in a specified format, translates it into the internal format and passes it to processors and exporters defined in the pipeline. It can be pull or push based. 
+- A processor is an optional component that is used to perform tasks such as batching, filtering, and transformations on data between being received and being exported. 
+- An exporter is used to determine which destination to send the metrics, logs or traces. 
+- The collector architecture allows multiple instances of such pipelines to be defined via YAML configuration.
+
+- The kubelet on a worker node in a Kubernetes cluster exposes resource metrics such as CPU, memory, disk, and network usage at the /metrics/cadvisor endpoint. 
+- However, in EKS Fargate networking architecture, a pod is not allowed to directly reach the kubelet on that worker node. Hence, the ADOT Collector calls the Kubernetes API Server to proxy the connection to the kubelet on a worker node, and collect kubelet’s cAdvisor metrics for workloads on that node. 
+- These metrics are made available in Prometheus format. Therefore, the collector uses an instance of Prometheus Receiver as a drop-in replacement for a Prometheus server and scrapes these metrics from the Kubernetes API server endpoint. 
+- Using Kubernetes service discovery, the receiver can discover all the worker nodes in an EKS cluster. Hence, a single instance of ADOT Collector will suffice to collect resource metrics from all the nodes in a cluster.
+- The metrics then go through a series of processors that perform filtering, renaming, data aggregation and conversion, and so on.
+- The final component in the pipeline is AWS CloudWatch EMF Exporter, which converts the metrics to embedded metric format (EMF) and then sends them directly to CloudWatch Logs using the PutLogEvents API.  
