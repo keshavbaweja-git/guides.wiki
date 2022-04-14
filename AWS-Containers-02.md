@@ -14,6 +14,7 @@ aws ecs put-account-setting --name "containerInsights" --value "enabled"
 aws ecs update-cluster-settings --cluster myCICluster --settings name=containerInsights,value=enabled
 ```
 - ECS: Container Insights with ADOT
+
 https://docs.aws.amazon.com/AmazonCloudWatch/latest/monitoring/deploy-container-insights-ECS-adot.html
 
 ### Fluent Bit
