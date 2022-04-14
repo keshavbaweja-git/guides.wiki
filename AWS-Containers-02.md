@@ -4,8 +4,17 @@
 - Fluent Bit is the log-processor and log-forwarder
 - Automated dashboards to provide visibility of nodes, cluster, services, pods/tasks, containers, diagnostic information like crashloop backoffs 
 - Metrics collected by CloudWatch Insights are also available in Metrics section of the CloudWatch console
+
+### CloudWatch Container Insights Deployment
 - EKS + EC2: Two DaemonSets (cloudwatch-agent, fluentbit)
 - EKS + Fargate: AWS Distro for Open Telemetry (ADOT) deployed as a StatefulSet 
+- ECS: Container Insights with CloudWatch agent
+```
+aws ecs put-account-setting --name "containerInsights" --value "enabled"
+aws ecs update-cluster-settings --cluster myCICluster --settings name=containerInsights,value=enabled
+```
+- ECS: Container Insights with ADOT
+https://docs.aws.amazon.com/AmazonCloudWatch/latest/monitoring/deploy-container-insights-ECS-adot.html
 
 ### Fluent Bit
 - open source and multi-platform log processor and forwarder
