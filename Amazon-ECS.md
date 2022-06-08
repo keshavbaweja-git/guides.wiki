@@ -27,3 +27,36 @@
 1. Host mode
 
 https://docs.aws.amazon.com/AmazonECS/latest/bestpracticesguide/networking-networkmode.html
+
+## FireLens
+1. FireLens can route logs to AWS services and APN services as destination for log storage. FireLens provides an abstraction for Fluentd and Fluent Bit.
+
+## Sensitive data
+1. ECS offers seamless integration with Secrets Manager and SSM Parameter Store for accessing sensitive data, which can be injected as environment variables in containers or in task definition attributes.
+
+## IAM roles
+1. Execution Role - IAM role for ECS agent
+1. Task Role - IAM role for ECS task
+1. Container Instance Role - ecsInstanceRole (service role)
+ 
+## ECS Account level settings
+1. CloudWatch Container Insights
+1. AWS VPC Trunking
+1. Dual Stack
+
+## Service scheduler strategies
+1. REPLICA
+1. DAEMON (not supported for Fargate launch type)
+1. EventBridge scheduled event
+
+## Task placement strategies
+1. binpack
+1. random
+1. spread
+
+https://docs.aws.amazon.com/AmazonECS/latest/developerguide/task-placement-strategies.html
+
+## Task placement constraints
+1. distinctInstance
+1. memberOf
+1. ecs.os-family
