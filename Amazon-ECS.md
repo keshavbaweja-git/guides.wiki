@@ -60,3 +60,19 @@ https://docs.aws.amazon.com/AmazonECS/latest/developerguide/task-placement-strat
 1. distinctInstance
 1. memberOf
 1. ecs.os-family
+
+## Deployment - Rolling update
+1. Currently running tasks are replaced with new tasks
+1. minimumHealthyPercent - lower limit on no. of tasks that should be running during a deployment, expressed in percentage
+1. maximumPercent - upper limit on number of tasks that should be running during a service deployment
+1. Supports deployment circuit breaker - Can't be used with Classic LB, is not triggered if service deployment has at least one successfully running task.
+
+## Deployment - Blue/Green
+1. Canary - two increments
+1. Linear - equal increments with equal interval between increments
+1. All at once
+
+## Application Auto Scaling
+1. ECS Service can be configured as "AWS::ApplicationAutoScaling::ScalableTarget"
+1. "AWS::ApplicationAutoScaling::ScalingPolicy" allows a Target Tracking or Step Scaling policy to be associated with a scalable target
+ 
