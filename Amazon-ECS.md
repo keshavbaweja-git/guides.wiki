@@ -21,3 +21,9 @@
 1. When tasks are stopped, event notification is sent to Amazon EventBridge.
 1. When tasks are stopped due to Spot interruption, a two minute warning is sent before the task is stopped. SIGTERM is sent to container and a task state change event is sent to EventBridge. ECS `stopTimeout` has a default value of 30 seconds. 
 
+## Networking
+1. AWSVPC mode
+1. Bridge mode
+1. Host mode
+
+https://docs.aws.amazon.com/AmazonECS/latest/bestpracticesguide/networking-networkmode.html
