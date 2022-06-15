@@ -52,6 +52,13 @@ Manage dependencies between ETL jobs using job completion triggers
 - Errors and metrics are published to CloudWatch
 - CloudWatch event rules can be defined with source as Glue events and target and Lambda function for remediation
 
+## Integration - Redshift
+- For data movement against Redshift, AWS Glue issues COPY and UNLOAD commands to achieve maximum throughput
+- For this, a S3 bucket is used as a Staging directory
+- Glue passes in temporary credentials for accessing S3 to IAM role for Glue job, these temporary credentials expire after an hour
+- To address this, you can associated one or more IAM roles with Amazon Redshift itself and reference this role in Glue job
+- By default, data is staging directory in S3 when reading from S3 is encrypted with SSE-S3. You can specify a KMS key for SSE-KMS
+
 
 ## Job sizing
 - 1 DPU: 4 vCPU + 16 GB RAM
