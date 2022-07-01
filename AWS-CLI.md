@@ -43,6 +43,9 @@ aws ec2 describe-instances \
 # Describe EC2 instance types
 aws ec2 describe-instance-types --region ap-southeast-1 | jq '.InstanceTypes[] | select (.ProcessorInfo.SupportedArchitectures[] | contains("x86_64")) | select (.ProcessorInfo.SustainedClockSpeedInGhz >= 3) | {CurrentGeneration: .CurrentGeneration, InstanceType: .InstanceType, ClockSpeedInGhz: .ProcessorInfo.SustainedClockSpeedInGhz, EbsOptimizedSupport: .EbsInfo.EbsOptimizedSupport, BaselineThroughputInMBps: .EbsInfo.EbsOptimizedInfo.BaselineThroughputInMBps, BaselineIops: .EbsInfo.EbsOptimizedInfo.BaselineIops, MaximumThroughputInMBps: .EbsInfo.EbsOptimizedInfo.MaximumThroughputInMBps, MaximumIops: .EbsInfo.EbsOptimizedInfo.MaximumIops, NetworkPerformance: .NetworkInfo.NetworkPerformance, vCPU: .VCpuInfo.DefaultVCpus, RAM: (.MemoryInfo.SizeInMiB/1024), BareMetal: .BareMetal, Hypervisor: .Hypervisor}' | jq -s '.'
 
+# Describe EC2 instance type
+aws ec2 describe-instance-types --region ap-southeast-1 | jq '.InstanceTypes[] | select (.InstanceType == "i3.xlarge")'
+
 # AWS meta-data
 # Get security token
 TOKEN=`curl -X PUT "http://169.254.169.254/latest/api/token" -H "X-aws-ec2-metadata-token-ttl-seconds: 21600"`
