@@ -41,7 +41,7 @@ aws ec2 describe-instances \
 | jq '.[] | select(.State.Name != "terminated")'
 
 # Describe EC2 instance types
-aws ec2 describe-instance-types --region ap-southeast-1 | jq '.InstanceTypes[] | select (.ProcessorInfo.SupportedArchitectures[] | contains("x86_64")) | select (.ProcessorInfo.SustainedClockSpeedInGhz >= 3) | {CurrentGeneration: .CurrentGeneration, InstanceType: .InstanceType, ClockSpeedInGhz: .ProcessorInfo.SustainedClockSpeedInGhz, BaselineThroughputInMBps: .EbsInfo.EbsOptimizedInfo.BaselineThroughputInMBps, BaselineIops: .EbsInfo.EbsOptimizedInfo.BaselineIops, MaximumThroughputInMBps: .EbsInfo.EbsOptimizedInfo.MaximumThroughputInMBps, MaximumIops: .EbsInfo.EbsOptimizedInfo.MaximumIops, NetworkPerformance: .NetworkInfo.NetworkPerformance, vCPU: .VCpuInfo.DefaultVCpus, RAM: (.MemoryInfo.SizeInMiB/1024), BareMetal: .BareMetal, Hypervisor: .Hypervisor}' | jq -s '.'
+aws ec2 describe-instance-types --region ap-southeast-1 | jq '.InstanceTypes[] | select (.ProcessorInfo.SupportedArchitectures[] | contains("x86_64")) | select (.ProcessorInfo.SustainedClockSpeedInGhz >= 3) | {CurrentGeneration: .CurrentGeneration, InstanceType: .InstanceType, ClockSpeedInGhz: .ProcessorInfo.SustainedClockSpeedInGhz, EbsOptimizedSupport: .EbsInfo.EbsOptimizedSupport, BaselineThroughputInMBps: .EbsInfo.EbsOptimizedInfo.BaselineThroughputInMBps, BaselineIops: .EbsInfo.EbsOptimizedInfo.BaselineIops, MaximumThroughputInMBps: .EbsInfo.EbsOptimizedInfo.MaximumThroughputInMBps, MaximumIops: .EbsInfo.EbsOptimizedInfo.MaximumIops, NetworkPerformance: .NetworkInfo.NetworkPerformance, vCPU: .VCpuInfo.DefaultVCpus, RAM: (.MemoryInfo.SizeInMiB/1024), BareMetal: .BareMetal, Hypervisor: .Hypervisor}' | jq -s '.'
 
 # AWS meta-data
 # Get security token
