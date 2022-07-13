@@ -63,3 +63,17 @@ Used together with usage plan for throttling and quota limits, is not recommende
 - API user signs in against Amazon Cognito User Pool
 - Cognito user pool return OpenId tokens- identity, access and refresh tokens to user
 - User invokes API method passing in the identity or access token in `Authorization` header
+
+## Private Integration
+- API backend resources reside in a VPC or on-premises and are not available publicly
+- A Private Integration uses VPC link to encapsulate communication between API Gateway and targeted VPC resource.
+- VPC links allow access to HTTP/HTTPS resources within a VPC without having to deal with advanced network configuration.
+- VPC links for REST APIs are built on top of PrivateLink technology where the endpoint service is fronted by an NLB and endpoints are ENIs in consumer VPC with connectivity to endpoint service NLB.
+- HTTP APIs are the latest type of API Gateway APIs that are cheaper and faster than REST APIs
+- VPC links for HTTP APIs use VPC-to-VPC NAT, which provides a higher level of abstraction.
+- A service endpoint in AWS PrivateLink allows for multiple connections to a single endpoint (the NLB), whereas the new approach allows a source VPC to connect to multiple destination endpoints. As a result, a single VPC link can integrate with multiple Application Load Balancers, Network Load Balancers, or resources registered with an AWS Cloud Map service on the customer side:
+- [VPC links for HTTP APIs](https://docs.aws.amazon.com/apigateway/latest/developerguide/http-api-vpc-links.html) do not require the creation of VPC endpoint services so a Network Load Balancer is not necessary. 
+- With VPC Links for HTTP APIs, you can now use an ALB or an AWS Cloud Map service to target private resources. This allows for more flexibility and scalability in the configuration required on both sides.
+- Configuring multiple integration targets is also easier with VPC links for HTTP APIs. For example, VPC links for REST APIs can be associated only with a single NLB. Configuring multiple backend endpoints requires some workarounds such as using multiple listeners on the NLB, associated with different target groups. In contrast, a single VPC link for HTTP APIs can be associated with multiple backend endpoints without additional configuration. Also, with the new VPC link, customers with containerized applications can use ALBs instead of NLBs and take advantage of layer-7 load-balancing capabilities and other features such as authentication and authorization.
+
+
