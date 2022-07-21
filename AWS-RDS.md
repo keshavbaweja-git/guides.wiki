@@ -14,11 +14,17 @@
 
 # Performance
 ### General Purpose SSD Storage
-- Consistent baseline of  3 IOPS per provisioned GB
-- Supports IO Bursts up to 3000 IOPS 
+https://docs.aws.amazon.com//AmazonRDS/latest/UserGuide/CHAP_Storage.html#Concepts.Storage.GeneralSSD
+- Consistent baseline of 3 IOPS per provisioned GB
+- Supports IO Bursts up to 3000 IOPS
+- Maximum baseline performance for 5.34 TiB and above gp2 volume is 16,000 IOPS
+- Volumes below 1 TiB in size also have ability to burst to 3,000 IOPS for extended periods of time
 - Suitable for a wide range of database workloads
+- Can experience larger latency in scenarios of read replica creation, multi-az conversion, and db snapshot restoration. For minimum latency in these scenarios, provisioned IOPS instance is recommended
+
 ### Provisioned IOPS SSD Storage 
-- Fast, predictable and consistent IO performance Up to 40,000 IOPS 
+https://docs.aws.amazon.com//AmazonRDS/latest/UserGuide/CHAP_Storage.html#USER_PIOPS
+- Fast, predictable and consistent IO performance
 - Suitable for IO intensive OLTP database workloads 
 
 # Scalability	
