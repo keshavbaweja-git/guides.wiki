@@ -16,8 +16,10 @@
 ### General Purpose SSD Storage
 https://docs.aws.amazon.com//AmazonRDS/latest/UserGuide/CHAP_Storage.html#Concepts.Storage.GeneralSSD
 - Consistent baseline of 3 IOPS per provisioned GB
+- Baseline performance of 3000 IOPS for 1 TiB volume
+- Minimum baseline performance of 100 IOPS
+- Maximum baseline performance of 16,000 IOPS for 5.34 TiB and above 
 - Supports IO Bursts up to 3000 IOPS
-- Maximum baseline performance for 5.34 TiB and above gp2 volume is 16,000 IOPS
 - Volumes below 1 TiB in size also have ability to burst to 3,000 IOPS for extended periods of time
 - Suitable for a wide range of database workloads
 - Can experience larger latency in scenarios of read replica creation, multi-az conversion, and db snapshot restoration. For minimum latency in these scenarios, provisioned IOPS instance is recommended
@@ -51,9 +53,15 @@ https://docs.aws.amazon.com//AmazonRDS/latest/UserGuide/CHAP_Storage.html#USER_P
 - SSL is used to encrypt data in transit.
 			
 # Monitoring and Metrics
-  - Amazon RDS provide CloudWatch metrics for you database instance at no additional charge.
-  - Key operational metrics like compute, memory, storage utilization, IO activity and instance connections are available.
-  - Enhanced monitoring provides access to over 50 metrics
+- Amazon RDS provide CloudWatch metrics for you database instance at no additional charge.
+- Key operational metrics like compute, memory, storage utilization, IO activity and instance connections are available.
+- Enhanced monitoring provides access to over 50 metrics
+
+# Storage metrcis
+- IOPS
+- Throughput
+- Latency
+- Queue Depth: avg queue depth reported in 1 min intervals. Time spent in queue is a component of latency and is not reported as a metric
 	
 - Event Notifications
   - Database events can be notified via email or SMS through Amazon SNS (Simple Notification Service)
