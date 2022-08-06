@@ -4,7 +4,10 @@
 aws eks list-clusters
 aws eks describe-cluster --name <cluster-name>
 aws eks list-node groups --cluster-name <cluster-name>
-aws eks describe-nodegroup --nodegroup-name <nodegroup-name> --cluster-name <cluster-name>
+aws eks describe-nodegroup --cluster-name <cluster-name> --nodegroup-name <nodegroup-name>
+
+# Get worker node instance role arn
+aws eks describe-nodegroup --cluster-name <cluster-name> --nodegroup-name <nodegroup-name> | jq -r .nodegroup.nodeRole
 ```
 ### EC2
 ```
