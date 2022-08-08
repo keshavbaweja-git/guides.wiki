@@ -212,3 +212,9 @@ aws s3 sync <source-s3-uri> <destination-s3-uri>
 # List services by region
 curl -s  https://api.regional-table.region-services.aws.a2z.com/index.json |  jq '.prices[] | select (."attributes"."aws:region" == "ap-southeast-3") | .attributes."aws:serviceName"' | sort
 ```
+
+### Route 53
+```
+aws route53domains transfer-domain-to-another-aws-account --domain-name <domain-name> --account-id <target-account-id> --region us-east-1
+aws route53domains accept-domain-transfer-from-another-aws-account --domain-name <domain-name> --password 'password' --region us-east-1
+```
