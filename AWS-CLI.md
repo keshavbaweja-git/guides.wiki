@@ -144,6 +144,12 @@ aws iam attach-role-policy \
 # List managed policies attached to a role
 aws iam list-attached-role-policies \
 --role-name <role-name>
+
+# Create user
+aws iam create-user --user-name <user-name>
+
+# Configure user console password
+aws iam create-login-profile --user-name <user-name> --password <password>
 ```
 
 ### DynamoDB
