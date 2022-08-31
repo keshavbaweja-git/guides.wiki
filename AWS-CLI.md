@@ -15,6 +15,11 @@ aws ec2 describe-vpcs
 aws ec2 describe-vpcs | jq '.Vpcs[].Tags[]? | select (.Key == "Name") | .Value'  | jq -s
 aws ec2 describe-vpcs | jq '.Vpcs[].Tags[]? | select (.Key == "Name")' | jq -r .Value
 
+# VPC Endpoint Services
+aws ec2 describe-vpc-endpoint-services --no-paginate --region ap-southeast-1 | jq .ServiceNames 
+aws ec2 describe-vpc-endpoint-services --query .ServiceNames --no-paginate --region ap-southeast-1
+
+
 aws ec2 describe-subnets
 
 aws ec2 describe-subnets \
