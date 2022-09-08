@@ -17,7 +17,7 @@ aws-iam-authenticator add role \
 --rolearn <role-arn> --username <username> \
 --groups system:masters --kubeconfig ~/.kube/config
 
-# Allow Pods to publish log events to CloudWatch
+# Allow pods to publish log events to CloudWatch
 aws iam attach-role-policy \
 --role-name <worker-node-role-name> \
 --policy-arn arn:aws:iam::aws:policy/CloudWatchAgentServerPolicy
