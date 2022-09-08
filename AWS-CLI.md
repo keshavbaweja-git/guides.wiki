@@ -7,8 +7,12 @@ aws eks list-node groups --cluster-name <cluster-name>
 aws eks describe-nodegroup --cluster-name <cluster-name> --nodegroup-name <nodegroup-name>
 
 # Get worker node instance role arn
-aws eks describe-nodegroup --cluster-name <cluster-name> --nodegroup-name <nodegroup-name> | jq -r .nodegroup.nodeRole
+aws eks describe-nodegroup \
+--cluster-name <cluster-name> \
+--nodegroup-name <nodegroup-name> \
+| jq -r .nodegroup.nodeRole
 
+# Add role to aws-auth ConfigMap
 aws-iam-authenticator add role \
 --rolearn <role-arn> --username <username> \
 --groups system:masters --kubeconfig ~/.kube/config
