@@ -9,7 +9,13 @@ aws eks describe-nodegroup --cluster-name <cluster-name> --nodegroup-name <nodeg
 # Get worker node instance role arn
 aws eks describe-nodegroup --cluster-name <cluster-name> --nodegroup-name <nodegroup-name> | jq -r .nodegroup.nodeRole
 
-aws-iam-authenticator add role --rolearn <role-arn> --username <username> --groups system:masters --kubeconfig ~/.kube/config
+aws-iam-authenticator add role \
+--rolearn <role-arn> --username <username> \
+--groups system:masters --kubeconfig ~/.kube/config
+
+aws iam attach-role-policy \
+--role-name <worker-node-role-name> \
+--policy-arn arn:aws:iam::aws:policy/CloudWatchAgentServerPolicy
 ```
 ### EC2
 ```
