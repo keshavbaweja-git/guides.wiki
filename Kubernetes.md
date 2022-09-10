@@ -103,12 +103,9 @@ rules:
 ### Create resources imperatively
 ```
 # Create a Deployment
-kubectl run <deployment-name> \ 
+kubectl create deployment <deployment-name> \ 
 --image=<image-name> \
---replicas=3 \
---labels app=frontend \ 
---expose \
---port=<port-number> 
+--replicas=3  
 
 # Create a Pod
 kubectl run <pod-name> \
