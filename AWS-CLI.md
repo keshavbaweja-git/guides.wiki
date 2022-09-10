@@ -67,6 +67,13 @@ aws ec2 describe-instance-types --region ap-southeast-1 | jq '.InstanceTypes[] |
 # Describe EC2 instance type
 aws ec2 describe-instance-types --region ap-southeast-1 | jq '.InstanceTypes[] | select (.InstanceType == "i3.xlarge")'
 
+# Describe EC2 instance type offering
+aws ec2 describe-instance-type-offerings \
+--location-type availability-zone  \
+--filters Name=instance-type,Values=x2iedn.2xlarge \
+--region ap-southeast-1 \
+--output table
+
 # AWS meta-data
 # Get security token
 TOKEN=`curl -X PUT "http://169.254.169.254/latest/api/token" -H "X-aws-ec2-metadata-token-ttl-seconds: 21600"`
