@@ -62,10 +62,13 @@ aws ec2 describe-instances \
 | jq '.[] | select(.State.Name != "terminated")'
 
 # Describe EC2 instance types
-aws ec2 describe-instance-types --region ap-southeast-1 | jq '.InstanceTypes[] | select (.ProcessorInfo.SupportedArchitectures[] | contains("x86_64")) | select (.ProcessorInfo.SustainedClockSpeedInGhz >= 3) | {CurrentGeneration: .CurrentGeneration, InstanceType: .InstanceType, ClockSpeedInGhz: .ProcessorInfo.SustainedClockSpeedInGhz, EbsOptimizedSupport: .EbsInfo.EbsOptimizedSupport, BaselineThroughputInMBps: .EbsInfo.EbsOptimizedInfo.BaselineThroughputInMBps, BaselineIops: .EbsInfo.EbsOptimizedInfo.BaselineIops, MaximumThroughputInMBps: .EbsInfo.EbsOptimizedInfo.MaximumThroughputInMBps, MaximumIops: .EbsInfo.EbsOptimizedInfo.MaximumIops, NetworkPerformance: .NetworkInfo.NetworkPerformance, vCPU: .VCpuInfo.DefaultVCpus, RAM: (.MemoryInfo.SizeInMiB/1024), BareMetal: .BareMetal, Hypervisor: .Hypervisor}' | jq -s '.'
+aws ec2 describe-instance-types --region ap-southeast-1 \
+| jq '.InstanceTypes[] | select (.ProcessorInfo.SupportedArchitectures[] | contains("x86_64")) | select (.ProcessorInfo.SustainedClockSpeedInGhz >= 3) | {CurrentGeneration: .CurrentGeneration, InstanceType: .InstanceType, ClockSpeedInGhz: .ProcessorInfo.SustainedClockSpeedInGhz, EbsOptimizedSupport: .EbsInfo.EbsOptimizedSupport, BaselineThroughputInMBps: .EbsInfo.EbsOptimizedInfo.BaselineThroughputInMBps, BaselineIops: .EbsInfo.EbsOptimizedInfo.BaselineIops, MaximumThroughputInMBps: .EbsInfo.EbsOptimizedInfo.MaximumThroughputInMBps, MaximumIops: .EbsInfo.EbsOptimizedInfo.MaximumIops, NetworkPerformance: .NetworkInfo.NetworkPerformance, vCPU: .VCpuInfo.DefaultVCpus, RAM: (.MemoryInfo.SizeInMiB/1024), BareMetal: .BareMetal, Hypervisor: .Hypervisor}' \
+| jq -s '.'
 
 # Describe EC2 instance type
-aws ec2 describe-instance-types --region ap-southeast-1 | jq '.InstanceTypes[] | select (.InstanceType == "i3.xlarge")'
+aws ec2 describe-instance-types --region ap-southeast-1 \
+| jq '.InstanceTypes[] | select (.InstanceType == "i3.xlarge")'
 
 # Describe EC2 instance type offering
 aws ec2 describe-instance-type-offerings \
@@ -73,6 +76,13 @@ aws ec2 describe-instance-type-offerings \
 --filters Name=instance-type,Values=x2iedn.2xlarge \
 --region ap-southeast-1 \
 --output table
+
+# Describe EC2 instance type offering
+aws ec2 describe-instance-type-offerings \
+--location-type availability-zone  \
+--filters Name=instance-type,Values=z1d.2xlarge,i4i.2xlarge,r6i.2xlarge,c6i.2xlarge,i3en.2xlarge,d3.xlarge \
+--region eu-west-1 \
+| jq  '[.InstanceTypeOfferings[]]'
 
 # AWS meta-data
 # Get security token
