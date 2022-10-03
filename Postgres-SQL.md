@@ -67,6 +67,13 @@ grant all privileges on database dvdrental to jane;
 grant all privileges on database demo to jane;
 GRANT rds_iam TO jane;
 ```
+
+### Install on AL2
+```
+sudo amazon-linux-extras install postgresql13
+```
+
+
 ### Connect to Private RDS instance
 https://aws.amazon.com/premiumsupport/knowledge-center/rds-connect-using-bastion-host-linux/
 ```
