@@ -252,6 +252,10 @@ aws s3 sync <source-s3-uri> <destination-s3-uri>
 ```
 # List services by region
 curl -s  https://api.regional-table.region-services.aws.a2z.com/index.json |  jq '.prices[] | select (."attributes"."aws:region" == "ap-southeast-3") | .attributes."aws:serviceName"' | sort
+
+# List ip-ranges for a region
+curl https://ip-ranges.amazonaws.com/ip-ranges.json > ip-ranges.json
+cat ip-ranges.json | jq -c '.prefixes[] | select(.region | contains("ap-southeast-1"))' > ap-southeast-1-ipranges.json
 ```
 
 ### Route 53
