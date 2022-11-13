@@ -250,9 +250,9 @@ aws glue create-crawler \
 --role AWSGlueServiceRoleDefault \
 --database-name db1 \
 --targets "{\"S3Targets\": [{\"Path\": \"s3://<bucket-name>/db1\"} ]}" \
---configuration "{\"Version\":1,\"Grouping\":{\"TableLevelConfiguration\":3},\"CrawlerOutput\":{\"Tables\":{\"AddOrUpdateBehavior\":\"MergeNewColumns\"}}}\"" \
---schema-change-policy UpdateBehavior=LOG,DeleteBehavior=LOG \
---recrawl-policy RecrawlBehavior=CRAWL_NEW_FOLDERS_ONLY \
+--configuration "{\"Version\":1,\"Grouping\":{\"TableLevelConfiguration\":3}}\"" \
+--schema-change-policy UpdateBehavior=UPDATE_IN_DATABASE,DeleteBehavior=DELETE_FROM_DATABASE \
+--recrawl-policy RecrawlBehavior=CRAWL_EVERYTHING \
 --region us-east-1
 
 aws glue delete-crawler \ 
