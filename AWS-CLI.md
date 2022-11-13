@@ -233,6 +233,16 @@ aws glue get-jobs \
 aws glue get-workflow-runs \
 --name workflow-test01 \
 | jq -r "[.Runs[] | {"WorkflowRunId", "Status"}]"
+
+# Create Crawler
+aws glue create-crawler \
+--name test-crawler \
+--role AWSGlueServiceRoleDefault \
+--database-name db1 \
+--targets "{\"S3Targets\": [{\"Path\": \"s3://<bucket-name>/db1\"} ]}" \
+--schema-change-policy UpdateBehavior=LOG,DeleteBehavior=LOG \
+--recrawl-policy RecrawlBehavior=CRAWL_NEW_FOLDERS_ONLY \
+--region us-east-1
 ```
 
 ### ECR
