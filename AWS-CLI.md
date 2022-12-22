@@ -11,6 +11,11 @@ aws-iam-authenticator add role \
 --rolearn <role-arn> --username <username> \
 --groups system:masters --kubeconfig ~/.kube/config
 
+aws-iam-authenticator add user \
+--groups system:masters \
+--kubeconfig ~/.kube/config \
+--userarn arn:aws:iam::<account-id>:user/admin1 --username admin1
+
 # Get worker node instance role arn
 aws eks describe-nodegroup \
 --cluster-name <cluster-name> \
