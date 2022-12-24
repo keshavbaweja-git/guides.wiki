@@ -175,25 +175,41 @@ kubectl set image \
 deployment <deployment-name> \
 <container-name>=<image-name>
 ```
-### Create a configmap
+
+### Configmap
 ```
 kubectl create configmap <configmap-name> --from-env-file <path-to-env-file>
-```
 
-### Replace an existing configmap
-```
 kubectl create configmap <configmap-name> --from-env-file <path-to-env-file> -o yaml --dry-run | kubectl replace -f -
 ```
 
-### Export Pod Name
+### Pod 
 ```
 export POD_NAME=$(kubectl get pods -o go-template --template '{{range .items}}{{.metadata.name}}{{"\n"}}{{end}}')
 echo Name of the Pod: $POD_NAME
+
+# POD API
+curl http://localhost:8001/api/v1/namespaces/default/pods/$POD_NAME/proxy/
 ```
 
-### Pod API
+### Commands
 ```
-curl http://localhost:8001/api/v1/namespaces/default/pods/$POD_NAME/proxy/
+k get nodes -o json | jq -r '[.items[] | {name: .metadata.name}] | .[].name'
+
+k get nodes -o jsonpath='{.items[*].metadata.name}' | tr  " " "\n"
+
+k get pods -o=custom-columns=NAME:.metadata.name,NODE:.spec.nodeName
+
+k get pods -o json | jq '.items[] | [{name: .metadata.name, images: [.spec.containers[].image]}]'
+
+k exec -ti mybusybox-578566d4df-lx4bt -- wget -O- http://mynginx.fargate1:80
+
+k create deploy mybusybox --image busybox $do -- sleep 1d | sed 's/commad/args/g' | k apply -f -
+
+export oj=-o json
+k get nodes $oj | jq '.items[] | {name: .metadata.name, taints: .spec.taints}'
+
+k api-resources --api-group=appmesh.k8s.aws
 ```
 
 ### Concepts
@@ -237,23 +253,6 @@ curl http://localhost:8001/api/v1/namespaces/default/pods/$POD_NAME/proxy/
 - Host (optional) 
 - List of paths
 - Backend - Service Name + Port
-
-### Commands
-```
-k get nodes -o json | jq -r '[.items[] | {name: .metadata.name}] | .[].name'
-
-k get nodes -o jsonpath='{.items[*].metadata.name}' | tr  " " "\n"
-
-k get pods -o=custom-columns=NAME:.metadata.name,NODE:.spec.nodeName
-
-k get pods -o json | jq '.items[] | [{name: .metadata.name, images: [.spec.containers[].image]}]'
-
-k exec -ti mybusybox-578566d4df-lx4bt -- wget -O- http://mynginx.fargate1:80
-
-k create deploy mybusybox --image busybox $do -- sleep 1d | sed 's/commad/args/g' | k apply -f -
-
-k get nodes $oj | jq '.items[] | {name: .metadata.name, taints: .spec.taints}'
-```
 
 ### Links
 - Install kubeadm - https://kubernetes.io/docs/setup/production-environment/tools/kubeadm/install-kubeadm/
