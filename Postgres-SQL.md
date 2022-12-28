@@ -85,7 +85,7 @@ ec2-user@<bastion-host-public-ip> -v
 ```
 k -n fp1 run -ti --rm psql \
 --image=jbergknoff/postgresql-client \
--- postgresql://postgres:aurora-db-1@aurora-db-1.cluster-cbiktcuj3jz1.ap-southeast-1.rds.amazonaws.com:5432/db1
+-- postgresql://<username>:<password>@<hostname>:5432/<db>
 ```
 
 ### Export data as csv
