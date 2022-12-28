@@ -83,7 +83,8 @@ ec2-user@<bastion-host-public-ip> -v
 ```
 
 ```
-k -n fp1 run -ti --rm psql \
+k --request-timeout='600s' \
+-n fp1 run -ti --rm psql \
 --image=jbergknoff/postgresql-client \
 -- postgresql://<username>:<password>@<hostname>:5432/<db>
 ```
