@@ -82,6 +82,10 @@ ssh -i "<path-to-private-key.pem>" -f -N -L \
 ec2-user@<bastion-host-public-ip> -v
 ```
 
+```
+k -n fp1 run -ti --rm psql --image=jbergknoff/postgresql-client -- postgresql://postgres:aurora-db-1@aurora-db-1.cluster-cbiktcuj3jz1.ap-southeast-1.rds.amazonaws.com:5432/db1
+```
+
 ### Export data as csv
 https://dataschool.com/learn-sql/export-to-csv-from-psql/
 
