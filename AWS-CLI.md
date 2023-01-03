@@ -283,6 +283,12 @@ aws s3 sync s3://amazon-reviews-pds/parquet/ s3://keshavkb2-amazon-revies-pds/pa
 aws s3 sync <source-s3-uri> <destination-s3-uri>
 ```
 
+### Secrets Manager
+```
+aws secretsmanager list-secrets \
+| jq  '.SecretList[] | {ARN}' \
+| jq -r 'to_entries[] | [.key, .value] | @csv'
+```
 ### Misc
 ```
 # List services by region
