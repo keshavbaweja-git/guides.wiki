@@ -258,3 +258,8 @@ k api-resources --api-group=appmesh.k8s.aws
 - Install kubeadm - https://kubernetes.io/docs/setup/production-environment/tools/kubeadm/install-kubeadm/
 - Install kubeadm completions - https://kubernetes.io/docs/reference/setup-tools/kubeadm/generated/kubeadm_completion/
 - ETCD upgrade/backup/restore - https://kubernetes.io/docs/tasks/administer-cluster/configure-upgrade-etcd/
+
+### Misc
+```
+k -n quorum get secrets -o name | cut -f 2 -d '/' | grep goquorum-node | xargs -L 1 kubectl -n quorum delete secret "{}"
+```
