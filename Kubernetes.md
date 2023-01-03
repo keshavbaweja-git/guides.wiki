@@ -261,5 +261,8 @@ k api-resources --api-group=appmesh.k8s.aws
 
 ### Misc
 ```
-k -n quorum get secrets -o name | cut -f 2 -d '/' | grep goquorum-node | xargs -L 1 kubectl -n quorum delete secret "{}"
+k -n quorum get secrets -o name \
+| cut -f 2 -d '/' \
+| grep goquorum-node \
+| xargs -L 1 kubectl -n quorum delete secret "{}"
 ```
