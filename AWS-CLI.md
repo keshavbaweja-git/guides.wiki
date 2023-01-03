@@ -288,6 +288,10 @@ aws s3 sync <source-s3-uri> <destination-s3-uri>
 aws secretsmanager list-secrets \
 | jq  '.SecretList[] | {ARN}' \
 | jq -r 'to_entries[] | [.key, .value] | @csv'
+
+aws secretsmanager list-secrets \
+| jq  '.SecretList[] | {Name}' \
+| jq -r 'to_entries[] | ["aws secretsmanager delete-secret --secret-id " + .value] | @csv' | jq -r . > delete-secrets.sh
 ```
 ### Misc
 ```
