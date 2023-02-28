@@ -20,3 +20,15 @@ WHERE
   resourceType = 'AWS::RDS::DBCluster'
   AND awsRegion = 'ap-southeast-1'
 ```
+
+```
+SELECT
+  resourceId,
+  awsRegion,
+  arn,
+  resourceCreationTime,
+  configuration.dBName
+WHERE
+  resourceType = 'AWS::RDS::DBInstance'
+  AND awsRegion = 'ap-southeast-1'
+```
